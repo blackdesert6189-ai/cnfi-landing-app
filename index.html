@@ -8,6 +8,64 @@
 <meta property="og:title" content="CNFI Health — Ghi bữa dễ hơn. Biết hôm nay còn bao nhiêu.">
 <meta property="og:description" content="Quét bữa bằng AI, tra cứu hoặc nhập món, kiểm tra khẩu phần và theo dõi calories cùng macro mỗi ngày.">
 <meta property="og:type" content="website">
+<!-- Meta Pixel: existing CNFI dataset only; no advanced matching or PII. -->
+<script>
+(function (w, d, pixelId) {
+  'use strict';
+  if (w.__cnfiMetaPixelInitialized) return;
+
+  var appAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  var metaAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  var originalUrl = new URL(w.location.href);
+  var originalAttribution = {};
+
+  appAttributionKeys.forEach(function (key) {
+    var value = originalUrl.searchParams.get(key);
+    if (value) originalAttribution[key] = value.slice(0, 500);
+  });
+  w.__cnfiLandingAttribution = originalAttribution;
+
+  // Keep only explicitly allowed campaign fields in the URL Meta receives.
+  var safeUrl = new URL(originalUrl.origin + originalUrl.pathname);
+  metaAttributionKeys.forEach(function (key) {
+    if (originalAttribution[key]) safeUrl.searchParams.set(key, originalAttribution[key]);
+  });
+  safeUrl.hash = originalUrl.hash;
+  if (safeUrl.href !== originalUrl.href) {
+    w.history.replaceState(w.history.state, '', safeUrl.pathname + safeUrl.search + safeUrl.hash);
+  }
+
+  !function (f, b, e, v, n, t, s) {
+    if (f.fbq) return;
+    n = f.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!f._fbq) f._fbq = n;
+    n.push = n;
+    n.loaded = true;
+    n.version = '2.0';
+    n.queue = [];
+    t = b.createElement(e);
+    t.async = true;
+    t.src = v;
+    s = b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t, s);
+  }(w, d, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+  w.__cnfiMetaPixelInitialized = true;
+  w.fbq('set', 'autoConfig', false, pixelId);
+  w.fbq('init', pixelId);
+
+  if (!w.__cnfiMetaPageViewTracked) {
+    var pageViewData = {};
+    w.__cnfiMetaPageViewTracked = true;
+    metaAttributionKeys.forEach(function (key) {
+      if (originalAttribution[key]) pageViewData[key] = originalAttribution[key];
+    });
+    w.fbq('track', 'PageView', pageViewData);
+  }
+})(window, document, '2555731277214603');
+</script>
 <!--
   ═══════════════════════════════════════════════════════════════
   CNFI HEALTH — SALES LANDING PAGE cho GoHighLevel
@@ -822,12 +880,14 @@
   if (!root) return;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ════ ATTRIBUTION — allowlist UTM/fbclid, không thu thập PII ════ */
+  /* ════ ATTRIBUTION — allowlist UTM/fbclid cho app; Meta chỉ nhận allowlist riêng ════ */
   var attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  var metaAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   var sourceParams = new URLSearchParams(window.location.search);
+  var savedAttribution = window.__cnfiLandingAttribution || {};
   var attribution = {};
   attributionKeys.forEach(function (key) {
-    var value = sourceParams.get(key);
+    var value = savedAttribution[key] || sourceParams.get(key);
     if (value) attribution[key] = value.slice(0, 500);
   });
 
@@ -844,7 +904,16 @@
     window.dataLayer.push(copyFields({ event: name }, payload));
     try { window.dispatchEvent(new CustomEvent('cnfi:' + name, { detail: payload })); } catch (e) {}
     try { if (typeof window.gtag === 'function') window.gtag('event', name, payload); } catch (e) {}
-    try { if (typeof window.fbq === 'function') window.fbq('trackCustom', name, payload); } catch (e) {}
+  }
+
+  function trackMetaClickToApp(ctaPlacement) {
+    var payload = { cta_placement: String(ctaPlacement || 'unknown').slice(0, 100) };
+    metaAttributionKeys.forEach(function (key) {
+      if (attribution[key]) payload[key] = attribution[key];
+    });
+    try {
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'ClickToApp', payload);
+    } catch (e) {}
   }
 
   function preserveAppAttribution(link) {
@@ -859,9 +928,13 @@
 
   root.querySelectorAll('a[data-app-cta]').forEach(function (link) {
     preserveAppAttribution(link);
+    if (link.getAttribute('data-cnfi-tracking-bound') === '1') return;
+    link.setAttribute('data-cnfi-tracking-bound', '1');
     link.addEventListener('click', function () {
+      var ctaPlacement = link.getAttribute('data-cta') || 'unknown';
       preserveAppAttribution(link);
-      trackEvent('click_to_app', { cta: link.getAttribute('data-cta') || 'unknown' });
+      trackEvent('click_to_app', { cta: ctaPlacement });
+      trackMetaClickToApp(ctaPlacement);
     });
   });
 
