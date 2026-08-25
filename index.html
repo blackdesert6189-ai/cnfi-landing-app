@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CNFI Health — Ứng dụng giảm mỡ có bộ não. Đo TDEE thật, tự quyết refeed/diet break.</title>
-<meta name="description" content="CNFI Health đo TDEE thật từ nhật ký ăn + cân nặng của bạn, tự đề xuất refeed, diet break, reverse diet. 10.000+ thực phẩm & món ăn, AI coach nhớ hành trình. Bắt đầu miễn phí — ưu đãi ra mắt giảm 50% gói Nâng cao.">
-<meta property="og:title" content="CNFI Health — Giảm mỡ không cần đoán mò">
-<meta property="og:description" content="Ứng dụng đo cơ thể bạn thật sự và ra quyết định như một huấn luyện viên. Bắt đầu miễn phí, ưu đãi ra mắt −50%.">
+<title>CNFI Health — Ghi bữa, theo dõi calories và macro mỗi ngày</title>
+<meta name="description" content="Chụp món, tìm thực phẩm hoặc nhập nhanh. CNFI giúp bạn kiểm tra khẩu phần trước khi lưu và theo dõi calories, protein, carb, fat, fiber trong ngày.">
+<meta property="og:title" content="CNFI Health — Ghi bữa dễ hơn. Biết hôm nay còn bao nhiêu.">
+<meta property="og:description" content="Quét bữa bằng AI, tra cứu hoặc nhập món, kiểm tra khẩu phần và theo dõi calories cùng macro mỗi ngày.">
 <meta property="og:type" content="website">
 <!--
   ═══════════════════════════════════════════════════════════════
@@ -29,7 +29,7 @@
 <style>
   /* ── Reset & tokens (scoped cho #cnfi-landing) ─────────────── */
   #cnfi-landing, #cnfi-landing * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
+  html { scroll-behavior:auto; }
   body { margin:0; background:#070a06; }
   #cnfi-landing {
     --bg:#070a06; --bg2:#0c110a; --card:#11170e; --card2:#161e12;
@@ -46,6 +46,7 @@
   #cnfi-landing a { color:inherit; text-decoration:none; }
   #cnfi-landing .wrap { width:min(1120px,92%); margin:0 auto; position:relative; z-index:2; }
   #cnfi-landing section { padding:96px 0; position:relative; }
+  #cnfi-landing [id] { scroll-margin-top:86px; }
 
   /* ── Buttons ───────────────────────────────────────────────── */
   #cnfi-landing .btn {
@@ -396,24 +397,25 @@
 
   /* ── Reveal helper (JS bật) ────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    #cnfi-landing *, #cnfi-landing *::before, #cnfi-landing *::after { animation-duration:.001s !important; transition-duration:.001s !important; }
+    html { scroll-behavior:auto; }
+    #cnfi-landing *, #cnfi-landing *::before, #cnfi-landing *::after { animation:none !important; transition:none !important; }
   }
 </style>
 
 <div id="cnfi-landing">
 
   <!-- ══ NAV ══ -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Điều hướng chính">
     <div class="nav-in">
       <a class="logo" href="#top"><span class="logo-dot"></span>CNFI&nbsp;<b>Health</b></a>
       <div class="nav-links">
-        <a href="#van-de">Vấn đề</a>
-        <a href="#giai-phap">Giải pháp</a>
-        <a href="#khac-biet">Khác biệt</a>
+        <a href="#van-de">Mỗi ngày</a>
+        <a href="#giai-phap">Tính năng</a>
+        <a href="#khac-biet">Theo dõi</a>
         <a href="#demo">Demo</a>
         <a href="#pricing">Bảng giá</a>
       </div>
-      <a class="btn btn-lime btn-sm" href="https://app.hocviensogiambeo.vn" target="_blank" rel="noopener">Dùng thử miễn phí</a>
+      <a class="btn btn-lime btn-sm" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="nav" target="_blank" rel="noopener">Bắt đầu miễn phí</a>
     </div>
   </nav>
 
@@ -422,19 +424,19 @@
     <canvas id="cnfi-hero-canvas"></canvas>
     <div class="wrap">
       <div class="hero-center">
-        <div class="hero-badge" id="hero-badge"><span class="pulse"></span>🎁 ƯU ĐÃI RA MẮT — GIẢM 50% GÓI NÂNG CAO</div>
-        <h1 id="hero-h1">Giảm mỡ không cần đoán mò. <br><span class="grad">App tự đo cơ thể bạn — và ra quyết định thay bạn.</span></h1>
-        <p class="hero-sub" id="hero-sub">CNFI Health đo <b>TDEE thật</b> từ chính nhật ký ăn và cân nặng của bạn, tự đề xuất khi nào nên <b>refeed, diet break hay reverse diet</b> — kèm AI coach nhớ toàn bộ hành trình. Dữ liệu món Việt đầy đủ. Bắt đầu miễn phí.</p>
+        <div class="hero-badge" id="hero-badge">CNFI HEALTH · DINH DƯỠNG &amp; GIẢM MỠ</div>
+        <h1 id="hero-h1">Ghi bữa dễ hơn. <br><span class="grad">Biết hôm nay còn bao nhiêu.</span></h1>
+        <p class="hero-sub" id="hero-sub">Chụp món, tìm thực phẩm hoặc nhập nhanh. CNFI giúp bạn kiểm tra khẩu phần trước khi lưu, theo dõi calories và macro trong ngày, rồi tiếp tục kế hoạch theo mục tiêu đã thiết lập.</p>
         <div class="hero-ctas" id="hero-ctas">
-          <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" target="_blank" rel="noopener">Dùng thử miễn phí ngay →</a>
-          <a class="btn btn-ghost" href="#pricing">Xem ưu đãi −50%</a>
+          <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="hero" target="_blank" rel="noopener">BẮT ĐẦU MIỄN PHÍ</a>
+          <a class="btn btn-ghost" href="#demo">XEM CNFI HOẠT ĐỘNG</a>
         </div>
-        <div class="hero-trust" id="hero-trust">Không cần thẻ · Đăng nhập bằng email + mã 6 số · Bản miễn phí dùng lâu dài</div>
+        <div class="hero-trust" id="hero-trust">Bản miễn phí dùng lâu dài · Không cần thẻ để bắt đầu</div>
         <div class="hero-stats" id="hero-stats">
-          <div class="stat"><div class="stat-num"><span class="cnt" data-to="10000">0</span>+</div><div class="stat-lbl">thực phẩm &amp; món ăn</div></div>
-          <div class="stat"><div class="stat-num"><span class="cnt" data-to="5000">0</span>+</div><div class="stat-lbl">sản phẩm quét mã vạch</div></div>
-          <div class="stat"><div class="stat-num"><span class="cnt" data-to="1000">0</span>+</div><div class="stat-lbl">công thức dinh dưỡng</div></div>
-          <div class="stat"><div class="stat-num"><span class="cnt" data-to="3">0</span></div><div class="stat-lbl">hệ thống đánh giá chuyển hóa</div></div>
+          <div class="stat"><div class="stat-num">AI gợi ý</div><div class="stat-lbl">món &amp; thành phần</div></div>
+          <div class="stat"><div class="stat-num">Kiểm tra</div><div class="stat-lbl">chỉnh khẩu phần / gram</div></div>
+          <div class="stat"><div class="stat-num">Theo dõi</div><div class="stat-lbl">calories · macro · chất xơ</div></div>
+          <div class="stat"><div class="stat-num">Tiến độ</div><div class="stat-lbl">cân nặng · vòng eo</div></div>
         </div>
       </div>
     </div>
@@ -452,32 +454,32 @@
   <section id="van-de">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow reveal">Nghe quen không?</span>
-        <h2 class="reveal">Vì sao đếm calo mãi <br>mà cân vẫn đứng yên?</h2>
+        <span class="eyebrow reveal">Dùng được mỗi ngày</span>
+        <h2 class="reveal">Theo dõi dinh dưỡng khó nhất ở chỗ phải làm đều mỗi ngày.</h2>
       </div>
       <div class="pain-grid">
         <div class="pain reveal">
-          <div class="pain-ico">📉</div>
-          <h3>Chững cân — và không ai trả lời</h3>
-          <p>Tuần thứ 6, cân đứng yên. App chỉ biết lặp lại "hãy ăn ít hơn". Bạn siết thêm → mệt, đói, mất ngủ… rồi bung. Không app nào nói cho bạn biết <b>khi nào nên refeed hay diet break</b>.</p>
+          <div class="pain-ico">📷</div>
+          <h3>Chụp xong vẫn cần kiểm tra</h3>
+          <p>Hình ảnh là điểm bắt đầu. Món, thành phần và khẩu phần cần được bạn xác nhận trước khi trở thành dữ liệu trong nhật ký.</p>
         </div>
         <div class="pain reveal">
-          <div class="pain-ico">🧮</div>
-          <h3>TDEE tính một lần rồi… để đó</h3>
-          <p>Công thức tĩnh không biết trao đổi chất của bạn đã <b>thích nghi sau nhiều tuần ăn kiêng</b>. Con số ngày càng sai, kế hoạch càng lệch — mà bạn vẫn tưởng mình "ăn đúng".</p>
+          <div class="pain-ico">⚖️</div>
+          <h3>Khẩu phần không phải lúc nào cũng giống nhau</h3>
+          <p>Cùng một món nhưng lượng ăn có thể khác. Khả năng chỉnh khẩu phần hoặc gram giúp nhật ký phản ánh phần bạn thực sự dùng.</p>
         </div>
         <div class="pain reveal">
-          <div class="pain-ico">🍜</div>
-          <h3>Đoán mò calo món Việt</h3>
-          <p>App nước ngoài thiếu dữ liệu món ăn bản địa Việt Nam. Mỗi bữa ăn là một lần bạn phải tự đoán mò khẩu phần, sai số tích tụ làm chệch hướng kế hoạch.</p>
+          <div class="pain-ico">📊</div>
+          <h3>Ghi một bữa nhưng cần nhìn cả ngày</h3>
+          <p>Điều hữu ích không chỉ là calories của một món, mà còn là tổng đã ăn và phần còn lại so với mục tiêu trong ngày.</p>
         </div>
         <div class="pain reveal">
-          <div class="pain-ico">🎢</div>
-          <h3>Siết xong… lại tăng</h3>
-          <p>Giảm được 5kg rồi trả lại 6kg vì <b>không có lộ trình thoát diet</b> (reverse diet) đúng cách. Vòng lặp siết–bung lặp đi lặp lại, mỗi lần khó hơn lần trước.</p>
+          <div class="pain-ico">🧭</div>
+          <h3>Dữ liệu tiến độ dễ bị rời rạc</h3>
+          <p>Bữa ăn, cân nặng, vòng eo và đánh giá tuần cần ở cùng một nơi để bạn tiếp tục kế hoạch đã thiết lập.</p>
         </div>
       </div>
-      <p class="pain-kicker reveal">Vấn đề không nằm ở ý chí của bạn. <br>Vấn đề là bạn phải <b>tự ra mọi quyết định</b> — trong khi không có dữ liệu.</p>
+      <p class="pain-kicker reveal">CNFI gom các bước đó vào một luồng: <b>ghi bữa, kiểm tra, lưu và theo dõi trong ngày.</b></p>
     </div>
   </section>
 
@@ -485,118 +487,106 @@
   <section class="sol" id="giai-phap">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow reveal">Giải pháp</span>
-        <h2 class="reveal">CNFI Health không chỉ đếm calo. <br><span style="color:var(--primary2)">Nó ra quyết định.</span></h2>
-        <p class="sec-sub reveal">Một "bộ não" dinh dưỡng theo dõi, đo lường và điều chỉnh kế hoạch cho bạn mỗi tuần — như một huấn luyện viên làm việc bằng dữ liệu.</p>
+        <span class="eyebrow reveal">Quét bữa ăn bằng AI</span>
+        <h2 class="reveal">AI gợi ý. <br><span style="color:var(--primary2)">Bạn vẫn là người xác nhận.</span></h2>
+        <p class="sec-sub reveal">Không phải chụp xong rồi tin mù quáng. Bạn kiểm tra trước khi lưu.</p>
       </div>
 
       <div class="flow">
         <div class="flow-line"></div>
         <div class="flow-step reveal">
           <div class="flow-num">1</div>
-          <h4>Bạn log bữa &amp; cân</h4>
-          <p>Tìm món 1 chạm hoặc quét mã vạch. Cân mỗi sáng, 10 giây.</p>
+          <h4>Chụp bữa ăn</h4>
+          <p>Mở tính năng quét món và chụp phần ăn bạn muốn ghi.</p>
         </div>
         <div class="flow-step reveal">
           <div class="flow-num">2</div>
-          <h4>App ĐO TDEE thật</h4>
-          <p>Engine trao đổi chất tính từ dữ liệu ăn + cân thực tế của bạn, không phải công thức tĩnh.</p>
+          <h4>CNFI gợi ý</h4>
+          <p>AI gợi ý món và các thành phần nhận diện được trong ảnh.</p>
         </div>
         <div class="flow-step reveal">
           <div class="flow-num">3</div>
-          <h4>Quyết định tuần</h4>
-          <p>Giữ kế hoạch, refeed, diet break hay reverse diet — app tự đề xuất đúng thời điểm.</p>
+          <h4>Bạn kiểm tra</h4>
+          <p>Chỉnh món, thành phần và khẩu phần hoặc gram khi cần.</p>
         </div>
         <div class="flow-step reveal">
           <div class="flow-num">4</div>
-          <h4>Giải thích minh bạch</h4>
-          <p>Mỗi quyết định kèm lý do và mức độ chắc chắn. Không hộp đen.</p>
+          <h4>Lưu vào hôm nay</h4>
+          <p>Chỉ dữ liệu bạn đã xác nhận mới được cộng vào nhật ký trong ngày.</p>
         </div>
       </div>
 
+      <div class="center" style="margin-top:72px">
+        <span class="eyebrow reveal">Không chỉ có quét món</span>
+        <h2 class="reveal">Các công cụ cho cả ngày, không chỉ một bức ảnh.</h2>
+      </div>
       <div class="feat-grid">
-        <div class="feat reveal"><div class="feat-ico">🔬</div><h3>TDEE đo thật, không phải công thức</h3><p>Trao đổi chất được đo từ chính nhật ký ăn và cân nặng của bạn, tự cập nhật khi cơ thể thích nghi.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🧠</div><h3>R-D-R: bộ não chống chững cân</h3><p>Tự nhận diện lúc cần Refeed, Diet break hay Reverse diet. Nhớ toàn bộ hành trình — đang tốt thì giữ, có vấn đề mới chỉnh.</p></div>
-        <div class="feat reveal"><div class="feat-ico">💬</div><h3>AI Coach hiểu ngữ cảnh</h3><p>Biết bạn đang ở giai đoạn nào, quyết định tuần này là gì — và không bao giờ khuyên ngược kế hoạch đang chạy.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🍲</div><h3>10.000+ thực phẩm &amp; món ăn</h3><p>Dữ liệu món Việt &amp; quốc tế chuẩn hóa, tìm kiếm tức thì, quét mã vạch 5.000+ sản phẩm đóng gói.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🩺</div><h3>3 hệ thống đánh giá chuyển hóa</h3><p>Tiêu hóa (miễn phí), Tuyến giáp &amp; Hormone (gói Nâng cao) — nhìn ra rào cản ẩn phía sau chững cân.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🥗</div><h3>1.000+ công thức dinh dưỡng</h3><p>Chọn công thức là có ngay macro, thêm vào nhật ký hôm nay chỉ bằng 1 chạm.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🛡️</div><h3>An toàn trước tiên</h3><p>Dưới 18 tuổi, mang thai/sau sinh, có bệnh nền? App không áp chế độ nâng cao mà hướng bạn gặp chuyên gia.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🔍</div><h3>Minh bạch tuyệt đối</h3><p>Mỗi con số, mỗi quyết định đều kèm lý do và mức độ chắc chắn. Bạn luôn biết vì sao.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🎯</div><h3>Tính mục tiêu cá nhân</h3><p>Thiết lập BMI, TDEE cùng mục tiêu calories và macro làm mốc theo dõi.</p></div>
+        <div class="feat reveal"><div class="feat-ico">📷</div><h3>Quét bữa ăn bằng AI</h3><p>CNFI gợi ý món và thành phần để bạn kiểm tra trước khi lưu.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🔎</div><h3>Tra cứu &amp; nhập món</h3><p>Tìm thực phẩm, quét mã vạch sản phẩm đóng gói hoặc nhập món thủ công.</p></div>
+        <div class="feat reveal"><div class="feat-ico">⚖️</div><h3>Chỉnh khẩu phần / gram</h3><p>Điều chỉnh món và lượng ăn trước khi đưa dữ liệu vào nhật ký.</p></div>
+        <div class="feat reveal"><div class="feat-ico">📊</div><h3>Theo dõi trong ngày</h3><p>Xem calories, protein, carb, fat, fiber đã ăn và phần còn lại theo mục tiêu.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🥗</div><h3>Thư viện công thức</h3><p>Xem công thức cùng thông tin dinh dưỡng và thêm vào nhật ký khi phù hợp.</p></div>
+        <div class="feat reveal"><div class="feat-ico">📈</div><h3>Theo dõi tiến độ</h3><p>Ghi lại cân nặng và vòng eo để xem thay đổi theo thời gian.</p></div>
+        <div class="feat reveal"><div class="feat-ico">💬</div><h3>Trợ lý CNFI dạng chat</h3><p>Hỗ trợ dựa trên kế hoạch và dữ liệu có trong app.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🧭</div><h3>Đánh giá R-D-R</h3><p>Luồng đánh giá tiến độ hỗ trợ lựa chọn giai đoạn như tiếp tục kế hoạch, refeed, diet break, reverse diet hoặc duy trì khi phù hợp.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🩺</div><h3>Các bảng đánh giá</h3><p>Luồng đánh giá tiêu hóa, tuyến giáp và hormone được hiển thị theo quyền lợi từng gói.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🛡️</div><h3>An toàn trước tiên</h3><p>Trường hợp nhạy cảm được nhắc tham khảo bác sĩ hoặc chuyên gia thay vì tự áp dụng chế độ nâng cao.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🔍</div><h3>Thông tin để kiểm tra</h3><p>Kế hoạch và đánh giá trong app đi cùng phần giải thích để bạn xem lại trước khi tiếp tục.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ══ KHÁC BIỆT / CHỨNG MINH ══ -->
+  <!-- ══ THEO DÕI TRONG NGÀY ══ -->
   <section id="khac-biet">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow reveal">Chứng minh sự khác biệt</span>
-        <h2 class="reveal">Đặt cạnh nhau là thấy ngay</h2>
-        <p class="sec-sub reveal">Hầu hết ứng dụng dừng lại ở việc <b>ghi chép</b>. CNFI Health được xây để <b>ra quyết định</b>.</p>
+        <span class="eyebrow reveal">Theo dõi trong ngày</span>
+        <h2 class="reveal">Một bữa vừa ghi sẽ cập nhật bức tranh trong ngày.</h2>
+        <p class="sec-sub reveal">CNFI tổng hợp calories và macro từ các bữa đã ghi, rồi so với mục tiêu bạn đã thiết lập.</p>
       </div>
 
       <div class="cmp reveal">
         <div class="cmp-row cmp-head">
-          <div class="cmp-c1">Tiêu chí</div>
-          <div class="cmp-c2">App đếm calo thường</div>
-          <div class="cmp-c3">CNFI Health</div>
+          <div class="cmp-c1">Khi bạn ghi</div>
+          <div class="cmp-c2">CNFI tổng hợp</div>
+          <div class="cmp-c3">Bạn nhìn thấy</div>
         </div>
         <div class="cmp-row">
-          <div class="cmp-c1">TDEE của bạn</div>
-          <div class="cmp-c2"><span class="x">✕</span>Công thức tĩnh, tính 1 lần</div>
-          <div class="cmp-c3"><span class="v">✓</span>ĐO từ dữ liệu thật, tự cập nhật liên tục</div>
+          <div class="cmp-c1">Bữa ăn đã xác nhận</div>
+          <div class="cmp-c2">Calories và macro từ các món đã lưu</div>
+          <div class="cmp-c3"><span class="v">✓</span>Tổng đã ăn trong ngày</div>
         </div>
         <div class="cmp-row">
-          <div class="cmp-c1">Khi chững cân</div>
-          <div class="cmp-c2"><span class="x">✕</span>"Ăn ít hơn nữa"</div>
-          <div class="cmp-c3"><span class="v">✓</span>R-D-R tự đề xuất refeed / diet break đúng lúc</div>
+          <div class="cmp-c1">Mục tiêu đã thiết lập</div>
+          <div class="cmp-c2">Calories, protein, carb, fat và fiber</div>
+          <div class="cmp-c3"><span class="v">✓</span>Phần còn lại trong ngày</div>
         </div>
         <div class="cmp-row">
-          <div class="cmp-c1">Kết thúc giảm cân</div>
-          <div class="cmp-c2"><span class="x">✕</span>Tự bơi, dễ tăng lại</div>
-          <div class="cmp-c3"><span class="v">✓</span>Lộ trình reverse diet có kiểm soát</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-c1">Món ăn &amp; Mã vạch</div>
-          <div class="cmp-c2"><span class="x">✕</span>Ít, sai khẩu phần, đoán mò</div>
-          <div class="cmp-c3"><span class="v">✓</span>10.000+ thực phẩm &amp; món ăn + 5.000+ mã vạch</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-c1">AI trò chuyện</div>
-          <div class="cmp-c2"><span class="x">✕</span>Trả lời chung chung</div>
-          <div class="cmp-c3"><span class="v">✓</span>Nhớ hành trình + kế hoạch tuần, không khuyên ngược</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-c1">Giải thích quyết định</div>
-          <div class="cmp-c2"><span class="x">✕</span>Hộp đen</div>
-          <div class="cmp-c3"><span class="v">✓</span>Lý do + mức độ chắc chắn cho từng quyết định</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-c1">An toàn sức khỏe</div>
-          <div class="cmp-c2"><span class="x">✕</span>Ai cũng nhận kế hoạch như nhau</div>
-          <div class="cmp-c3"><span class="v">✓</span>Safety Gate chặn trường hợp nhạy cảm, hướng gặp chuyên gia</div>
+          <div class="cmp-c1">Nhật ký được cập nhật</div>
+          <div class="cmp-c2">Dữ liệu từ các bữa bạn đã ghi</div>
+          <div class="cmp-c3"><span class="v">✓</span>Bức tranh dinh dưỡng trong ngày</div>
         </div>
       </div>
 
       <div class="sci-grid">
         <div class="sci reveal">
-          <div class="sci-src">THEO NIDDK</div>
-          <p>Mốc mục tiêu lành mạnh: giảm <b>5–10% cân nặng trong 6 tháng</b> — app đặt mốc theo chuẩn này, không hứa hẹn thần tốc.</p>
+          <div class="sci-src">ĐÃ ĂN</div>
+          <p>Tổng calories và macro từ những bữa bạn đã xác nhận và lưu.</p>
         </div>
         <div class="sci reveal">
-          <div class="sci-src">THEO CDC</div>
-          <p>Tốc độ giảm bền vững khoảng <b>0,5–1 kg mỗi tuần</b> — kế hoạch calo của app luôn nằm trong vùng an toàn này.</p>
+          <div class="sci-src">CÒN LẠI</div>
+          <p>Khoảng còn lại trong ngày được tính so với mục tiêu đã thiết lập.</p>
         </div>
         <div class="sci reveal">
-          <div class="sci-src">THEO WHO</div>
-          <p>Người trưởng thành cần tối thiểu <b>150 phút vận động mỗi tuần</b> — app tính vận động vào bức tranh năng lượng tổng.</p>
+          <div class="sci-src">THEO MỤC TIÊU</div>
+          <p>Calories, protein, carb, fat và fiber được trình bày cùng một nơi.</p>
         </div>
       </div>
 
       <div class="honest reveal">
-        Chúng tôi <b>không</b> cam kết "giảm 10kg trong 30 ngày". <br>
-        Chúng tôi cam kết: <b>mỗi quyết định đều có dữ liệu và lý do</b> — và ứng dụng không thay thế tư vấn y khoa.
+        Mỗi con số bắt đầu từ món và khẩu phần <b>bạn đã xác nhận</b>. <br>
+        Bạn có thể kiểm tra lại nhật ký trước khi tiếp tục kế hoạch.
       </div>
     </div>
   </section>
@@ -606,7 +596,7 @@
     <div class="wrap">
       <div class="center">
         <span class="eyebrow reveal">Xem app làm việc</span>
-        <h2 class="reveal">4 bước — phần khó nhất app lo</h2>
+        <h2 class="reveal">Xem CNFI hoạt động từ lúc chụp đến khi lưu.</h2>
       </div>
       <div class="demo-grid">
         <div>
@@ -635,31 +625,32 @@
                   <div class="macro-bar"><div class="macro-fill mf" data-w="82%" style="background:#5ec4d6"></div></div>
                   <div class="macro-row"><span>Fat</span><span>44 / 55g</span></div>
                   <div class="macro-bar"><div class="macro-fill mf" data-w="80%" style="background:#e8b64c"></div></div>
+                  <div class="macro-row"><span>Fiber</span><span>18 / 25g</span></div>
+                  <div class="macro-bar"><div class="macro-fill mf" data-w="72%" style="background:#b58bdb"></div></div>
                   <div class="meal-chip"><div>🍚 Cơm tấm sườn (1 phần)</div><span>612 kcal</span></div>
-                  <div class="meal-chip"><div>🥗 Ức gà áp chảo + salad</div><span>420 kcal</span></div>
                 </div>
 
-                <!-- Screen 2: Quyết định tuần -->
+                <!-- Screen 2: Kiểm tra bữa quét -->
                 <div class="pscreen" data-s="1">
-                  <div class="ps-title">Quyết định tuần này</div>
+                  <div class="ps-title">Kiểm tra trước khi lưu</div>
                   <div class="dec-card">
-                    <span class="dec-tag">REFEED · THỨ 7</span>
-                    <h5>Nạp lại có kiểm soát 1 ngày</h5>
-                    <p>Cân chững 14 ngày dù tuân thủ tốt. Tăng carb có kiểm soát để nạp lại glycogen và hỗ trợ hormone — rồi quay lại kế hoạch.</p>
-                    <div class="dec-meta"><span>Độ chắc chắn: CAO</span><span>Dựa trên 21 ngày dữ liệu</span></div>
+                    <span class="dec-tag">AI GỢI Ý</span>
+                    <h5>Cơm tấm sườn · 1 phần</h5>
+                    <p>Cơm trắng 180g · Sườn nướng 120g · Đồ chua 60g. Kiểm tra từng thành phần và chỉnh lượng ăn nếu cần.</p>
+                    <div class="dec-meta"><span>Chỉnh khẩu phần / gram</span><span>Thêm hoặc bỏ món</span></div>
                   </div>
-                  <div class="dec-note">📌 Sau refeed, cân có thể nhích lên tạm thời — phần lớn là nước và glycogen, không phải mỡ. Hãy nhìn xu hướng 2–3 tuần.</div>
-                  <div class="dec-note" style="margin-top:8px">❤️ App nhớ toàn bộ hành trình và không đổi kế hoạch tùy hứng — đang tốt thì giữ, có vấn đề mới điều chỉnh.</div>
+                  <div class="dec-note">📌 CNFI chỉ cộng bữa ăn vào hôm nay sau khi bạn xác nhận và lưu.</div>
+                  <div class="dec-note" style="margin-top:8px">✓ Bạn vẫn là người quyết định dữ liệu nào được đưa vào nhật ký.</div>
                 </div>
 
                 <!-- Screen 3: AI Coach -->
                 <div class="pscreen" data-s="2">
                   <div class="ps-title">Trợ lý CNFI Health</div>
-                  <div class="bub bub-u">Tối nay có tiệc buffet, tôi nên làm gì? 😅</div>
-                  <div class="bub bub-a">Tuần này bạn đang có lịch <b>refeed vào thứ 7</b> — nếu được, hãy dời buffet vào hôm đó là đẹp nhất.</div>
-                  <div class="bub bub-a">Nếu không dời được: ưu tiên <b>đạm trước</b> (hải sản, thịt nạc), rau đi kèm, và bỏ qua nước ngọt. Ngày mai quay lại kế hoạch bình thường, không cần "nhịn bù".</div>
-                  <div class="bub bub-u">Vậy có phải hủy kế hoạch tuần không?</div>
-                  <div class="bub bub-a">Không. Kế hoạch tuần vẫn giữ nguyên — <b>một bữa không phá được xu hướng 3 tuần</b> của bạn. 💪</div>
+                  <div class="bub bub-u">Tôi nên xem gì trước khi ghi bữa tối?</div>
+                  <div class="bub bub-a">Bạn có thể mở phần <b>Còn lại trong ngày</b> để xem calories và macro so với mục tiêu đã thiết lập.</div>
+                  <div class="bub bub-a">Khi ghi bữa, hãy kiểm tra lại món và <b>khẩu phần / gram</b> trước khi lưu.</div>
+                  <div class="bub bub-u">Câu trả lời này dựa trên đâu?</div>
+                  <div class="bub bub-a">Trợ lý CNFI hỗ trợ dựa trên <b>kế hoạch và dữ liệu có trong app</b>.</div>
                 </div>
 
               </div>
@@ -667,17 +658,17 @@
           </div>
           <div class="demo-tabs">
             <button class="demo-tab on" data-t="0">Hôm nay</button>
-            <button class="demo-tab" data-t="1">Quyết định tuần</button>
+            <button class="demo-tab" data-t="1">Quét bữa</button>
             <button class="demo-tab" data-t="2">AI Coach</button>
           </div>
         </div>
         <div>
-          <div class="step reveal"><div class="step-n">1</div><div><h4>Log bữa trong 1 chạm</h4><p>Tìm món Việt hoặc quét mã vạch — macro tự cộng dồn, thấy ngay phần còn lại của hôm nay.</p></div></div>
-          <div class="step reveal"><div class="step-n">2</div><div><h4>App đo &amp; học cơ thể bạn</h4><p>Mỗi lần bạn cân, engine trao đổi chất hiệu chỉnh TDEE thật — càng dùng càng chính xác.</p></div></div>
-          <div class="step reveal"><div class="step-n">3</div><div><h4>Nhận quyết định mỗi tuần</h4><p>Giữ kế hoạch, refeed thứ 7 hay diet break — app đề xuất kèm lý do và mức độ chắc chắn.</p></div></div>
-          <div class="step reveal"><div class="step-n">4</div><div><h4>Hỏi AI Coach bất cứ lúc nào</h4><p>Trợ lý biết kế hoạch đang chạy của bạn — trả lời đúng ngữ cảnh, không khuyên ngược.</p></div></div>
+          <div class="step reveal"><div class="step-n">1</div><div><h4>Chụp bữa ăn</h4><p>Dùng quét món AI khi bạn muốn bắt đầu từ một bức ảnh.</p></div></div>
+          <div class="step reveal"><div class="step-n">2</div><div><h4>Kiểm tra gợi ý</h4><p>Xem lại món và thành phần CNFI gợi ý trước khi dùng dữ liệu.</p></div></div>
+          <div class="step reveal"><div class="step-n">3</div><div><h4>Chỉnh khẩu phần / gram</h4><p>Sửa lượng ăn hoặc dùng tra cứu, quét mã vạch và nhập thủ công khi phù hợp.</p></div></div>
+          <div class="step reveal"><div class="step-n">4</div><div><h4>Lưu và xem phần còn lại</h4><p>Bữa vừa lưu cập nhật calories và macro trong ngày theo mục tiêu đã thiết lập.</p></div></div>
           <div style="margin-top:28px" class="reveal">
-            <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" target="_blank" rel="noopener">Trải nghiệm miễn phí ngay →</a>
+            <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="feature-demo" target="_blank" rel="noopener">Bắt đầu miễn phí</a>
           </div>
         </div>
       </div>
@@ -689,8 +680,7 @@
     <div class="wrap">
       <div class="center">
         <span class="eyebrow reveal">Bảng giá</span>
-        <h2 class="reveal">Bắt đầu miễn phí. <br>Nâng cấp khi bạn muốn cả "bộ não".</h2>
-        <div class="promo-pill reveal">🎁 ƯU ĐÃI RA MẮT — GIẢM 50% TẤT CẢ GÓI NÂNG CAO</div>
+        <h2 class="reveal">Bắt đầu miễn phí. <br>Nâng cấp khi bạn cần thêm công cụ.</h2>
       </div>
 
       <div class="price-grid">
@@ -700,25 +690,25 @@
           <div class="plan-price"><span class="p-new">0đ</span></div>
           <div class="plan-note">Dùng lâu dài, không giới hạn ngày</div>
           <ul class="plan-feats">
-            <li><span class="tick">✓</span><span>Log bữa &amp; tra cứu <b>10.000+ thực phẩm &amp; món ăn</b>, quét mã vạch <b>5.000+ sản phẩm</b></span></li>
-            <li><span class="tick">✓</span><span>TDEE &amp; mục tiêu macro cá nhân hóa</span></li>
-            <li><span class="tick">✓</span><span>Theo dõi cân nặng, số đo mỗi ngày</span></li>
+            <li><span class="tick">✓</span><span>Log bữa, tra cứu thực phẩm &amp; món ăn, quét mã vạch sản phẩm đóng gói</span></li>
+            <li><span class="tick">✓</span><span>BMI, TDEE &amp; mục tiêu macro cá nhân</span></li>
+            <li><span class="tick">✓</span><span>Theo dõi calories, macro, cân nặng và số đo</span></li>
             <li><span class="tick">✓</span><span>Hệ thống đánh giá <b>tiêu hóa</b></span></li>
-            <li><span class="tick">✓</span><span>1.000+ công thức dinh dưỡng</span></li>
-            <li><span class="tick">✓</span><span>Trợ lý AI với hạn mức cơ bản</span></li>
+            <li><span class="tick">✓</span><span>Thư viện công thức dinh dưỡng</span></li>
+            <li><span class="tick">✓</span><span>Trợ lý CNFI với hạn mức cơ bản</span></li>
           </ul>
-          <a class="btn btn-ghost" href="https://app.hocviensogiambeo.vn" target="_blank" rel="noopener">Tạo tài khoản miễn phí</a>
+          <a class="btn btn-ghost" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="pricing-free" target="_blank" rel="noopener">Tạo tài khoản miễn phí</a>
         </div>
 
         <!-- THÁNG -->
         <div class="price-card reveal">
           <div class="plan-name">Nâng cao · Tháng</div>
           <div class="plan-price"><span class="p-old">199.000đ</span><span class="p-new">99.000đ</span><span class="p-unit">/tháng</span></div>
-          <div class="plan-note"><b>−50%</b> ưu đãi ra mắt</div>
+          <div class="plan-note">Giá hiện tại trên trang thanh toán</div>
           <ul class="plan-feats">
             <li><span class="tick">✓</span><span><b>Tất cả tính năng miễn phí</b>, cộng thêm:</span></li>
-            <li><span class="tick">✓</span><span>Lộ trình <b>R-D-R chuyên sâu</b> + áp dụng kế hoạch tuần</span></li>
-            <li><span class="tick">✓</span><span>6 protocol nâng cao: zig-zag, refeed 5:2, carb cycling…</span></li>
+            <li><span class="tick">✓</span><span>Luồng <b>R-D-R chuyên sâu</b> + áp dụng kế hoạch tuần</span></li>
+            <li><span class="tick">✓</span><span>Các protocol nâng cao theo tính năng trong app</span></li>
             <li><span class="tick">✓</span><span>Bảng đánh giá <b>Tuyến giáp &amp; Hormone</b></span></li>
             <li><span class="tick">✓</span><span>Trợ lý AI hạn mức mở rộng</span></li>
             <li><span class="tick">✓</span><span>Biểu đồ tiến độ đầy đủ + nhắc nhở thông minh</span></li>
@@ -728,26 +718,26 @@
 
         <!-- NĂM -->
         <div class="price-card hot reveal">
-          <div class="hot-badge">⭐ PHỔ BIẾN NHẤT — TIẾT KIỆM 58%</div>
+          <div class="hot-badge">GÓI 12 THÁNG</div>
           <div class="plan-name">Nâng cao · Năm</div>
-          <div class="plan-price"><span class="p-old">990.000đ</span><span class="p-new">499.000đ</span><span class="p-unit">/năm</span></div>
-          <div class="plan-note">Chỉ <b>≈41.500đ/tháng</b> — rẻ hơn 58% so với trả tháng</div>
+          <div class="plan-price"><span class="p-old">970.000đ</span><span class="p-new">499.000đ</span><span class="p-unit">/năm</span></div>
+          <div class="plan-note">Tương đương khoảng <b>41.600đ/tháng</b> khi quy đổi theo 12 tháng</div>
           <ul class="plan-feats">
             <li><span class="tick">✓</span><span><b>Toàn bộ quyền lợi gói tháng</b> trong 12 tháng</span></li>
-            <li><span class="tick">✓</span><span>Khóa giá ưu đãi suốt kỳ hạn</span></li>
-            <li><span class="tick">✓</span><span>Đủ thời gian cho 1 chu trình giảm mỡ trọn vẹn: siết → phá chững → reverse → giữ cân</span></li>
-            <li><span class="tick">✓</span><span>Không tự động trừ tiền — bạn làm chủ việc gia hạn</span></li>
+            <li><span class="tick">✓</span><span>Quyền lợi Nâng cao trong kỳ hạn 12 tháng</span></li>
+            <li><span class="tick">✓</span><span>Theo dõi biểu đồ tiến độ trong suốt kỳ hạn</span></li>
+            <li><span class="tick">✓</span><span>Thanh toán một lần cho kỳ hạn hiện tại</span></li>
           </ul>
-          <a class="btn btn-lime" href="https://offer.hocviensogiambeo.vn/trang-thanh-toan-1-nam-910643" target="_blank" rel="noopener">Nâng cấp gói năm −58%</a>
+          <a class="btn btn-lime" href="https://offer.hocviensogiambeo.vn/trang-thanh-toan-1-nam-910643" target="_blank" rel="noopener">Nâng cấp gói năm</a>
         </div>
       </div>
 
-      <p class="price-foot reveal">* Ưu đãi ra mắt −50% chỉ áp dụng giới hạn trong 1 tháng đầu tiên. <br>Thanh toán qua cổng của Học viện Số Giảm Béo — kích hoạt gói Nâng cao ngay sau khi thanh toán. Hệ thống không tự động trừ tiền âm thầm.</p>
+      <p class="price-foot reveal">Giá tại trang thanh toán là giá áp dụng cuối cùng. Các gói trả phí mở quyền lợi theo kỳ hạn đã chọn.</p>
     </div>
   </section>
 
   <!-- ══ FAQ ══ -->
-  <section style="padding-top:20px">
+  <section id="faq" style="padding-top:20px">
     <div class="wrap">
       <div class="center">
         <span class="eyebrow reveal">Câu hỏi thường gặp</span>
@@ -755,23 +745,23 @@
       </div>
       <div class="faq-list">
         <div class="faq reveal">
-          <button class="faq-q">Bản miễn phí dùng được những gì? Có bị giới hạn ngày không?<span class="pm">+</span></button>
-          <div class="faq-a"><div>Bản miễn phí dùng lâu dài, không giới hạn ngày: log bữa và tra cứu 10.000+ thực phẩm &amp; món ăn, quét mã vạch 5.000+ sản phẩm, TDEE &amp; mục tiêu macro cá nhân hóa, theo dõi cân nặng/số đo, hệ thống đánh giá tiêu hóa, 1.000+ công thức dinh dưỡng và trợ lý AI với hạn mức cơ bản.</div></div>
+          <button class="faq-q" type="button" aria-expanded="false">Bản miễn phí dùng được những gì? Có bị giới hạn ngày không?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Bản miễn phí dùng lâu dài, không giới hạn ngày: log bữa, tra cứu thực phẩm và món ăn, quét mã vạch sản phẩm đóng gói, xem mục tiêu TDEE và macro cá nhân, theo dõi cân nặng/số đo, dùng bảng đánh giá tiêu hóa, thư viện công thức và trợ lý CNFI với hạn mức cơ bản.</div></div>
         </div>
         <div class="faq reveal">
-          <button class="faq-q">Gói Nâng cao mở thêm gì mà đáng tiền?<span class="pm">+</span></button>
-          <div class="faq-a"><div>Phần "bộ não" sâu nhất: lộ trình R-D-R chuyên sâu với áp dụng kế hoạch tuần, 6 protocol nâng cao (zig-zag, refeed 5:2, carb cycling, cyclical keto…), bảng đánh giá Tuyến giáp &amp; Hormone, trợ lý AI hạn mức mở rộng, biểu đồ tiến độ đầy đủ và nhắc nhở thông minh. Đây là những thứ giúp bạn vượt chững cân và giữ được kết quả.</div></div>
+          <button class="faq-q" type="button" aria-expanded="false">Gói Nâng cao mở thêm những gì?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Gói Nâng cao bổ sung luồng R-D-R chuyên sâu với áp dụng kế hoạch tuần, các protocol nâng cao có trong app, bảng đánh giá Tuyến giáp &amp; Hormone, hạn mức trợ lý CNFI mở rộng, biểu đồ tiến độ đầy đủ và nhắc nhở.</div></div>
         </div>
         <div class="faq reveal">
-          <button class="faq-q">Có bị tự động trừ tiền hàng tháng không?<span class="pm">+</span></button>
+          <button class="faq-q" type="button" aria-expanded="false">Có bị tự động trừ tiền hàng tháng không?<span class="pm">+</span></button>
           <div class="faq-a"><div>Không. Gói Nâng cao kích hoạt qua cổng thanh toán của Học viện Số Giảm Béo. Bạn gia hạn theo tháng hoặc năm tùy nhu cầu — hệ thống không tự động trừ tiền âm thầm, bạn hoàn toàn làm chủ.</div></div>
         </div>
         <div class="faq reveal">
-          <button class="faq-q">Đăng nhập có phức tạp không? Đổi điện thoại có mất dữ liệu?<span class="pm">+</span></button>
+          <button class="faq-q" type="button" aria-expanded="false">Đăng nhập có phức tạp không? Đổi điện thoại có mất dữ liệu?<span class="pm">+</span></button>
           <div class="faq-a"><div>Đăng nhập bằng email + mã 6 số gửi qua email — không cần nhớ mật khẩu. Toàn bộ dữ liệu lưu trên đám mây: đổi máy, chỉ cần đăng nhập lại là hành trình của bạn còn nguyên.</div></div>
         </div>
         <div class="faq reveal">
-          <button class="faq-q">App có thay được bác sĩ / chuyên gia dinh dưỡng không?<span class="pm">+</span></button>
+          <button class="faq-q" type="button" aria-expanded="false">App có thay được bác sĩ / chuyên gia dinh dưỡng không?<span class="pm">+</span></button>
           <div class="faq-a"><div>Không — và chúng tôi nói rõ điều đó ngay trong app. Nếu bạn dưới 18 tuổi, đang mang thai/sau sinh, có bệnh nền hoặc tiền sử rối loạn ăn uống, Safety Gate sẽ không áp chế độ nâng cao mà hướng bạn gặp huấn luyện viên/chuyên gia. Thông tin trong app là tham khảo theo phương pháp CNFI Health, không thay tư vấn y khoa.</div></div>
         </div>
       </div>
@@ -782,14 +772,14 @@
   <section style="padding-top:10px">
     <div class="wrap">
       <div class="final reveal">
-        <span class="eyebrow">Sẵn sàng chưa?</span>
-        <h2>Đừng bắt đầu lại từ đầu vào thứ 2 tuần sau. <br><span style="color:var(--primary2)">Bắt đầu có dữ liệu từ hôm nay.</span></h2>
-        <p class="sec-sub">Tạo tài khoản miễn phí trong 1 phút. Khi bạn cần cả "bộ não" — ưu đãi ra mắt −50% đang chờ.</p>
+        <span class="eyebrow">Bắt đầu</span>
+        <h2>Ghi bữa đầu tiên hôm nay. <br><span style="color:var(--primary2)">Để biết hôm nay còn bao nhiêu.</span></h2>
+        <p class="sec-sub">Bắt đầu bằng bản miễn phí và nâng cấp khi bạn cần thêm công cụ.</p>
         <div class="hero-ctas">
-          <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" target="_blank" rel="noopener">Dùng thử miễn phí ngay →</a>
-          <a class="btn btn-ghost" href="https://offer.hocviensogiambeo.vn/trang-thanh-toan-1-nam-910643" target="_blank" rel="noopener">Lấy gói năm −58%</a>
+          <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="final-cta" target="_blank" rel="noopener">BẮT ĐẦU MIỄN PHÍ</a>
+          <a class="btn btn-ghost" href="#pricing">XEM BẢNG GIÁ</a>
         </div>
-        <div class="hero-trust">Không cần thẻ để bắt đầu · Không tự động trừ tiền · Dữ liệu của bạn là của bạn</div>
+        <div class="hero-trust">Bản miễn phí dùng lâu dài · Không cần thẻ để bắt đầu</div>
       </div>
     </div>
   </section>
@@ -800,10 +790,10 @@
       <div class="foot-grid">
         <div>
           <a class="logo" href="#top" style="margin-bottom:14px"><span class="logo-dot"></span>CNFI&nbsp;<b>Health</b></a>
-          <p>Sản phẩm của <b>HVSGB — Học Viện Số Giảm Béo</b>. Ứng dụng hỗ trợ dinh dưỡng &amp; giảm mỡ dựa trên dữ liệu; thông tin mang tính tham khảo theo phương pháp CNFI Health, <b>không thay thế tư vấn, chẩn đoán hay điều trị y khoa</b>. Mốc mục tiêu &amp; tốc độ giảm cân bám theo khuyến nghị công khai của NIDDK, CDC và WHO.</p>
+          <p>Sản phẩm của <b>HVSGB — Học Viện Số Giảm Béo</b>. Ứng dụng hỗ trợ dinh dưỡng &amp; giảm mỡ dựa trên dữ liệu và mục tiêu bạn thiết lập; thông tin mang tính tham khảo theo phương pháp CNFI Health, <b>không thay thế tư vấn, chẩn đoán hay điều trị y khoa</b>.</p>
         </div>
         <div class="foot-links" style="align-items:flex-start">
-          <a href="https://app.hocviensogiambeo.vn" target="_blank" rel="noopener">Mở ứng dụng</a>
+          <a href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="footer" target="_blank" rel="noopener">Mở ứng dụng</a>
           <a href="#pricing">Bảng giá</a>
           <a href="https://hocviensogiambeo.vn/" target="_blank" rel="noopener">Hỗ trợ</a>
         </div>
@@ -814,8 +804,8 @@
 
   <!-- ══ STICKY CTA (mobile) ══ -->
   <div class="sticky-cta" id="sticky-cta">
-    <a class="btn btn-ghost" href="https://app.hocviensogiambeo.vn" target="_blank" rel="noopener">Dùng miễn phí</a>
-    <a class="btn btn-lime" href="#pricing">Nâng cấp −50%</a>
+    <a class="btn btn-ghost" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="sticky" target="_blank" rel="noopener">Dùng miễn phí</a>
+    <a class="btn btn-lime" href="#pricing">Xem bảng giá</a>
   </div>
 
 </div>
@@ -831,6 +821,54 @@
   var root = document.getElementById('cnfi-landing');
   if (!root) return;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ════ ATTRIBUTION — allowlist UTM/fbclid, không thu thập PII ════ */
+  var attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  var sourceParams = new URLSearchParams(window.location.search);
+  var attribution = {};
+  attributionKeys.forEach(function (key) {
+    var value = sourceParams.get(key);
+    if (value) attribution[key] = value.slice(0, 500);
+  });
+
+  function copyFields(base, extra) {
+    var out = {}, key;
+    for (key in base) if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
+    for (key in extra) if (Object.prototype.hasOwnProperty.call(extra, key)) out[key] = extra[key];
+    return out;
+  }
+
+  function trackEvent(name, details) {
+    var payload = copyFields(attribution, details || {});
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(copyFields({ event: name }, payload));
+    try { window.dispatchEvent(new CustomEvent('cnfi:' + name, { detail: payload })); } catch (e) {}
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, payload); } catch (e) {}
+    try { if (typeof window.fbq === 'function') window.fbq('trackCustom', name, payload); } catch (e) {}
+  }
+
+  function preserveAppAttribution(link) {
+    var destination;
+    try { destination = new URL(link.getAttribute('href'), window.location.href); } catch (e) { return; }
+    if (destination.hostname.toLowerCase() !== 'app.hocviensogiambeo.vn') return;
+    attributionKeys.forEach(function (key) {
+      if (attribution[key] && !destination.searchParams.has(key)) destination.searchParams.set(key, attribution[key]);
+    });
+    link.setAttribute('href', destination.toString());
+  }
+
+  root.querySelectorAll('a[data-app-cta]').forEach(function (link) {
+    preserveAppAttribution(link);
+    link.addEventListener('click', function () {
+      preserveAppAttribution(link);
+      trackEvent('click_to_app', { cta: link.getAttribute('data-cta') || 'unknown' });
+    });
+  });
+
+  if (!window.__cnfiLandingViewTracked) {
+    window.__cnfiLandingViewTracked = true;
+    trackEvent('landing_view', {});
+  }
 
   /* ════ THREE.JS — hạt lơ lửng + khối wireframe ở hero ════ */
   (function heroThree() {
@@ -928,18 +966,18 @@
   if (hasGsap && !reduceMotion) {
     // Hero vào trang
     var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    intro.from('#hero-badge', { y: 24, autoAlpha: 0, duration: 0.7 })
-         .from('#hero-h1',    { y: 34, autoAlpha: 0, duration: 0.9 }, '-=0.4')
-         .from('#hero-sub',   { y: 26, autoAlpha: 0, duration: 0.8 }, '-=0.55')
-         .from('#hero-ctas',  { y: 22, autoAlpha: 0, duration: 0.7 }, '-=0.5')
-         .from('#hero-trust', { autoAlpha: 0, duration: 0.6 }, '-=0.4')
-         .from('#hero-stats .stat', { y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.09 }, '-=0.35');
+    intro.from('#hero-badge', { y: 24, duration: 0.7 })
+         .from('#hero-h1',    { y: 34, duration: 0.9 }, '-=0.4')
+         .from('#hero-sub',   { y: 26, duration: 0.8 }, '-=0.55')
+         .from('#hero-ctas',  { y: 22, duration: 0.7 }, '-=0.5')
+         .from('#hero-trust', { y: 12, duration: 0.6 }, '-=0.4')
+         .from('#hero-stats .stat', { y: 30, duration: 0.7, stagger: 0.09 }, '-=0.35');
 
     // Reveal khi cuộn
     if (window.ScrollTrigger) {
       gsap.utils.toArray('#cnfi-landing .reveal').forEach(function (el) {
         gsap.from(el, {
-          y: 40, autoAlpha: 0, duration: 0.85, ease: 'power3.out',
+          y: 40, duration: 0.85, ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 88%', once: true }
         });
       });
@@ -947,7 +985,7 @@
       gsap.utils.toArray('#cnfi-landing .cmp-row').forEach(function (row, i) {
         if (i === 0) return;
         gsap.from(row, {
-          x: -24, autoAlpha: 0, duration: 0.5, ease: 'power2.out',
+          x: -24, duration: 0.5, ease: 'power2.out',
           scrollTrigger: { trigger: row, start: 'top 92%', once: true }
         });
       });
@@ -992,10 +1030,10 @@
       }
     }
     if (idx === 2 && hasGsap && !reduceMotion) {
-      gsap.from('#cnfi-landing .pscreen[data-s="2"] .bub', { y: 16, autoAlpha: 0, duration: 0.45, stagger: 0.35, ease: 'power2.out' });
+      gsap.from('#cnfi-landing .pscreen[data-s="2"] .bub', { y: 16, duration: 0.45, stagger: 0.35, ease: 'power2.out' });
     }
     if (idx === 1 && hasGsap && !reduceMotion) {
-      gsap.from('#cnfi-landing .pscreen[data-s="1"] > *', { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.15, ease: 'power2.out' });
+      gsap.from('#cnfi-landing .pscreen[data-s="1"] > *', { y: 18, duration: 0.5, stagger: 0.15, ease: 'power2.out' });
     }
   }
 
@@ -1035,19 +1073,28 @@
     var q = f.querySelector('.faq-q'), a = f.querySelector('.faq-a');
     q.addEventListener('click', function () {
       var open = f.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
       a.style.maxHeight = open ? a.scrollHeight + 'px' : '0';
     });
   });
 
-  /* ── Sticky CTA mobile: hiện sau hero, ẩn ở pricing/footer ── */
+  /* ── Sticky CTA mobile: hiện giữa trang, ẩn ở demo/pricing/FAQ/cuối trang ── */
   var sticky = document.getElementById('sticky-cta');
   var hero = root.querySelector('.hero');
+  var demo = document.getElementById('demo');
   var pricing = document.getElementById('pricing');
+  var faq = document.getElementById('faq');
+  var finalSection = root.querySelector('.final').closest('section');
+  var footer = root.querySelector('footer');
   if (sticky && 'IntersectionObserver' in window) {
-    var pastHero = false, inPricing = false;
-    function updateSticky() { sticky.classList.toggle('show', pastHero && !inPricing); }
+    var pastHero = false, inDemo = false, inPricing = false, inFaq = false, inFinal = false, inFooter = false;
+    function updateSticky() { sticky.classList.toggle('show', pastHero && !inDemo && !inPricing && !inFaq && !inFinal && !inFooter); }
     new IntersectionObserver(function (en) { pastHero = !en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(hero);
+    new IntersectionObserver(function (en) { inDemo = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(demo);
     new IntersectionObserver(function (en) { inPricing = en[0].isIntersecting; updateSticky(); }, { threshold: 0.12 }).observe(pricing);
+    new IntersectionObserver(function (en) { inFaq = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(faq);
+    new IntersectionObserver(function (en) { inFinal = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(finalSection);
+    new IntersectionObserver(function (en) { inFooter = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(footer);
   }
 })();
 </script>
