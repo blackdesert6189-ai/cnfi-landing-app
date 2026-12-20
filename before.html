@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNFI Health — Ghi bữa, theo dõi calories và macro mỗi ngày</title>
+<meta name="description" content="Chụp món, tìm thực phẩm hoặc nhập nhanh. CNFI giúp bạn kiểm tra khẩu phần trước khi lưu và theo dõi calories, protein, carb, fat, fiber trong ngày.">
+<meta property="og:title" content="CNFI Health — Ghi bữa dễ hơn. Biết hôm nay còn bao nhiêu.">
+<meta property="og:description" content="Quét bữa bằng AI, tra cứu hoặc nhập món, kiểm tra khẩu phần và theo dõi calories cùng macro mỗi ngày.">
+<meta property="og:type" content="website">
+<!-- Meta Pixel removed in this preview copy so screenshots do not send events -->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  CNFI HEALTH — SALES LANDING PAGE cho GoHighLevel
+  Cách dùng trong GHL: tạo 1 funnel page trống → kéo 1 element
+  "Custom JS/HTML" full-width → dán TOÀN BỘ nội dung từ dòng
+  <div id="cnfi-landing"> đến hết </script> cuối file.
+  (Hoặc host file này và nhúng iframe.)
+  Link thanh toán & giá lấy từ CONFIG thật trong index.html (v553).
+  ═══════════════════════════════════════════════════════════════
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+<!-- ▼▼▼ GHL: COPY TỪ ĐÂY ĐẾN HẾT FILE ▼▼▼ -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  /* ── Reset & tokens (scoped cho #cnfi-landing) ─────────────── */
+  #cnfi-landing, #cnfi-landing * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:auto; }
+  body { margin:0; background:#070a06; }
+  #cnfi-landing {
+    --bg:#070a06; --bg2:#0c110a; --card:#11170e; --card2:#161e12;
+    --border:rgba(154,201,59,.16); --border2:rgba(255,255,255,.08);
+    --primary:#9ac93b; --primary2:#c8f261; --danger:#ff7a6b;
+    --text:#eef3e8; --text2:#b9c4ae; --text3:#8a9580;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:var(--bg); color:var(--text);
+    overflow-x:hidden; line-height:1.6; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  #cnfi-landing ::selection { background:rgba(154,201,59,.35); }
+  #cnfi-landing img, #cnfi-landing svg { display:block; max-width:100%; }
+  #cnfi-landing a { color:inherit; text-decoration:none; }
+  #cnfi-landing .wrap { width:min(1120px,92%); margin:0 auto; position:relative; z-index:2; }
+  #cnfi-landing section { padding:96px 0; position:relative; }
+  #cnfi-landing [id] { scroll-margin-top:86px; }
+
+  /* ── Buttons ───────────────────────────────────────────────── */
+  #cnfi-landing .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:16px 30px; border-radius:14px; font-weight:800; font-size:16px;
+    border:none; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, background .18s;
+    will-change:transform;
+  }
+  #cnfi-landing .btn-lime {
+    background:linear-gradient(135deg,var(--primary) 0%,var(--primary2) 100%);
+    color:#0b0f06; box-shadow:0 8px 28px rgba(154,201,59,.32);
+  }
+  #cnfi-landing .btn-lime:hover { transform:translateY(-2px) scale(1.02); box-shadow:0 12px 36px rgba(154,201,59,.45); }
+  #cnfi-landing .btn-ghost {
+    background:rgba(154,201,59,.08); color:var(--primary2);
+    border:1px solid rgba(154,201,59,.4);
+  }
+  #cnfi-landing .btn-ghost:hover { background:rgba(154,201,59,.16); transform:translateY(-2px); }
+  #cnfi-landing .btn-sm { padding:11px 20px; font-size:14px; border-radius:11px; }
+
+  /* ── Nav ───────────────────────────────────────────────────── */
+  #cnfi-landing .nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    background:rgba(7,10,6,.72); border-bottom:1px solid var(--border2);
+  }
+  #cnfi-landing .nav-in { width:min(1120px,92%); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  #cnfi-landing .logo { font-weight:900; font-size:19px; letter-spacing:-.3px; display:flex; align-items:center; gap:9px; }
+  #cnfi-landing .logo-dot { width:11px; height:11px; border-radius:50%; background:var(--primary); box-shadow:0 0 14px var(--primary); }
+  #cnfi-landing .logo b { color:var(--primary); }
+  #cnfi-landing .nav-links { display:flex; gap:26px; font-size:14px; font-weight:600; color:var(--text2); }
+  #cnfi-landing .nav-links a:hover { color:var(--primary2); }
+  @media (max-width:860px){ #cnfi-landing .nav-links { display:none; } }
+
+  /* ── Hero ──────────────────────────────────────────────────── */
+  #cnfi-landing .hero { min-height:100svh; display:flex; align-items:center; padding:140px 0 80px; overflow:hidden; }
+  #cnfi-landing #cnfi-hero-canvas {
+    position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;
+  }
+  #cnfi-landing .hero::after {
+    content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse 90% 65% at 50% 30%, transparent 0%, rgba(7,10,6,.55) 70%, var(--bg) 100%);
+  }
+  #cnfi-landing .hero-center { text-align:center; max-width:880px; margin:0 auto; }
+  #cnfi-landing .hero-badge {
+    display:inline-flex; align-items:center; gap:8px; padding:8px 18px; border-radius:999px;
+    background:rgba(154,201,59,.1); border:1px solid rgba(154,201,59,.35);
+    font-size:13px; font-weight:800; color:var(--primary2); letter-spacing:.4px;
+    margin-bottom:26px; text-wrap:balance; text-align:center;
+  }
+  @media (max-width:480px){
+    #cnfi-landing .hero-badge { font-size:11.5px; padding:6px 14px; gap:6px; letter-spacing:0.2px; white-space:nowrap; max-width:100%; }
+  }
+  #cnfi-landing .hero-badge .pulse { width:8px; height:8px; border-radius:50%; background:var(--primary); animation:cnfiPulse 1.6s infinite; }
+  @keyframes cnfiPulse { 0%{box-shadow:0 0 0 0 rgba(154,201,59,.6)} 70%{box-shadow:0 0 0 9px rgba(154,201,59,0)} 100%{box-shadow:0 0 0 0 rgba(154,201,59,0)} }
+  #cnfi-landing h1 {
+    font-size:clamp(30px,5.6vw,64px); font-weight:900; line-height:1.12; letter-spacing:-1.5px; text-wrap:balance;
+  }
+  @media (max-width:760px){
+    #cnfi-landing h1 { font-size:clamp(24px,6.8vw,36px); letter-spacing:-0.5px; line-height:1.2; }
+    #cnfi-landing h1 br { display:none; }
+  }
+  #cnfi-landing h1 .grad {
+    background:linear-gradient(100deg,var(--primary) 10%,var(--primary2) 50%,#e9ffb0 90%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  #cnfi-landing h1 .w { display:inline-block; }
+  #cnfi-landing .hero-sub {
+    margin:24px auto 0; max-width:660px; font-size:clamp(16px,2vw,19px); color:var(--text2); line-height:1.7; text-wrap:pretty;
+  }
+  #cnfi-landing .hero-ctas { margin-top:36px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  #cnfi-landing .hero-trust { margin-top:18px; font-size:13px; color:var(--text3); text-wrap:balance; text-align:center; }
+  #cnfi-landing .hero-stats {
+    margin-top:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  }
+  @media (max-width:760px){ #cnfi-landing .hero-stats { grid-template-columns:repeat(2,1fr); } }
+  #cnfi-landing .stat {
+    background:rgba(17,23,14,.6); backdrop-filter:blur(6px);
+    border:1px solid var(--border); border-radius:16px; padding:20px 12px;
+  }
+  #cnfi-landing .stat-num { font-size:clamp(24px,3vw,34px); font-weight:900; color:var(--primary2); letter-spacing:-1px; }
+  #cnfi-landing .stat-lbl { font-size:12.5px; color:var(--text3); margin-top:4px; font-weight:600; text-wrap:balance; }
+
+  /* ── Marquee ───────────────────────────────────────────────── */
+  #cnfi-landing .marquee { overflow:hidden; padding:18px 0; border-top:1px solid var(--border2); border-bottom:1px solid var(--border2); background:var(--bg2); }
+  #cnfi-landing .marquee-track { display:flex; gap:44px; width:max-content; animation:cnfiMarquee 36s linear infinite; }
+  @keyframes cnfiMarquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  #cnfi-landing .marquee span { font-size:14px; font-weight:700; color:var(--text3); white-space:nowrap; }
+  #cnfi-landing .marquee span i { color:var(--primary); font-style:normal; margin-right:10px; }
+
+  /* ── Section headers ───────────────────────────────────────── */
+  #cnfi-landing .eyebrow {
+    display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--primary); margin-bottom:16px; text-wrap:balance;
+  }
+  #cnfi-landing h2 { font-size:clamp(27px,3.8vw,44px); font-weight:900; letter-spacing:-1px; line-height:1.18; text-wrap:balance; }
+  @media (max-width:760px){
+    #cnfi-landing h2 { font-size:clamp(22px,5.8vw,34px); letter-spacing:-0.4px; line-height:1.25; }
+    #cnfi-landing h2 br { display:none; }
+  }
+  #cnfi-landing h3, #cnfi-landing h4, #cnfi-landing h5 { text-wrap:balance; }
+  #cnfi-landing .sec-sub { margin-top:16px; color:var(--text2); font-size:17px; max-width:640px; text-wrap:pretty; }
+  #cnfi-landing .center { text-align:center; }
+  #cnfi-landing .center .sec-sub { margin-left:auto; margin-right:auto; }
+
+  /* ── Problem ───────────────────────────────────────────────── */
+  #cnfi-landing .pain-grid { margin-top:52px; display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  @media (max-width:760px){ #cnfi-landing .pain-grid { grid-template-columns:1fr; } }
+  #cnfi-landing .pain {
+    background:var(--card); border:1px solid var(--border2); border-radius:20px; padding:28px;
+    transition:border-color .25s, transform .25s;
+  }
+  #cnfi-landing .pain:hover { border-color:rgba(255,122,107,.4); transform:translateY(-4px); }
+  #cnfi-landing .pain-ico { font-size:30px; margin-bottom:14px; }
+  #cnfi-landing .pain h3 { font-size:19px; font-weight:800; margin-bottom:8px; color:#ffb0a6; }
+  #cnfi-landing .pain p { font-size:15px; color:var(--text2); }
+  #cnfi-landing .pain-kicker {
+    margin-top:40px; text-align:center; font-size:clamp(18px,2.4vw,23px); font-weight:800; line-height:1.5;
+    max-width:720px; margin-left:auto; margin-right:auto; text-wrap:balance;
+  }
+  #cnfi-landing .pain-kicker b { color:var(--primary2); }
+  @media (max-width:760px){ #cnfi-landing .pain-kicker br { display:none; } }
+
+  /* ── Solution / R-D-R flow ─────────────────────────────────── */
+  #cnfi-landing .sol { background:var(--bg2); }
+  #cnfi-landing .flow { margin:56px 0 20px; display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+  @media (max-width:860px){ #cnfi-landing .flow { grid-template-columns:1fr; gap:26px; } }
+  #cnfi-landing .flow-step { text-align:center; padding:0 14px; position:relative; }
+  #cnfi-landing .flow-num {
+    width:52px; height:52px; margin:0 auto 14px; border-radius:50%;
+    background:linear-gradient(135deg,rgba(154,201,59,.16),rgba(154,201,59,.05));
+    border:1.5px solid rgba(154,201,59,.5); color:var(--primary2);
+    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:19px;
+    box-shadow:0 0 22px rgba(154,201,59,.14);
+  }
+  #cnfi-landing .flow-step h4 { font-size:16.5px; font-weight:800; margin-bottom:6px; }
+  #cnfi-landing .flow-step p { font-size:13.5px; color:var(--text3); }
+  #cnfi-landing .flow-line {
+    position:absolute; top:26px; left:12.5%; right:12.5%; height:1.5px; z-index:-1;
+    background:linear-gradient(90deg,transparent,rgba(154,201,59,.45),rgba(154,201,59,.45),transparent);
+  }
+  @media (max-width:860px){ #cnfi-landing .flow-line { display:none; } }
+
+  #cnfi-landing .feat-grid { margin-top:56px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media (max-width:1020px){ #cnfi-landing .feat-grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ #cnfi-landing .feat-grid { grid-template-columns:1fr; } }
+  #cnfi-landing .feat {
+    background:var(--card); border:1px solid var(--border2); border-radius:18px; padding:24px 20px;
+    transition:border-color .25s, transform .25s, box-shadow .25s;
+  }
+  #cnfi-landing .feat:hover { border-color:rgba(154,201,59,.45); transform:translateY(-5px); box-shadow:0 16px 40px rgba(0,0,0,.4); }
+  #cnfi-landing .feat-ico {
+    width:44px; height:44px; border-radius:12px; margin-bottom:16px;
+    background:rgba(154,201,59,.1); border:1px solid rgba(154,201,59,.25);
+    display:flex; align-items:center; justify-content:center; font-size:21px;
+  }
+  #cnfi-landing .feat h3 { font-size:16px; font-weight:800; margin-bottom:7px; line-height:1.35; }
+  #cnfi-landing .feat p { font-size:13.5px; color:var(--text2); }
+
+  /* ── Proof / comparison ────────────────────────────────────── */
+  #cnfi-landing .cmp { margin-top:56px; border:1px solid var(--border2); border-radius:22px; overflow:hidden; background:var(--card); }
+  #cnfi-landing .cmp-row { display:grid; grid-template-columns:1.05fr 1fr 1.25fr; }
+  #cnfi-landing .cmp-row > div { padding:17px 22px; font-size:14.5px; border-top:1px solid var(--border2); display:flex; align-items:center; gap:8px; }
+  #cnfi-landing .cmp-head > div { border-top:none; font-weight:900; font-size:14px; letter-spacing:.4px; text-transform:uppercase; padding:20px 22px; }
+  #cnfi-landing .cmp-c1 { color:var(--text3); font-weight:700; }
+  #cnfi-landing .cmp-c2 { color:var(--text3); background:rgba(255,255,255,.015); }
+  #cnfi-landing .cmp-c3 { color:var(--text); background:rgba(154,201,59,.06); font-weight:600; }
+  #cnfi-landing .cmp-head .cmp-c3 { color:var(--primary2); background:rgba(154,201,59,.12); }
+  #cnfi-landing .cmp .x { color:var(--danger); font-weight:900; flex-shrink:0; }
+  #cnfi-landing .cmp .v { color:var(--primary); font-weight:900; flex-shrink:0; }
+  @media (max-width:760px){
+    #cnfi-landing .cmp-row { grid-template-columns:1fr; }
+    #cnfi-landing .cmp-c1 { background:rgba(255,255,255,.03); font-size:12.5px; text-transform:uppercase; letter-spacing:1px; padding:12px 22px 8px; }
+    #cnfi-landing .cmp-row > div { border-top:none; padding:10px 22px; }
+    #cnfi-landing .cmp-row { border-top:1px solid var(--border2); }
+    #cnfi-landing .cmp-head { display:none; }
+  }
+  #cnfi-landing .sci-grid { margin-top:44px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:820px){ #cnfi-landing .sci-grid { grid-template-columns:1fr; } }
+  #cnfi-landing .sci {
+    border:1px solid var(--border); border-radius:18px; padding:24px;
+    background:linear-gradient(180deg,rgba(154,201,59,.05),transparent);
+  }
+  #cnfi-landing .sci-src { font-size:12px; font-weight:900; letter-spacing:1.5px; color:var(--primary); margin-bottom:10px; }
+  #cnfi-landing .sci p { font-size:14.5px; color:var(--text2); }
+  #cnfi-landing .sci p b { color:var(--text); }
+  #cnfi-landing .honest {
+    margin-top:34px; padding:26px 30px; border-radius:18px; text-align:center;
+    background:var(--card2); border:1px dashed rgba(154,201,59,.4);
+    font-size:clamp(15px,2vw,17.5px); font-weight:700; line-height:1.65; text-wrap:balance;
+  }
+  #cnfi-landing .honest b { color:var(--primary2); }
+  @media (max-width:760px){ #cnfi-landing .honest br { display:none; } }
+
+  /* ── Demo ──────────────────────────────────────────────────── */
+  #cnfi-landing .demo { background:var(--bg2); }
+  #cnfi-landing .demo-grid { margin-top:56px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  @media (max-width:900px){ #cnfi-landing .demo-grid { grid-template-columns:1fr; gap:44px; } }
+  #cnfi-landing .phone-wrap { display:flex; justify-content:center; }
+  #cnfi-landing .phone {
+    width:300px; border-radius:42px; border:1.5px solid rgba(255,255,255,.14);
+    background:#0a0e08; padding:12px; position:relative;
+    box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 70px rgba(154,201,59,.1);
+  }
+  #cnfi-landing .phone-notch {
+    position:absolute; top:12px; left:50%; transform:translateX(-50%);
+    width:110px; height:24px; background:#0a0e08; border-radius:0 0 16px 16px; z-index:5;
+  }
+  #cnfi-landing .phone-screen {
+    border-radius:32px; overflow:hidden; background:#0d120a; height:560px; position:relative;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  #cnfi-landing .pscreen { position:absolute; inset:0; padding:44px 18px 18px; opacity:0; visibility:hidden; }
+  #cnfi-landing .pscreen.on { opacity:1; visibility:visible; }
+  #cnfi-landing .ps-title { font-size:12px; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--primary); margin-bottom:14px; }
+  /* screen 1: ring */
+  #cnfi-landing .ring-box { display:flex; justify-content:center; margin:8px 0 16px; }
+  #cnfi-landing .ring-kcal { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  #cnfi-landing .ring-kcal b { font-size:27px; font-weight:900; color:var(--text); letter-spacing:-1px; }
+  #cnfi-landing .ring-kcal span { font-size:10.5px; color:var(--text3); font-weight:600; }
+  #cnfi-landing .macro-row { display:flex; justify-content:space-between; font-size:11px; color:var(--text2); font-weight:700; margin-bottom:5px; }
+  #cnfi-landing .macro-bar { height:7px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; margin-bottom:13px; }
+  #cnfi-landing .macro-fill { height:100%; border-radius:99px; width:0; }
+  #cnfi-landing .meal-chip {
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06);
+    border-radius:12px; padding:10px 13px; margin-bottom:8px; font-size:12.5px; font-weight:600;
+  }
+  #cnfi-landing .meal-chip span { color:var(--text3); font-size:11.5px; }
+  /* screen 2: decision */
+  #cnfi-landing .dec-card {
+    background:linear-gradient(150deg,rgba(154,201,59,.14),rgba(154,201,59,.03));
+    border:1px solid rgba(154,201,59,.4); border-radius:16px; padding:18px 16px; margin-bottom:14px;
+  }
+  #cnfi-landing .dec-tag { display:inline-block; font-size:10px; font-weight:900; letter-spacing:1.2px; padding:4px 10px; border-radius:99px; background:var(--primary); color:#0b0f06; margin-bottom:10px; }
+  #cnfi-landing .dec-card h5 { font-size:16.5px; font-weight:900; margin-bottom:7px; }
+  #cnfi-landing .dec-card p { font-size:12px; color:var(--text2); line-height:1.6; }
+  #cnfi-landing .dec-meta { display:flex; gap:8px; margin-top:11px; flex-wrap:wrap; }
+  #cnfi-landing .dec-meta span { font-size:10px; font-weight:800; padding:4px 9px; border-radius:99px; background:rgba(255,255,255,.06); color:var(--text2); }
+  #cnfi-landing .dec-note { font-size:11px; color:var(--text3); line-height:1.6; background:rgba(255,255,255,.035); border-radius:12px; padding:11px 13px; }
+  /* screen 3: chat */
+  #cnfi-landing .bub { max-width:86%; padding:10px 13px; border-radius:14px; font-size:12px; line-height:1.55; margin-bottom:9px; }
+  #cnfi-landing .bub-u { background:rgba(154,201,59,.16); border:1px solid rgba(154,201,59,.3); margin-left:auto; border-bottom-right-radius:4px; }
+  #cnfi-landing .bub-a { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-bottom-left-radius:4px; color:var(--text2); }
+  #cnfi-landing .bub-a b { color:var(--primary2); }
+  /* tabs + steps */
+  #cnfi-landing .demo-tabs { display:flex; gap:8px; justify-content:center; margin-top:22px; }
+  #cnfi-landing .demo-tab {
+    padding:9px 16px; border-radius:99px; font-size:12.5px; font-weight:800; cursor:pointer;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); color:var(--text2);
+    transition:all .2s;
+  }
+  #cnfi-landing .demo-tab.on { background:rgba(154,201,59,.16); border-color:rgba(154,201,59,.55); color:var(--primary2); }
+  #cnfi-landing .step { display:flex; gap:18px; padding:20px 0; border-bottom:1px solid var(--border2); }
+  #cnfi-landing .step:last-child { border-bottom:none; }
+  #cnfi-landing .step-n {
+    flex-shrink:0; width:38px; height:38px; border-radius:11px; font-weight:900; font-size:15px;
+    background:rgba(154,201,59,.1); border:1px solid rgba(154,201,59,.3); color:var(--primary2);
+    display:flex; align-items:center; justify-content:center;
+  }
+  #cnfi-landing .step h4 { font-size:17px; font-weight:800; margin-bottom:5px; }
+  #cnfi-landing .step p { font-size:14px; color:var(--text2); }
+
+  /* ── Pricing ───────────────────────────────────────────────── */
+  #cnfi-landing .promo-pill {
+    display:inline-flex; align-items:center; gap:8px; margin-top:22px;
+    padding:10px 22px; border-radius:999px; font-weight:900; font-size:14px; letter-spacing:.6px;
+    background:linear-gradient(135deg,rgba(154,201,59,.2),rgba(200,242,97,.08));
+    border:1px solid rgba(154,201,59,.55); color:var(--primary2);
+    box-shadow:0 0 34px rgba(154,201,59,.18); text-wrap:balance; text-align:center;
+  }
+  @media (max-width:480px){
+    #cnfi-landing .promo-pill { font-size:11.5px; padding:7px 14px; gap:6px; letter-spacing:0.2px; white-space:nowrap; max-width:100%; }
+  }
+  #cnfi-landing .price-grid { margin-top:52px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+  @media (max-width:960px){ #cnfi-landing .price-grid { grid-template-columns:1fr; max-width:440px; margin-left:auto; margin-right:auto; } }
+  #cnfi-landing .price-card {
+    background:var(--card); border:1px solid var(--border2); border-radius:24px; padding:34px 28px;
+    display:flex; flex-direction:column; position:relative; transition:transform .25s, border-color .25s;
+  }
+  #cnfi-landing .price-card:hover { transform:translateY(-6px); }
+  #cnfi-landing .price-card.hot {
+    border:1.5px solid rgba(154,201,59,.65);
+    background:linear-gradient(180deg,rgba(154,201,59,.09),var(--card) 45%);
+    box-shadow:0 24px 70px rgba(154,201,59,.13);
+  }
+  #cnfi-landing .hot-badge {
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    padding:6px 18px; border-radius:99px; font-size:11.5px; font-weight:900; letter-spacing:1px;
+    background:linear-gradient(135deg,var(--primary),var(--primary2)); color:#0b0f06; white-space:nowrap;
+  }
+  #cnfi-landing .plan-name { font-size:14px; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--text2); }
+  #cnfi-landing .plan-price { margin:16px 0 4px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  #cnfi-landing .p-old { font-size:17px; color:var(--text3); text-decoration:line-through; font-weight:700; }
+  #cnfi-landing .p-new { font-size:clamp(32px,3.4vw,40px); font-weight:900; letter-spacing:-1.5px; color:var(--text); }
+  #cnfi-landing .hot .p-new { color:var(--primary2); }
+  #cnfi-landing .p-unit { font-size:14px; color:var(--text3); font-weight:700; }
+  #cnfi-landing .plan-note { font-size:12.5px; color:var(--text3); margin-bottom:20px; min-height:19px; text-wrap:pretty; }
+  #cnfi-landing .plan-note b { color:var(--primary2); }
+  #cnfi-landing .plan-feats { list-style:none; margin-bottom:28px; flex:1; }
+  #cnfi-landing .plan-feats li { display:flex; gap:10px; font-size:14px; color:var(--text2); padding:7px 0; align-items:flex-start; }
+  #cnfi-landing .plan-feats li span { text-wrap:pretty; }
+  #cnfi-landing .plan-feats li b { color:var(--text); font-weight:700; }
+  #cnfi-landing .plan-feats .tick { color:var(--primary); font-weight:900; flex-shrink:0; margin-top:1px; }
+  #cnfi-landing .price-foot { margin-top:26px; text-align:center; font-size:12.5px; color:var(--text3); line-height:1.7; text-wrap:balance; }
+  @media (max-width:760px){ #cnfi-landing .price-foot br { display:none; } }
+
+  /* ── FAQ ───────────────────────────────────────────────────── */
+  #cnfi-landing .faq-list { margin-top:48px; max-width:760px; margin-left:auto; margin-right:auto; }
+  #cnfi-landing .faq {
+    border:1px solid var(--border2); border-radius:16px; margin-bottom:12px; overflow:hidden; background:var(--card);
+  }
+  #cnfi-landing .faq-q {
+    width:100%; text-align:left; background:none; border:none; color:var(--text); cursor:pointer;
+    padding:19px 22px; font-size:15.5px; font-weight:700; font-family:inherit;
+    display:flex; justify-content:space-between; align-items:center; gap:14px; text-wrap:balance;
+  }
+  #cnfi-landing .faq-q .pm { color:var(--primary); font-size:20px; font-weight:900; transition:transform .25s; flex-shrink:0; }
+  #cnfi-landing .faq.open .pm { transform:rotate(45deg); }
+  #cnfi-landing .faq-a { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  #cnfi-landing .faq-a > div { padding:0 22px 20px; font-size:14.5px; color:var(--text2); line-height:1.7; }
+
+  /* ── Final CTA ─────────────────────────────────────────────── */
+  #cnfi-landing .final {
+    text-align:center; border-radius:30px; padding:76px 30px; position:relative; overflow:hidden;
+    background:radial-gradient(ellipse 85% 120% at 50% -20%, rgba(154,201,59,.22), var(--card) 60%);
+    border:1px solid rgba(154,201,59,.3);
+  }
+  #cnfi-landing .final h2 { max-width:680px; margin:0 auto; }
+  #cnfi-landing .final .sec-sub { margin:18px auto 0; }
+
+  /* ── Footer ────────────────────────────────────────────────── */
+  #cnfi-landing footer { padding:52px 0 110px; border-top:1px solid var(--border2); background:var(--bg2); }
+  #cnfi-landing .foot-grid { display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+  #cnfi-landing footer p { font-size:13px; color:var(--text3); max-width:560px; line-height:1.7; }
+  #cnfi-landing .foot-links { display:flex; gap:22px; font-size:13.5px; font-weight:600; color:var(--text2); flex-wrap:wrap; }
+  #cnfi-landing .foot-links a:hover { color:var(--primary2); }
+
+  /* ── Sticky mobile CTA ─────────────────────────────────────── */
+  #cnfi-landing .sticky-cta {
+    position:fixed; left:0; right:0; bottom:0; z-index:99; padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(7,10,6,.9); backdrop-filter:blur(14px); border-top:1px solid var(--border);
+    display:flex; gap:10px; transform:translateY(110%); transition:transform .4s ease;
+  }
+  #cnfi-landing .sticky-cta.show { transform:translateY(0); }
+  #cnfi-landing .sticky-cta .btn { flex:1; padding:13px 10px; font-size:14px; }
+  @media (min-width:861px){ #cnfi-landing .sticky-cta { display:none; } }
+
+  /* ── Reveal helper (JS bật) ────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    #cnfi-landing *, #cnfi-landing *::before, #cnfi-landing *::after { animation:none !important; transition:none !important; }
+  }
+</style>
+
+<div id="cnfi-landing">
+
+  <!-- ══ NAV ══ -->
+  <nav class="nav" aria-label="Điều hướng chính">
+    <div class="nav-in">
+      <a class="logo" href="#top"><span class="logo-dot"></span>CNFI&nbsp;<b>Health</b></a>
+      <div class="nav-links">
+        <a href="#van-de">Mỗi ngày</a>
+        <a href="#giai-phap">Tính năng</a>
+        <a href="#khac-biet">Theo dõi</a>
+        <a href="#demo">Demo</a>
+        <a href="#pricing">Bảng giá</a>
+      </div>
+      <a class="btn btn-lime btn-sm" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="nav" target="_blank" rel="noopener">Bắt đầu miễn phí</a>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <header class="hero" id="top">
+    <canvas id="cnfi-hero-canvas"></canvas>
+    <div class="wrap">
+      <div class="hero-center">
+        <div class="hero-badge" id="hero-badge">CNFI HEALTH · DINH DƯỠNG &amp; GIẢM MỠ</div>
+        <h1 id="hero-h1">Ghi bữa dễ hơn. <br><span class="grad">Biết hôm nay còn bao nhiêu.</span></h1>
+        <p class="hero-sub" id="hero-sub">Chụp món, tìm thực phẩm hoặc nhập nhanh. CNFI giúp bạn kiểm tra khẩu phần trước khi lưu, theo dõi calories và macro trong ngày, rồi tiếp tục kế hoạch theo mục tiêu đã thiết lập.</p>
+        <div class="hero-ctas" id="hero-ctas">
+          <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="hero" target="_blank" rel="noopener">BẮT ĐẦU MIỄN PHÍ</a>
+          <a class="btn btn-ghost" href="#demo">XEM CNFI HOẠT ĐỘNG</a>
+        </div>
+        <div class="hero-trust" id="hero-trust">Bản miễn phí dùng lâu dài · Không cần thẻ để bắt đầu</div>
+        <div class="hero-stats" id="hero-stats">
+          <div class="stat"><div class="stat-num">AI gợi ý</div><div class="stat-lbl">món &amp; thành phần</div></div>
+          <div class="stat"><div class="stat-num">Kiểm tra</div><div class="stat-lbl">chỉnh khẩu phần / gram</div></div>
+          <div class="stat"><div class="stat-num">Theo dõi</div><div class="stat-lbl">calories · macro · chất xơ</div></div>
+          <div class="stat"><div class="stat-num">Tiến độ</div><div class="stat-lbl">cân nặng · vòng eo</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ MARQUEE ══ -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span><i>●</i>Cơm tấm sườn</span><span><i>●</i>Phở bò</span><span><i>●</i>Bún chả</span><span><i>●</i>Bánh mì thịt</span><span><i>●</i>Gỏi cuốn</span><span><i>●</i>Cá kho tộ</span><span><i>●</i>Canh chua</span><span><i>●</i>Ức gà áp chảo</span><span><i>●</i>Bún bò Huế</span><span><i>●</i>Trứng ốp la</span><span><i>●</i>Sữa chua Hy Lạp</span><span><i>●</i>Khoai lang luộc</span>
+      <span><i>●</i>Cơm tấm sườn</span><span><i>●</i>Phở bò</span><span><i>●</i>Bún chả</span><span><i>●</i>Bánh mì thịt</span><span><i>●</i>Gỏi cuốn</span><span><i>●</i>Cá kho tộ</span><span><i>●</i>Canh chua</span><span><i>●</i>Ức gà áp chảo</span><span><i>●</i>Bún bò Huế</span><span><i>●</i>Trứng ốp la</span><span><i>●</i>Sữa chua Hy Lạp</span><span><i>●</i>Khoai lang luộc</span>
+    </div>
+  </div>
+
+  <!-- ══ VẤN ĐỀ ══ -->
+  <section id="van-de">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Dùng được mỗi ngày</span>
+        <h2 class="reveal">Theo dõi dinh dưỡng khó nhất ở chỗ phải làm đều mỗi ngày.</h2>
+      </div>
+      <div class="pain-grid">
+        <div class="pain reveal">
+          <div class="pain-ico">📷</div>
+          <h3>Chụp xong vẫn cần kiểm tra</h3>
+          <p>Hình ảnh là điểm bắt đầu. Món, thành phần và khẩu phần cần được bạn xác nhận trước khi trở thành dữ liệu trong nhật ký.</p>
+        </div>
+        <div class="pain reveal">
+          <div class="pain-ico">⚖️</div>
+          <h3>Khẩu phần không phải lúc nào cũng giống nhau</h3>
+          <p>Cùng một món nhưng lượng ăn có thể khác. Khả năng chỉnh khẩu phần hoặc gram giúp nhật ký phản ánh phần bạn thực sự dùng.</p>
+        </div>
+        <div class="pain reveal">
+          <div class="pain-ico">📊</div>
+          <h3>Ghi một bữa nhưng cần nhìn cả ngày</h3>
+          <p>Điều hữu ích không chỉ là calories của một món, mà còn là tổng đã ăn và phần còn lại so với mục tiêu trong ngày.</p>
+        </div>
+        <div class="pain reveal">
+          <div class="pain-ico">🧭</div>
+          <h3>Dữ liệu tiến độ dễ bị rời rạc</h3>
+          <p>Bữa ăn, cân nặng, vòng eo và đánh giá tuần cần ở cùng một nơi để bạn tiếp tục kế hoạch đã thiết lập.</p>
+        </div>
+      </div>
+      <p class="pain-kicker reveal">CNFI gom các bước đó vào một luồng: <b>ghi bữa, kiểm tra, lưu và theo dõi trong ngày.</b></p>
+    </div>
+  </section>
+
+  <!-- ══ GIẢI PHÁP ══ -->
+  <section class="sol" id="giai-phap">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Quét bữa ăn bằng AI</span>
+        <h2 class="reveal">AI gợi ý. <br><span style="color:var(--primary2)">Bạn vẫn là người xác nhận.</span></h2>
+        <p class="sec-sub reveal">Không phải chụp xong rồi tin mù quáng. Bạn kiểm tra trước khi lưu.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow-line"></div>
+        <div class="flow-step reveal">
+          <div class="flow-num">1</div>
+          <h4>Chụp bữa ăn</h4>
+          <p>Mở tính năng quét món và chụp phần ăn bạn muốn ghi.</p>
+        </div>
+        <div class="flow-step reveal">
+          <div class="flow-num">2</div>
+          <h4>CNFI gợi ý</h4>
+          <p>AI gợi ý món và các thành phần nhận diện được trong ảnh.</p>
+        </div>
+        <div class="flow-step reveal">
+          <div class="flow-num">3</div>
+          <h4>Bạn kiểm tra</h4>
+          <p>Chỉnh món, thành phần và khẩu phần hoặc gram khi cần.</p>
+        </div>
+        <div class="flow-step reveal">
+          <div class="flow-num">4</div>
+          <h4>Lưu vào hôm nay</h4>
+          <p>Chỉ dữ liệu bạn đã xác nhận mới được cộng vào nhật ký trong ngày.</p>
+        </div>
+      </div>
+
+      <div class="center" style="margin-top:72px">
+        <span class="eyebrow reveal">Không chỉ có quét món</span>
+        <h2 class="reveal">Các công cụ cho cả ngày, không chỉ một bức ảnh.</h2>
+      </div>
+      <div class="feat-grid">
+        <div class="feat reveal"><div class="feat-ico">🎯</div><h3>Tính mục tiêu cá nhân</h3><p>Thiết lập BMI, TDEE cùng mục tiêu calories và macro làm mốc theo dõi.</p></div>
+        <div class="feat reveal"><div class="feat-ico">📷</div><h3>Quét bữa ăn bằng AI</h3><p>CNFI gợi ý món và thành phần để bạn kiểm tra trước khi lưu.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🔎</div><h3>Tra cứu &amp; nhập món</h3><p>Tìm thực phẩm, quét mã vạch sản phẩm đóng gói hoặc nhập món thủ công.</p></div>
+        <div class="feat reveal"><div class="feat-ico">⚖️</div><h3>Chỉnh khẩu phần / gram</h3><p>Điều chỉnh món và lượng ăn trước khi đưa dữ liệu vào nhật ký.</p></div>
+        <div class="feat reveal"><div class="feat-ico">📊</div><h3>Theo dõi trong ngày</h3><p>Xem calories, protein, carb, fat, fiber đã ăn và phần còn lại theo mục tiêu.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🥗</div><h3>Thư viện công thức</h3><p>Xem công thức cùng thông tin dinh dưỡng và thêm vào nhật ký khi phù hợp.</p></div>
+        <div class="feat reveal"><div class="feat-ico">📈</div><h3>Theo dõi tiến độ</h3><p>Ghi lại cân nặng và vòng eo để xem thay đổi theo thời gian.</p></div>
+        <div class="feat reveal"><div class="feat-ico">💬</div><h3>Trợ lý CNFI dạng chat</h3><p>Hỗ trợ dựa trên kế hoạch và dữ liệu có trong app.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🧭</div><h3>Đánh giá R-D-R</h3><p>Luồng đánh giá tiến độ hỗ trợ lựa chọn giai đoạn như tiếp tục kế hoạch, refeed, diet break, reverse diet hoặc duy trì khi phù hợp.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🩺</div><h3>Các bảng đánh giá</h3><p>Luồng đánh giá tiêu hóa, tuyến giáp và hormone được hiển thị theo quyền lợi từng gói.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🛡️</div><h3>An toàn trước tiên</h3><p>Trường hợp nhạy cảm được nhắc tham khảo bác sĩ hoặc chuyên gia thay vì tự áp dụng chế độ nâng cao.</p></div>
+        <div class="feat reveal"><div class="feat-ico">🔍</div><h3>Thông tin để kiểm tra</h3><p>Kế hoạch và đánh giá trong app đi cùng phần giải thích để bạn xem lại trước khi tiếp tục.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEO DÕI TRONG NGÀY ══ -->
+  <section id="khac-biet">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Theo dõi trong ngày</span>
+        <h2 class="reveal">Một bữa vừa ghi sẽ cập nhật bức tranh trong ngày.</h2>
+        <p class="sec-sub reveal">CNFI tổng hợp calories và macro từ các bữa đã ghi, rồi so với mục tiêu bạn đã thiết lập.</p>
+      </div>
+
+      <div class="cmp reveal">
+        <div class="cmp-row cmp-head">
+          <div class="cmp-c1">Khi bạn ghi</div>
+          <div class="cmp-c2">CNFI tổng hợp</div>
+          <div class="cmp-c3">Bạn nhìn thấy</div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-c1">Bữa ăn đã xác nhận</div>
+          <div class="cmp-c2">Calories và macro từ các món đã lưu</div>
+          <div class="cmp-c3"><span class="v">✓</span>Tổng đã ăn trong ngày</div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-c1">Mục tiêu đã thiết lập</div>
+          <div class="cmp-c2">Calories, protein, carb, fat và fiber</div>
+          <div class="cmp-c3"><span class="v">✓</span>Phần còn lại trong ngày</div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-c1">Nhật ký được cập nhật</div>
+          <div class="cmp-c2">Dữ liệu từ các bữa bạn đã ghi</div>
+          <div class="cmp-c3"><span class="v">✓</span>Bức tranh dinh dưỡng trong ngày</div>
+        </div>
+      </div>
+
+      <div class="sci-grid">
+        <div class="sci reveal">
+          <div class="sci-src">ĐÃ ĂN</div>
+          <p>Tổng calories và macro từ những bữa bạn đã xác nhận và lưu.</p>
+        </div>
+        <div class="sci reveal">
+          <div class="sci-src">CÒN LẠI</div>
+          <p>Khoảng còn lại trong ngày được tính so với mục tiêu đã thiết lập.</p>
+        </div>
+        <div class="sci reveal">
+          <div class="sci-src">THEO MỤC TIÊU</div>
+          <p>Calories, protein, carb, fat và fiber được trình bày cùng một nơi.</p>
+        </div>
+      </div>
+
+      <div class="honest reveal">
+        Mỗi con số bắt đầu từ món và khẩu phần <b>bạn đã xác nhận</b>. <br>
+        Bạn có thể kiểm tra lại nhật ký trước khi tiếp tục kế hoạch.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DEMO ══ -->
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Xem app làm việc</span>
+        <h2 class="reveal">Xem CNFI hoạt động từ lúc chụp đến khi lưu.</h2>
+      </div>
+      <div class="demo-grid">
+        <div>
+          <div class="phone-wrap reveal">
+            <div class="phone" id="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+
+                <!-- Screen 1: Hôm nay -->
+                <div class="pscreen on" data-s="0">
+                  <div class="ps-title">Hôm nay · Thứ 5</div>
+                  <div class="ring-box">
+                    <div style="position:relative;width:170px;height:170px">
+                      <svg width="170" height="170" viewBox="0 0 170 170">
+                        <circle cx="85" cy="85" r="72" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="13"/>
+                        <circle id="kcal-ring" cx="85" cy="85" r="72" fill="none" stroke="#9ac93b" stroke-width="13"
+                          stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"
+                          transform="rotate(-90 85 85)"/>
+                      </svg>
+                      <div class="ring-kcal"><b id="kcal-num">0</b><span>/ 1.780 kcal mục tiêu</span></div>
+                    </div>
+                  </div>
+                  <div class="macro-row"><span>Protein</span><span>128 / 140g</span></div>
+                  <div class="macro-bar"><div class="macro-fill mf" data-w="91%" style="background:#9ac93b"></div></div>
+                  <div class="macro-row"><span>Carb</span><span>132 / 160g</span></div>
+                  <div class="macro-bar"><div class="macro-fill mf" data-w="82%" style="background:#5ec4d6"></div></div>
+                  <div class="macro-row"><span>Fat</span><span>44 / 55g</span></div>
+                  <div class="macro-bar"><div class="macro-fill mf" data-w="80%" style="background:#e8b64c"></div></div>
+                  <div class="macro-row"><span>Fiber</span><span>18 / 25g</span></div>
+                  <div class="macro-bar"><div class="macro-fill mf" data-w="72%" style="background:#b58bdb"></div></div>
+                  <div class="meal-chip"><div>🍚 Cơm tấm sườn (1 phần)</div><span>612 kcal</span></div>
+                </div>
+
+                <!-- Screen 2: Kiểm tra bữa quét -->
+                <div class="pscreen" data-s="1">
+                  <div class="ps-title">Kiểm tra trước khi lưu</div>
+                  <div class="dec-card">
+                    <span class="dec-tag">AI GỢI Ý</span>
+                    <h5>Cơm tấm sườn · 1 phần</h5>
+                    <p>Cơm trắng 180g · Sườn nướng 120g · Đồ chua 60g. Kiểm tra từng thành phần và chỉnh lượng ăn nếu cần.</p>
+                    <div class="dec-meta"><span>Chỉnh khẩu phần / gram</span><span>Thêm hoặc bỏ món</span></div>
+                  </div>
+                  <div class="dec-note">📌 CNFI chỉ cộng bữa ăn vào hôm nay sau khi bạn xác nhận và lưu.</div>
+                  <div class="dec-note" style="margin-top:8px">✓ Bạn vẫn là người quyết định dữ liệu nào được đưa vào nhật ký.</div>
+                </div>
+
+                <!-- Screen 3: AI Coach -->
+                <div class="pscreen" data-s="2">
+                  <div class="ps-title">Trợ lý CNFI Health</div>
+                  <div class="bub bub-u">Tôi nên xem gì trước khi ghi bữa tối?</div>
+                  <div class="bub bub-a">Bạn có thể mở phần <b>Còn lại trong ngày</b> để xem calories và macro so với mục tiêu đã thiết lập.</div>
+                  <div class="bub bub-a">Khi ghi bữa, hãy kiểm tra lại món và <b>khẩu phần / gram</b> trước khi lưu.</div>
+                  <div class="bub bub-u">Câu trả lời này dựa trên đâu?</div>
+                  <div class="bub bub-a">Trợ lý CNFI hỗ trợ dựa trên <b>kế hoạch và dữ liệu có trong app</b>.</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="demo-tabs">
+            <button class="demo-tab on" data-t="0">Hôm nay</button>
+            <button class="demo-tab" data-t="1">Quét bữa</button>
+            <button class="demo-tab" data-t="2">AI Coach</button>
+          </div>
+        </div>
+        <div>
+          <div class="step reveal"><div class="step-n">1</div><div><h4>Chụp bữa ăn</h4><p>Dùng quét món AI khi bạn muốn bắt đầu từ một bức ảnh.</p></div></div>
+          <div class="step reveal"><div class="step-n">2</div><div><h4>Kiểm tra gợi ý</h4><p>Xem lại món và thành phần CNFI gợi ý trước khi dùng dữ liệu.</p></div></div>
+          <div class="step reveal"><div class="step-n">3</div><div><h4>Chỉnh khẩu phần / gram</h4><p>Sửa lượng ăn hoặc dùng tra cứu, quét mã vạch và nhập thủ công khi phù hợp.</p></div></div>
+          <div class="step reveal"><div class="step-n">4</div><div><h4>Lưu và xem phần còn lại</h4><p>Bữa vừa lưu cập nhật calories và macro trong ngày theo mục tiêu đã thiết lập.</p></div></div>
+          <div style="margin-top:28px" class="reveal">
+            <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="feature-demo" target="_blank" rel="noopener">Bắt đầu miễn phí</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ GIÁ ══ -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Bảng giá</span>
+        <h2 class="reveal">Bắt đầu miễn phí. <br>Nâng cấp khi bạn cần thêm công cụ.</h2>
+      </div>
+
+      <div class="price-grid">
+        <!-- FREE -->
+        <div class="price-card reveal">
+          <div class="plan-name">Miễn phí</div>
+          <div class="plan-price"><span class="p-new">0đ</span></div>
+          <div class="plan-note">Dùng lâu dài, không giới hạn ngày</div>
+          <ul class="plan-feats">
+            <li><span class="tick">✓</span><span>Log bữa, tra cứu thực phẩm &amp; món ăn, quét mã vạch sản phẩm đóng gói</span></li>
+            <li><span class="tick">✓</span><span>BMI, TDEE &amp; mục tiêu macro cá nhân</span></li>
+            <li><span class="tick">✓</span><span>Theo dõi calories, macro, cân nặng và số đo</span></li>
+            <li><span class="tick">✓</span><span>Hệ thống đánh giá <b>tiêu hóa</b></span></li>
+            <li><span class="tick">✓</span><span>Thư viện công thức dinh dưỡng</span></li>
+            <li><span class="tick">✓</span><span>Trợ lý CNFI với hạn mức cơ bản</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="pricing-free" target="_blank" rel="noopener">Tạo tài khoản miễn phí</a>
+        </div>
+
+        <!-- THÁNG -->
+        <div class="price-card reveal">
+          <div class="plan-name">Nâng cao · Tháng</div>
+          <div class="plan-price"><span class="p-old">199.000đ</span><span class="p-new">99.000đ</span><span class="p-unit">/tháng</span></div>
+          <div class="plan-note">Giá hiện tại trên trang thanh toán</div>
+          <ul class="plan-feats">
+            <li><span class="tick">✓</span><span><b>Tất cả tính năng miễn phí</b>, cộng thêm:</span></li>
+            <li><span class="tick">✓</span><span>Luồng <b>R-D-R chuyên sâu</b> + áp dụng kế hoạch tuần</span></li>
+            <li><span class="tick">✓</span><span>Các protocol nâng cao theo tính năng trong app</span></li>
+            <li><span class="tick">✓</span><span>Bảng đánh giá <b>Tuyến giáp &amp; Hormone</b></span></li>
+            <li><span class="tick">✓</span><span>Trợ lý AI hạn mức mở rộng</span></li>
+            <li><span class="tick">✓</span><span>Biểu đồ tiến độ đầy đủ + nhắc nhở thông minh</span></li>
+          </ul>
+          <a class="btn btn-lime" href="https://offer.hocviensogiambeo.vn/trang-thanh-toan-1-thang" target="_blank" rel="noopener">Nâng cấp gói tháng</a>
+        </div>
+
+        <!-- NĂM -->
+        <div class="price-card hot reveal">
+          <div class="hot-badge">GÓI 12 THÁNG</div>
+          <div class="plan-name">Nâng cao · Năm</div>
+          <div class="plan-price"><span class="p-old">970.000đ</span><span class="p-new">499.000đ</span><span class="p-unit">/năm</span></div>
+          <div class="plan-note">Tương đương khoảng <b>41.600đ/tháng</b> khi quy đổi theo 12 tháng</div>
+          <ul class="plan-feats">
+            <li><span class="tick">✓</span><span><b>Toàn bộ quyền lợi gói tháng</b> trong 12 tháng</span></li>
+            <li><span class="tick">✓</span><span>Quyền lợi Nâng cao trong kỳ hạn 12 tháng</span></li>
+            <li><span class="tick">✓</span><span>Theo dõi biểu đồ tiến độ trong suốt kỳ hạn</span></li>
+            <li><span class="tick">✓</span><span>Thanh toán một lần cho kỳ hạn hiện tại</span></li>
+          </ul>
+          <a class="btn btn-lime" href="https://offer.hocviensogiambeo.vn/trang-thanh-toan-1-nam-910643" target="_blank" rel="noopener">Nâng cấp gói năm</a>
+        </div>
+      </div>
+
+      <p class="price-foot reveal">Giá tại trang thanh toán là giá áp dụng cuối cùng. Các gói trả phí mở quyền lợi theo kỳ hạn đã chọn.</p>
+    </div>
+  </section>
+
+  <!-- ══ FAQ ══ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Câu hỏi thường gặp</span>
+        <h2 class="reveal">Trước khi bạn quyết định</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Bản miễn phí dùng được những gì? Có bị giới hạn ngày không?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Bản miễn phí dùng lâu dài, không giới hạn ngày: log bữa, tra cứu thực phẩm và món ăn, quét mã vạch sản phẩm đóng gói, xem mục tiêu TDEE và macro cá nhân, theo dõi cân nặng/số đo, dùng bảng đánh giá tiêu hóa, thư viện công thức và trợ lý CNFI với hạn mức cơ bản.</div></div>
+        </div>
+        <div class="faq reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Gói Nâng cao mở thêm những gì?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Gói Nâng cao bổ sung luồng R-D-R chuyên sâu với áp dụng kế hoạch tuần, các protocol nâng cao có trong app, bảng đánh giá Tuyến giáp &amp; Hormone, hạn mức trợ lý CNFI mở rộng, biểu đồ tiến độ đầy đủ và nhắc nhở.</div></div>
+        </div>
+        <div class="faq reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Có bị tự động trừ tiền hàng tháng không?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Không. Gói Nâng cao kích hoạt qua cổng thanh toán của Học viện Số Giảm Béo. Bạn gia hạn theo tháng hoặc năm tùy nhu cầu — hệ thống không tự động trừ tiền âm thầm, bạn hoàn toàn làm chủ.</div></div>
+        </div>
+        <div class="faq reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Đăng nhập có phức tạp không? Đổi điện thoại có mất dữ liệu?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Đăng nhập bằng email + mã 6 số gửi qua email — không cần nhớ mật khẩu. Toàn bộ dữ liệu lưu trên đám mây: đổi máy, chỉ cần đăng nhập lại là hành trình của bạn còn nguyên.</div></div>
+        </div>
+        <div class="faq reveal">
+          <button class="faq-q" type="button" aria-expanded="false">App có thay được bác sĩ / chuyên gia dinh dưỡng không?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Không — và chúng tôi nói rõ điều đó ngay trong app. Nếu bạn dưới 18 tuổi, đang mang thai/sau sinh, có bệnh nền hoặc tiền sử rối loạn ăn uống, Safety Gate sẽ không áp chế độ nâng cao mà hướng bạn gặp huấn luyện viên/chuyên gia. Thông tin trong app là tham khảo theo phương pháp CNFI Health, không thay tư vấn y khoa.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FINAL CTA ══ -->
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="final reveal">
+        <span class="eyebrow">Bắt đầu</span>
+        <h2>Ghi bữa đầu tiên hôm nay. <br><span style="color:var(--primary2)">Để biết hôm nay còn bao nhiêu.</span></h2>
+        <p class="sec-sub">Bắt đầu bằng bản miễn phí và nâng cấp khi bạn cần thêm công cụ.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="final-cta" target="_blank" rel="noopener">BẮT ĐẦU MIỄN PHÍ</a>
+          <a class="btn btn-ghost" href="#pricing">XEM BẢNG GIÁ</a>
+        </div>
+        <div class="hero-trust">Bản miễn phí dùng lâu dài · Không cần thẻ để bắt đầu</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="#top" style="margin-bottom:14px"><span class="logo-dot"></span>CNFI&nbsp;<b>Health</b></a>
+          <p>Sản phẩm của <b>HVSGB — Học Viện Số Giảm Béo</b>. Ứng dụng hỗ trợ dinh dưỡng &amp; giảm mỡ dựa trên dữ liệu và mục tiêu bạn thiết lập; thông tin mang tính tham khảo theo phương pháp CNFI Health, <b>không thay thế tư vấn, chẩn đoán hay điều trị y khoa</b>.</p>
+        </div>
+        <div class="foot-links" style="align-items:flex-start">
+          <a href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="footer" target="_blank" rel="noopener">Mở ứng dụng</a>
+          <a href="#pricing">Bảng giá</a>
+          <a href="https://hocviensogiambeo.vn/" target="_blank" rel="noopener">Hỗ trợ</a>
+        </div>
+      </div>
+      <p style="margin-top:26px;font-size:12px">© 2026 HVSGB — Học Viện Số Giảm Béo. Bảo lưu mọi quyền.</p>
+    </div>
+  </footer>
+
+  <!-- ══ STICKY CTA (mobile) ══ -->
+  <div class="sticky-cta" id="sticky-cta">
+    <a class="btn btn-ghost" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="sticky" target="_blank" rel="noopener">Dùng miễn phí</a>
+    <a class="btn btn-lime" href="#pricing">Xem bảng giá</a>
+  </div>
+
+</div>
+
+<!-- ── Libraries ── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('cnfi-landing');
+  if (!root) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ════ ATTRIBUTION — allowlist UTM/fbclid cho app; Meta chỉ nhận allowlist riêng ════ */
+  var attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  var metaAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  var sourceParams = new URLSearchParams(window.location.search);
+  var savedAttribution = window.__cnfiLandingAttribution || {};
+  var attribution = {};
+  attributionKeys.forEach(function (key) {
+    var value = savedAttribution[key] || sourceParams.get(key);
+    if (value) attribution[key] = value.slice(0, 500);
+  });
+
+  function copyFields(base, extra) {
+    var out = {}, key;
+    for (key in base) if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
+    for (key in extra) if (Object.prototype.hasOwnProperty.call(extra, key)) out[key] = extra[key];
+    return out;
+  }
+
+  function trackEvent(name, details) {
+    var payload = copyFields(attribution, details || {});
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(copyFields({ event: name }, payload));
+    try { window.dispatchEvent(new CustomEvent('cnfi:' + name, { detail: payload })); } catch (e) {}
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, payload); } catch (e) {}
+  }
+
+  function trackMetaClickToApp(ctaPlacement) {
+    var payload = { cta_placement: String(ctaPlacement || 'unknown').slice(0, 100) };
+    metaAttributionKeys.forEach(function (key) {
+      if (attribution[key]) payload[key] = attribution[key];
+    });
+    try {
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'ClickToApp', payload);
+    } catch (e) {}
+  }
+
+  function preserveAppAttribution(link) {
+    var destination;
+    try { destination = new URL(link.getAttribute('href'), window.location.href); } catch (e) { return; }
+    if (destination.hostname.toLowerCase() !== 'app.hocviensogiambeo.vn') return;
+    attributionKeys.forEach(function (key) {
+      if (attribution[key] && !destination.searchParams.has(key)) destination.searchParams.set(key, attribution[key]);
+    });
+    link.setAttribute('href', destination.toString());
+  }
+
+  root.querySelectorAll('a[data-app-cta]').forEach(function (link) {
+    preserveAppAttribution(link);
+    if (link.getAttribute('data-cnfi-tracking-bound') === '1') return;
+    link.setAttribute('data-cnfi-tracking-bound', '1');
+    link.addEventListener('click', function () {
+      var ctaPlacement = link.getAttribute('data-cta') || 'unknown';
+      preserveAppAttribution(link);
+      trackEvent('click_to_app', { cta: ctaPlacement });
+      trackMetaClickToApp(ctaPlacement);
+    });
+  });
+
+  if (!window.__cnfiLandingViewTracked) {
+    window.__cnfiLandingViewTracked = true;
+    trackEvent('landing_view', {});
+  }
+
+  /* ════ THREE.JS — hạt lơ lửng + khối wireframe ở hero ════ */
+  (function heroThree() {
+    var canvas = document.getElementById('cnfi-hero-canvas');
+    if (!canvas || !window.THREE) return;
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    } catch (e) { return; } // không có WebGL → nền gradient CSS vẫn ổn
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(DPR);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+    camera.position.z = 10;
+
+    var isMobile = window.innerWidth < 760;
+    var COUNT = isMobile ? 650 : 1500;
+    var geo = new THREE.BufferGeometry();
+    var pos = new Float32Array(COUNT * 3);
+    var col = new Float32Array(COUNT * 3);
+    var lime = new THREE.Color(0x9ac93b), soft = new THREE.Color(0xdfeecb), teal = new THREE.Color(0x5ec4d6);
+    for (var i = 0; i < COUNT; i++) {
+      // phân bố trong khối cầu dẹt để dàn theo chiều ngang hero
+      var r = 9 * Math.cbrt(Math.random());
+      var th = Math.random() * Math.PI * 2;
+      var ph = Math.acos(2 * Math.random() - 1);
+      pos[i * 3]     = r * Math.sin(ph) * Math.cos(th) * 1.5;
+      pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * 0.75;
+      pos[i * 3 + 2] = r * Math.cos(ph);
+      var t = Math.random();
+      var c = t < 0.62 ? lime.clone().lerp(soft, Math.random() * 0.5) : (t < 0.88 ? soft : teal);
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    var pts = new THREE.Points(geo, new THREE.PointsMaterial({
+      size: 0.05, vertexColors: true, transparent: true, opacity: 0.85,
+      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    }));
+    scene.add(pts);
+
+    var ico = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(2.6, 1),
+      new THREE.MeshBasicMaterial({ color: 0x9ac93b, wireframe: true, transparent: true, opacity: 0.10 })
+    );
+    ico.position.set(isMobile ? 0 : 4.2, isMobile ? 3.2 : 1.6, -2);
+    scene.add(ico);
+
+    var mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+    window.addEventListener('pointermove', function (e) {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    function resize() {
+      var hero = canvas.parentElement;
+      var w = hero.clientWidth, h = hero.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0 })
+        .observe(canvas.parentElement);
+    }
+
+    var t0 = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (!visible) return;
+      var t = (now - t0) / 1000;
+      pts.rotation.y = t * 0.045;
+      pts.rotation.x = Math.sin(t * 0.12) * 0.06;
+      ico.rotation.x = t * 0.12;
+      ico.rotation.y = t * 0.17;
+      curX += (mouseX - curX) * 0.04;
+      curY += (mouseY - curY) * 0.04;
+      camera.position.x = curX * 0.9;
+      camera.position.y = -curY * 0.6;
+      camera.lookAt(scene.position);
+      renderer.render(scene, camera);
+    }
+    if (reduceMotion) { renderer.render(scene, camera); } else { requestAnimationFrame(tick); }
+  })();
+
+  /* ════ GSAP — reveal, counter, demo ════ */
+  var hasGsap = !!(window.gsap);
+  if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  if (hasGsap && !reduceMotion) {
+    // Hero vào trang
+    var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    intro.from('#hero-badge', { y: 24, duration: 0.7 })
+         .from('#hero-h1',    { y: 34, duration: 0.9 }, '-=0.4')
+         .from('#hero-sub',   { y: 26, duration: 0.8 }, '-=0.55')
+         .from('#hero-ctas',  { y: 22, duration: 0.7 }, '-=0.5')
+         .from('#hero-trust', { y: 12, duration: 0.6 }, '-=0.4')
+         .from('#hero-stats .stat', { y: 30, duration: 0.7, stagger: 0.09 }, '-=0.35');
+
+    // Reveal khi cuộn
+    if (window.ScrollTrigger) {
+      gsap.utils.toArray('#cnfi-landing .reveal').forEach(function (el) {
+        gsap.from(el, {
+          y: 40, duration: 0.85, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+        });
+      });
+      // Hàng bảng so sánh
+      gsap.utils.toArray('#cnfi-landing .cmp-row').forEach(function (row, i) {
+        if (i === 0) return;
+        gsap.from(row, {
+          x: -24, duration: 0.5, ease: 'power2.out',
+          scrollTrigger: { trigger: row, start: 'top 92%', once: true }
+        });
+      });
+      // Điện thoại lơ lửng
+      gsap.to('#phone', { y: -12, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    }
+
+    // Counter số liệu
+    document.querySelectorAll('#cnfi-landing .cnt').forEach(function (el) {
+      var to = parseInt(el.getAttribute('data-to'), 10) || 0;
+      var obj = { v: 0 };
+      gsap.to(obj, {
+        v: to, duration: 1.9, ease: 'power2.out', delay: 0.9,
+        onUpdate: function () { el.textContent = Math.round(obj.v).toLocaleString('vi-VN'); }
+      });
+    });
+  } else {
+    // Không GSAP / reduce motion → hiện số cuối luôn
+    document.querySelectorAll('#cnfi-landing .cnt').forEach(function (el) {
+      var to = parseInt(el.getAttribute('data-to'), 10) || 0;
+      el.textContent = to.toLocaleString('vi-VN');
+    });
+  }
+
+  /* ── Demo phone: vòng ring + đổi màn hình ── */
+  function playScreenFx(idx) {
+    if (idx === 0) {
+      var ring = document.getElementById('kcal-ring');
+      var num = document.getElementById('kcal-num');
+      var CIRC = 452.4, PCT = 0.84, KCAL = 1495;
+      if (hasGsap && !reduceMotion) {
+        gsap.fromTo(ring, { strokeDashoffset: CIRC }, { strokeDashoffset: CIRC * (1 - PCT), duration: 1.4, ease: 'power2.out' });
+        var o = { v: 0 };
+        gsap.to(o, { v: KCAL, duration: 1.4, ease: 'power2.out', onUpdate: function () { num.textContent = Math.round(o.v).toLocaleString('vi-VN'); } });
+        document.querySelectorAll('#cnfi-landing .mf').forEach(function (b, i) {
+          gsap.fromTo(b, { width: 0 }, { width: b.getAttribute('data-w'), duration: 1, delay: 0.25 + i * 0.14, ease: 'power2.out' });
+        });
+      } else {
+        ring.style.strokeDashoffset = String(CIRC * (1 - PCT));
+        num.textContent = KCAL.toLocaleString('vi-VN');
+        document.querySelectorAll('#cnfi-landing .mf').forEach(function (b) { b.style.width = b.getAttribute('data-w'); });
+      }
+    }
+    if (idx === 2 && hasGsap && !reduceMotion) {
+      gsap.from('#cnfi-landing .pscreen[data-s="2"] .bub', { y: 16, duration: 0.45, stagger: 0.35, ease: 'power2.out' });
+    }
+    if (idx === 1 && hasGsap && !reduceMotion) {
+      gsap.from('#cnfi-landing .pscreen[data-s="1"] > *', { y: 18, duration: 0.5, stagger: 0.15, ease: 'power2.out' });
+    }
+  }
+
+  var screens = root.querySelectorAll('.pscreen');
+  var tabs = root.querySelectorAll('.demo-tab');
+  var cur = 0, cycleTimer = null, holdUntil = 0;
+
+  function showScreen(idx, manual) {
+    if (idx === cur && !manual) return;
+    screens.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
+    tabs.forEach(function (t, i) { t.classList.toggle('on', i === idx); });
+    cur = idx;
+    playScreenFx(idx);
+    if (manual) holdUntil = Date.now() + 9000;
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { showScreen(parseInt(t.getAttribute('data-t'), 10), true); });
+  });
+  function startCycle() {
+    if (cycleTimer || reduceMotion) return;
+    cycleTimer = setInterval(function () {
+      if (Date.now() < holdUntil) return;
+      showScreen((cur + 1) % screens.length, false);
+    }, 4200);
+  }
+  // Kích hoạt demo khi cuộn tới
+  var demoSec = document.getElementById('demo');
+  if ('IntersectionObserver' in window && demoSec) {
+    var fired = false;
+    new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting && !fired) { fired = true; playScreenFx(0); startCycle(); }
+    }, { threshold: 0.25 }).observe(demoSec);
+  } else { playScreenFx(0); startCycle(); }
+
+  /* ── FAQ accordion ── */
+  root.querySelectorAll('.faq').forEach(function (f) {
+    var q = f.querySelector('.faq-q'), a = f.querySelector('.faq-a');
+    q.addEventListener('click', function () {
+      var open = f.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0';
+    });
+  });
+
+  /* ── Sticky CTA mobile: hiện giữa trang, ẩn ở demo/pricing/FAQ/cuối trang ── */
+  var sticky = document.getElementById('sticky-cta');
+  var hero = root.querySelector('.hero');
+  var demo = document.getElementById('demo');
+  var pricing = document.getElementById('pricing');
+  var faq = document.getElementById('faq');
+  var finalSection = root.querySelector('.final').closest('section');
+  var footer = root.querySelector('footer');
+  if (sticky && 'IntersectionObserver' in window) {
+    var pastHero = false, inDemo = false, inPricing = false, inFaq = false, inFinal = false, inFooter = false;
+    function updateSticky() { sticky.classList.toggle('show', pastHero && !inDemo && !inPricing && !inFaq && !inFinal && !inFooter); }
+    new IntersectionObserver(function (en) { pastHero = !en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(hero);
+    new IntersectionObserver(function (en) { inDemo = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(demo);
+    new IntersectionObserver(function (en) { inPricing = en[0].isIntersecting; updateSticky(); }, { threshold: 0.12 }).observe(pricing);
+    new IntersectionObserver(function (en) { inFaq = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(faq);
+    new IntersectionObserver(function (en) { inFinal = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(finalSection);
+    new IntersectionObserver(function (en) { inFooter = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(footer);
+  }
+})();
+</script>
+<!-- ▲▲▲ GHL: COPY ĐẾN HẾT ĐÂY ▲▲▲ -->
+
+</body>
+</html>
