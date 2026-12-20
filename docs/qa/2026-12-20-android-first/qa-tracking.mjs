@@ -1,0 +1,108 @@
+// QA for cnfi-landing-app index.html: Google Play CTAs, GooglePlayClick, attribution, links.
+// Usage: node qa-tracking.mjs <path-to-index.html>
+import { readFileSync } from 'node:fs';
+import { JSDOM, VirtualConsole } from 'jsdom';
+
+const file = process.argv[2];
+const html = readFileSync(file, 'utf8');
+const PLAY = 'https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi';
+const META_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+let failures = 0;
+const results = [];
+function check(name, ok, detail = '') {
+  results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`);
+  if (!ok) failures++;
+}
+
+function load(url) {
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errors.push(String(e.message || e).split('\n')[0]));
+  const dom = new JSDOM(html, { url, runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc });
+  // Block navigation for clicks without stopping other listeners.
+  dom.window.document.addEventListener('click', (e) => e.preventDefault());
+  return { dom, errors };
+}
+const calls = (w, method, name) =>
+  w.fbq.queue.map((a) => Array.from(a)).filter((a) => a[0] === method && (!name || a[1] === name));
+
+// ---------- Run 1: campaign URL with extra/sensitive params ----------
+const url1 = 'https://landing.example/?utm_source=facebook&utm_medium=paid_social&utm_campaign=android_launch' +
+  '&utm_content=ad_01&utm_term=giam_mo&fbclid=FBCLID123&email=test%40example.com&phone=0900000000&name=An';
+const { dom, errors } = load(url1);
+const w = dom.window, d = w.document;
+const ctas = [...d.querySelectorAll('a[data-play-cta]')];
+const EXPECTED = ['nav','hero','feature-demo','pricing-free','pricing-month','pricing-year','final-cta','footer','sticky'];
+const N = EXPECTED.length;
+
+check(`${N} CTA Google Play đúng vị trí: ${EXPECTED.join(', ')}`, JSON.stringify(ctas.map((a) => a.dataset.cta)) === JSON.stringify(EXPECTED), `found ${ctas.length}`);
+const placements = ctas.map((a) => a.getAttribute('data-cta'));
+check('Mỗi CTA có data-cta riêng, không trùng', new Set(placements).size === ctas.length, placements.join(','));
+check('Mọi CTA mở tab mới với rel=noopener', ctas.every((a) => a.target === '_blank' && /noopener/.test(a.rel)));
+for (const a of ctas) {
+  const u = new URL(a.href);
+  const ok = u.origin + u.pathname === 'https://play.google.com/store/apps/details' && u.searchParams.get('id') === 'vn.hocviensogiambeo.cnfi';
+  if (!ok) check(`Link Play đúng (${a.dataset.cta})`, false, a.href);
+}
+check('Mọi CTA trỏ đúng play.google.com …?id=vn.hocviensogiambeo.cnfi', ctas.every((a) => {
+  const u = new URL(a.href); return u.hostname === 'play.google.com' && u.searchParams.get('id') === 'vn.hocviensogiambeo.cnfi';
+}));
+const ref = new URLSearchParams(new URL(ctas[0].href).searchParams.get('referrer') || '');
+check('Link Play mang UTM qua tham số referrer', ref.get('utm_source') === 'facebook' && ref.get('utm_campaign') === 'android_launch' && ref.get('utm_term') === 'giam_mo');
+check('referrer không chứa fbclid/email/phone/name', !['fbclid', 'email', 'phone', 'name'].some((k) => ref.has(k)), ref.toString());
+
+// URL that Meta sees after load
+check('URL trang sau khi tải chỉ giữ 4 UTM cho Meta', [...new URL(w.location.href).searchParams.keys()].every((k) => META_KEYS.includes(k)), w.location.search);
+
+// Pixel bootstrap
+check('Pixel: autoConfig tắt (không có sự kiện bấm nút tự động trùng)', calls(w, 'set').some((a) => a[1] === 'autoConfig' && a[2] === false));
+check('Pixel: init đúng 1 lần, ID 25557731277214603', calls(w, 'init').length === 1 && calls(w, 'init')[0][1] === '25557731277214603');
+check('Pixel: PageView đúng 1 lần', calls(w, 'track', 'PageView').length === 1);
+check('Chỉ 1 thẻ fbevents.js', d.querySelectorAll('script[src*="fbevents.js"]').length === 1);
+
+// Click each CTA once
+for (const a of ctas) a.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+const gp = calls(w, 'trackCustom', 'GooglePlayClick');
+check(`Bấm ${N} CTA → đúng ${N} sự kiện GooglePlayClick (không trùng)`, gp.length === N, `got ${gp.length}`);
+const gpPlacements = gp.map((a) => a[2].cta_placement);
+check('Mỗi CTA ghi đúng 1 lần với cta_placement của nó', JSON.stringify(gpPlacements) === JSON.stringify(placements), gpPlacements.join(','));
+const allowed = new Set(['cta_placement', ...META_KEYS]);
+check('Payload GooglePlayClick chỉ có cta_placement + 4 UTM', gp.every((a) => Object.keys(a[2]).every((k) => allowed.has(k))), JSON.stringify(gp[0][2]));
+check('Payload không chứa fbclid/email/phone/name hoặc ký tự @', gp.every((a) => !JSON.stringify(a[2]).match(/fbclid|FBCLID123|email|phone|0900000000|@/)));
+check('Không có sự kiện Meta chuẩn nào khác ngoài PageView (vd Lead, Purchase, ClickToApp)', calls(w, 'track').every((a) => a[1] === 'PageView') && calls(w, 'trackCustom').every((a) => a[1] === 'GooglePlayClick'));
+const dl = (w.dataLayer || []).filter((e) => e.event === 'click_to_google_play');
+check(`dataLayer: ${N} sự kiện click_to_google_play`, dl.length === N, `got ${dl.length}`);
+check('dataLayer không chứa email/phone/name', !(w.dataLayer || []).some((e) => /email|phone|0900000000|@/.test(JSON.stringify(e))));
+
+// Re-run the main landing script (simulates GHL re-render) → listeners must not double-bind
+const mainScript = [...d.querySelectorAll('script')].find((s) => s.textContent.includes('ATTRIBUTION'));
+try { w.eval(mainScript.textContent); } catch (e) { /* later 3D/GSAP code may throw without CDN; binding happens first */ }
+const before = calls(w, 'trackCustom', 'GooglePlayClick').length;
+ctas[1].dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+const after = calls(w, 'trackCustom', 'GooglePlayClick').length;
+check('Chạy lại script lần 2: 1 lần bấm vẫn chỉ ra 1 sự kiện', after - before === 1, `delta ${after - before}`);
+const refAfter = new URLSearchParams(new URL(ctas[1].href).searchParams.getAll('referrer').join('&'));
+check('Chạy lại script: link Play chỉ có 1 tham số referrer', new URL(ctas[1].href).searchParams.getAll('referrer').length === 1);
+
+// App Store, Web App, legal links
+const soon = [...d.querySelectorAll('.btn-soon')];
+check('2 nút App Store "Sắp ra mắt" không phải thẻ <a>, không href, aria-disabled', soon.length === 2 && soon.every((e) => e.tagName === 'SPAN' && !e.hasAttribute('href') && e.getAttribute('aria-disabled') === 'true'));
+check('Không có link apps.apple.com', !html.includes('apps.apple.com'));
+const hrefs = [...d.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
+check('Không còn CTA tới Web App/trang thanh toán web', !hrefs.some((h) => /^https:\/\/app\.hocviensogiambeo\.vn\/?$|offer\.hocviensogiambeo\.vn|fitprosolution/.test(h)), hrefs.filter((h) => /app\.hocviensogiambeo\.vn\/?$|offer\.|fitpro/.test(h)).join(','));
+const legal = ['https://app.hocviensogiambeo.vn/chinh-sach-bao-mat', 'https://app.hocviensogiambeo.vn/dieu-khoan-su-dung', 'https://app.hocviensogiambeo.vn/xoa-tai-khoan.html'];
+check('Footer có đủ 3 link pháp lý', legal.every((l) => hrefs.includes(l)));
+check('Không còn ClickToApp / data-app-cta', !/ClickToApp|data-app-cta/.test(html));
+
+// ---------- Run 2: no campaign params ----------
+const r2 = load('https://landing.example/');
+const c2 = [...r2.dom.window.document.querySelectorAll('a[data-play-cta]')];
+check('Không có UTM: link Play giữ nguyên, không thêm referrer', c2.every((a) => a.href === PLAY));
+c2[0].dispatchEvent(new r2.dom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
+const gp2 = calls(r2.dom.window, 'trackCustom', 'GooglePlayClick');
+check('Không có UTM: payload chỉ có cta_placement', gp2.length === 1 && JSON.stringify(gp2[0][2]) === '{"cta_placement":"nav"}', JSON.stringify(gp2[0] && gp2[0][2]));
+
+console.log(results.join('\n'));
+console.log(`\nScript errors in jsdom (CDN libraries are not loaded here): ${[...new Set(errors)].slice(0, 5).join(' | ') || 'none'}`);
+console.log(`\n${results.length - failures}/${results.length} PASS`);
+process.exit(failures ? 1 : 0);
