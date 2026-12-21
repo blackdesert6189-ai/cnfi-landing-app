@@ -104,8 +104,12 @@
     w.fbq('track', 'PageView', pageViewData);
   }
 
-  // Xóa cookie Meta (_fbp, _fbc) trên tên miền hiện tại và các tên miền cha.
+  // Xóa cookie Meta (_fbp, _fbc) trên tên miền hiện tại và các tên miền cha,
+  // cùng mục ghi trang nguồn mà Meta Pixel lưu trong localStorage.
   function clearMetaCookies() {
+    try {
+      ['lastExternalReferrer', 'lastExternalReferrerTime'].forEach(function (k) { w.localStorage.removeItem(k); });
+    } catch (e) {}
     var parts = w.location.hostname.split('.');
     var domains = [''];
     for (var i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
@@ -1018,8 +1022,9 @@
           <li>Sự kiện xem trang.</li>
           <li>Sự kiện bấm nút tải ứng dụng trên Google Play, kèm vị trí của nút (ví dụ đầu trang, bảng giá).</li>
           <li>Tham số chiến dịch trong đường dẫn, nếu có: utm_source, utm_medium, utm_campaign, utm_content.</li>
-          <li>Thông tin Meta tự thu từ trình duyệt: địa chỉ IP, loại trình duyệt và thiết bị, địa chỉ trang, và cookie của Meta (_fbp, cùng _fbc khi bạn đến từ quảng cáo).</li>
+          <li>Thông tin Meta tự thu từ trình duyệt: địa chỉ IP, loại trình duyệt và thiết bị, địa chỉ trang, và cookie của Meta (_fbp, cùng _fbc khi bạn đến từ quảng cáo) và mục ghi trang bạn đến từ đó trong bộ nhớ trình duyệt.</li>
         </ul>
+        <p>Theo cấu hình của Pixel này trên hệ thống Meta, các sự kiện trên cũng được gửi tới một máy chủ Conversions API Gateway (đặt trên Google Cloud) đã kết nối với Pixel, rồi máy chủ này chuyển tiếp cho Meta.</p>
         <p>Nếu bạn đang đăng nhập Facebook hoặc Instagram trên cùng trình duyệt, Meta có thể liên kết các sự kiện này với tài khoản của bạn theo <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Chính sách quyền riêng tư của Meta</a>. Chúng tôi không gửi cho Meta tên, email, số điện thoại hay dữ liệu sức khỏe, và chỉ xem số liệu tổng hợp về chiến dịch.</p>
         <h3>5. Lựa chọn của bạn</h3>
         <ul>
@@ -1028,13 +1033,7 @@
           <li>Bạn cũng có thể chặn cookie bên thứ ba trong trình duyệt hoặc chỉnh tùy chọn quảng cáo trong tài khoản Facebook, Instagram.</li>
         </ul>
         <h3>6. Nền tảng lưu trữ trang</h3>
-        <p>Trang được đặt trên nền tảng GoHighLevel (LeadConnector). Nền tảng này tự ghi nhận lượt truy cập để thống kê và xác định nguồn truy cập, kể cả khi bạn từ chối cookie quảng cáo. Mã của trang không tắt được phần này. Theo kiểm tra ngày 21/12/2026 trên trang GoHighLevel cùng tài khoản, nền tảng:</p>
-        <ul>
-          <li>gửi sự kiện xem trang và thông tin phiên truy cập (trang đã xem, nguồn truy cập) tới máy chủ LeadConnector;</li>
-          <li>đặt cookie msgsndr_id và cookie hl_timer_… trên tên miền của trang;</li>
-          <li>lưu lịch sử phiên truy cập trong bộ nhớ trình duyệt.</li>
-        </ul>
-        <p>Tên miền của trang dùng Cloudflare. Cloudflare Web Analytics đếm lượt xem trang ẩn danh và không đặt cookie.</p>
+        <p>Trang được đặt trên Cloudflare Pages. Theo kiểm tra ngày 21/12/2026, Cloudflare không đặt cookie và không gắn công cụ thống kê nào lên trang. Như mọi máy chủ web, Cloudflare ghi nhận địa chỉ IP và thông tin trình duyệt để vận hành và bảo vệ trang.</p>
         <h3>7. Nhà cung cấp kỹ thuật khác</h3>
         <ul>
           <li>Cloudflare (cdnjs): tải thư viện hiệu ứng của trang.</li>
@@ -1044,7 +1043,7 @@
         <h3>8. Khi bạn bấm sang Google Play</h3>
         <p>Nút tải ứng dụng mở Google Play. Đường dẫn mang theo tham số chiến dịch (utm_source, utm_medium, utm_campaign, utm_content, utm_term) để Google Play đếm lượt cài theo chiến dịch. Việc này không phụ thuộc cookie quảng cáo. Google xử lý dữ liệu trên Google Play theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>.</p>
         <h3>9. Lưu giữ và quyền của bạn</h3>
-        <p>CNFI không lưu dữ liệu từ trang này trên máy chủ riêng của CNFI. Meta, Google, GoHighLevel và Cloudflare lưu dữ liệu theo chính sách của họ. Với câu hỏi hoặc yêu cầu về dữ liệu cá nhân, bạn gửi thư tới <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>.</p>
+        <p>CNFI không lưu dữ liệu từ trang này trên máy chủ riêng của CNFI. Meta, Google và Cloudflare lưu dữ liệu theo chính sách của họ. Với câu hỏi hoặc yêu cầu về dữ liệu cá nhân, bạn gửi thư tới <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>.</p>
         <h3>10. Thay đổi</h3>
         <p>Khi trang dùng thêm công cụ khác, chúng tôi cập nhật nội dung này và ngày cập nhật.</p>
         <p class="privacy-meta">CNFI Health — CÔNG TY TNHH CNFI · MSDN 2902296207 · Cập nhật: 21/12/2026</p>
