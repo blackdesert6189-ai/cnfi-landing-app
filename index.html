@@ -119,26 +119,37 @@
   var choice = readChoice();
   var listeners = [];
 
+  // Áp dụng một lựa chọn: bật Pixel khi đồng ý; khi rút lại thì gửi revoke và xóa cookie Meta.
+  function apply(next) {
+    var previous = choice;
+    choice = next;
+    if (next === 'granted') {
+      loadPixel();
+    } else {
+      if ((previous === 'granted' || pixelLoaded) && typeof w.fbq === 'function') w.fbq('consent', 'revoke');
+      clearMetaCookies();
+    }
+    listeners.forEach(function (fn) { try { fn(choice); } catch (e) {} });
+  }
+
   w.CNFIConsent = {
     choice: function () { return choice; },
     adsGranted: function () { return choice === 'granted'; },
     set: function (next) {
       if (next !== 'granted' && next !== 'denied') return;
-      var previous = choice;
-      choice = next;
       writeChoice(next);
-      if (next === 'granted') {
-        loadPixel();
-      } else if (previous === 'granted' || pixelLoaded) {
-        if (typeof w.fbq === 'function') w.fbq('consent', 'revoke');
-        clearMetaCookies();
-      } else {
-        clearMetaCookies();
-      }
-      listeners.forEach(function (fn) { try { fn(choice); } catch (e) {} });
+      apply(next);
     },
     onChange: function (fn) { listeners.push(fn); }
   };
+
+  // Đồng bộ lựa chọn giữa các tab đang mở: tab này nhận thay đổi do tab khác ghi.
+  w.addEventListener('storage', function (e) {
+    if (e.key !== null && e.key !== STORAGE_KEY) return;
+    var next = readChoice();
+    if (next === choice) return;
+    apply(next);
+  });
 
   if (choice === 'granted') loadPixel();
 })(window, document, '25557731277214603');
@@ -1373,17 +1384,43 @@
     consentBox.hidden = true;
     root.classList.remove('consent-open');
   }
+  // Khi hộp thoại mở, phần nền (kể cả banner cookie) không nhận focus hay thao tác.
+  var inertSaved = [];
+  function setBackgroundInert(on) {
+    if (on) {
+      inertSaved = [];
+      Array.prototype.forEach.call(root.children, function (el) {
+        if (el === privacyBox || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+        inertSaved.push([el, el.hasAttribute('inert'), el.getAttribute('aria-hidden')]);
+        el.setAttribute('inert', '');
+        el.setAttribute('aria-hidden', 'true');
+      });
+    } else {
+      inertSaved.forEach(function (r) {
+        if (!r[1]) r[0].removeAttribute('inert');
+        if (r[2] === null) r[0].removeAttribute('aria-hidden'); else r[0].setAttribute('aria-hidden', r[2]);
+      });
+      inertSaved = [];
+    }
+  }
+  function privacyFocusables() {
+    return Array.prototype.filter.call(
+      privacyBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      function (el) { return !el.hidden; });
+  }
   function openPrivacy(e) {
     if (e) e.preventDefault();
     if (!privacyBox) return;
     lastFocus = document.activeElement;
     privacyBox.hidden = false;
+    setBackgroundInert(true);
     var c = privacyBox.querySelector('[data-privacy-close]');
     if (c) c.focus();
   }
   function closePrivacy() {
     if (!privacyBox || privacyBox.hidden) return;
     privacyBox.hidden = true;
+    setBackgroundInert(false);
     if (window.location.hash === '#quyen-rieng-tu-website') {
       try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (err) {}
     }
@@ -1404,8 +1441,21 @@
     privacyBox.addEventListener('click', function (e) { if (e.target === privacyBox) closePrivacy(); });
   }
   document.addEventListener('keydown', function (e) {
+    // Giữ vòng Tab/Shift+Tab trong hộp thoại khi đang mở (dự phòng cho trình duyệt chưa hỗ trợ inert).
+    if (e.key === 'Tab' && privacyBox && !privacyBox.hidden) {
+      var f = privacyFocusables();
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1], active = document.activeElement;
+      if (e.shiftKey && (active === first || !privacyBox.contains(active))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (active === last || !privacyBox.contains(active))) { e.preventDefault(); first.focus(); }
+      return;
+    }
     if (e.key === 'Escape') { if (privacyBox && !privacyBox.hidden) closePrivacy(); else if (consentBox && !consentBox.hidden && consentApi && consentApi.choice()) hideConsent(); }
   });
+  if (consentApi) {
+    // Lựa chọn đổi ở tab khác: ẩn banner khi đã có lựa chọn, hiện lại khi lựa chọn bị xóa.
+    consentApi.onChange(function (c) { if (c) hideConsent(); else showConsent(false); });
+  }
   if (!consentApi || !consentApi.choice()) showConsent(false);
   if (window.location.hash === '#quyen-rieng-tu-website') openPrivacy();
 })();
