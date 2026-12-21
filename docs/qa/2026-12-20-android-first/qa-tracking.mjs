@@ -28,7 +28,7 @@ const calls = (w, method, name) =>
 
 // ---------- Run 1: campaign URL with extra/sensitive params ----------
 const url1 = 'https://landing.example/?utm_source=facebook&utm_medium=paid_social&utm_campaign=android_launch' +
-  '&utm_content=ad_01&utm_term=giam_mo&fbclid=FBCLID123&email=test%40example.com&phone=0900000000&name=An';
+  '&utm_content=ad_01&utm_term=giam_mo&fbclid=FBCLID123&email=test%40example.com&phone=0900000000&name=An&weight=80kg&benh=tieu_duong';
 const { dom, errors } = load(url1);
 const w = dom.window, d = w.document;
 const ctas = [...d.querySelectorAll('a[data-play-cta]')];
@@ -83,7 +83,8 @@ const gpPlacements = gp.map((a) => a[2].cta_placement);
 check('Mỗi CTA ghi đúng 1 lần với cta_placement của nó', JSON.stringify(gpPlacements) === JSON.stringify(placements), gpPlacements.join(','));
 const allowed = new Set(['cta_placement', ...META_KEYS]);
 check('Payload GooglePlayClick chỉ có cta_placement + 4 UTM', gp.every((a) => Object.keys(a[2]).every((k) => allowed.has(k))), JSON.stringify(gp[0][2]));
-check('Payload không chứa fbclid/email/phone/name hoặc ký tự @', gp.every((a) => !JSON.stringify(a[2]).match(/fbclid|FBCLID123|email|phone|0900000000|@/)));
+check('Payload không chứa fbclid/email/phone/name, cân nặng, bệnh hoặc ký tự @', gp.every((a) => !JSON.stringify(a[2]).match(/fbclid|FBCLID123|email|phone|0900000000|weight|80kg|benh|tieu_duong|@/)));
+check('PageView không chứa tham số nhạy cảm', calls(w, 'track', 'PageView').every((a) => !JSON.stringify(a[2] || {}).match(/fbclid|email|phone|weight|80kg|benh|tieu_duong|@/)));
 check('Không có sự kiện Meta chuẩn nào khác ngoài PageView (vd Lead, Purchase, ClickToApp)', calls(w, 'track').every((a) => a[1] === 'PageView') && calls(w, 'trackCustom').every((a) => a[1] === 'GooglePlayClick'));
 const dl = (w.dataLayer || []).filter((e) => e.event === 'click_to_google_play');
 check(`dataLayer: ${N} sự kiện click_to_google_play`, dl.length === N, `got ${dl.length}`);
@@ -141,6 +142,14 @@ check('Esc đóng hộp thoại chính sách', pv.hidden);
 check('Đóng hộp thoại: bỏ khóa nền (không còn inert, aria-hidden)', bgInert().every((el) => !el.hasAttribute('inert') && !el.hasAttribute('aria-hidden')));
 
 const legal = ['https://app.hocviensogiambeo.vn/chinh-sach-bao-mat', 'https://app.hocviensogiambeo.vn/dieu-khoan-su-dung', 'https://app.hocviensogiambeo.vn/xoa-tai-khoan.html'];
+const pvt = pv.textContent;
+const pvLinks = [...pv.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+check('Chính sách có link chính sách quyền riêng tư Meta, Google, Cloudflare', ['https://www.facebook.com/privacy/policy/', 'https://policies.google.com/privacy', 'https://www.cloudflare.com/privacypolicy/'].every((h) => pvLinks.includes(h)));
+check('Chính sách nêu rút đồng ý không tự xóa dữ liệu đã gửi', /Rút lại đồng ý không tự xóa dữ liệu Meta đã nhận trước đó/.test(pvt));
+check('Chính sách không khẳng định tuyệt đối Cloudflare không đặt cookie', !/không có cookie của Cloudflare|Cloudflare không đặt cookie/.test(pvt) && /cookie kỹ thuật/.test(pvt));
+check('Chính sách nêu lượt bấm không phải lượt cài, UTM qua referrer', /không có nghĩa bạn đã cài ứng dụng/.test(pvt) && /tham số referrer/.test(pvt));
+check('Chính sách nêu quyền theo Luật 91/2025/QH15, lưu giữ, chuyển ra nước ngoài', /91\/2025\/QH15/.test(pvt) && /Lưu giữ:/.test(pvt) && /Chuyển ra nước ngoài:/.test(pvt));
+check('Pháp nhân, MSDN, email khớp chính sách ứng dụng', /CÔNG TY TNHH CNFI \(CNFI COMPANY LIMITED/.test(pvt) && /2902296207/.test(pvt) && /cnfi@hocviensogiambeo\.vn/.test(pvt));
 check('Footer có đủ 3 link pháp lý', legal.every((l) => hrefs.includes(l)));
 check('Không còn ClickToApp / data-app-cta', !/ClickToApp|data-app-cta/.test(html));
 

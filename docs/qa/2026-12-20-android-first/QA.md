@@ -8,8 +8,8 @@ Ngày kiểm: 20/12/2026. Người kiểm: Claude. Chưa merge, chưa deploy, ch
 |---|---|
 | Bản gốc | `a5dc3901b6449ab7dd5a2023feafe2615d02201e` (main) |
 | Commit sửa landing | `2072a8b` (nội dung, CTA, logo, tracking), `3dd7848` (thẻ Review ở Hero) |
-| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở), `c937ae0` (đồng bộ giữa các tab, giữ focus trong hộp thoại, theo góp ý Codex tại 481ede4), `43e372d` (chính sách theo trang thật trên Cloudflare Pages, xóa thêm localStorage của Meta khi từ chối), `290e336` (nêu đúng API Chuyển đổi với Meta do Meta vận hành) |
-| `index.html` được kiểm | git blob `fdeb504a39d6a95d78050f17cd712d3cf666742f`, SHA-256 `e83e7c543f268e2f823181ada7a76fb7fbc0f979f8a814780f7ab84845d46846` |
+| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở), `c937ae0` (đồng bộ giữa các tab, giữ focus trong hộp thoại, theo góp ý Codex tại 481ede4), `43e372d` (chính sách theo trang thật trên Cloudflare Pages, xóa thêm localStorage của Meta khi từ chối), `290e336` (nêu đúng API Chuyển đổi với Meta do Meta vận hành), `ab63f4d`, `b5e6f05` (hoàn thiện chính sách theo 8 điểm Owner nêu) |
+| `index.html` được kiểm | git blob `3a93573975724b96490f88a99f5b9669a00bc5ba`, SHA-256 `f41250c6626149255df8e83529268b8bf7d271cc10ed150e2524c6c11b2d79a7` |
 | File thay đổi so với main | `index.html` (+369 −130). Thư mục `docs/qa/2026-12-20-android-first/` chỉ chứa bằng chứng QA, không phải mã chạy của landing |
 
 Kiểm định độc lập: so blob của `index.html` tại HEAD với blob ở trên. Nếu khác, kết quả QA này không còn áp dụng.
@@ -37,7 +37,7 @@ npm install --no-save jsdom@31.3.0
 node qa-tracking.mjs ../../../index.html
 ```
 
-Kết quả: **58/58 PASS** (vòng 2, 21/12; trước đó 57/57 và 49/49, vòng 1 là 27/27). Trên bản 481ede4, 8 kiểm tra mới đều FAIL: 6 cho 2 lỗi Codex nêu, 2 cho chính sách theo trang thật và xóa localStorage của Meta. Các điểm chính:
+Kết quả: **65/65 PASS** (vòng 2, 21/12; trước đó 58/58, 57/57, 49/49, vòng 1 là 27/27). Trên bản 481ede4 có 14 kiểm tra FAIL, đúng các phần thêm sau đó. Thêm ở vòng này: link chính sách Meta, Google, Cloudflare; rút đồng ý không tự xóa; không khẳng định tuyệt đối về cookie Cloudflare; lượt bấm không phải lượt cài; quyền, lưu giữ, chuyển ra nước ngoài; pháp nhân; URL có cân nặng, bệnh, email, số điện thoại không lọt vào PageView hay GooglePlayClick.
 
 - 9 CTA Google Play: `nav, hero, feature-demo, pricing-free, pricing-month, pricing-year, final-cta, footer, sticky`. Mỗi CTA trỏ `https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi`, mở tab mới, `rel=noopener`.
 - Bấm mỗi CTA một lần → đúng 9 sự kiện `trackCustom GooglePlayClick`, mỗi CTA 1 lần, `cta_placement` đúng vị trí. Không có sự kiện trùng.
@@ -73,6 +73,34 @@ Kiểm tra trang thật (21/12/2026, Chrome, bản `main` hiện tại):
 - Header phản hồi: `server: cloudflare`, không thấy công cụ thống kê chèn vào HTML.
 
 Kiểm tra trước đó trên trang GoHighLevel cùng tài khoản (`offer.hocviensogiambeo.vn`) không áp dụng cho landing này, vì landing không chạy trên GoHighLevel. Phần GoHighLevel đã bỏ khỏi chính sách.
+
+## 3c. Kiểm trên trình duyệt thật (21/12/2026, Chrome, bản xem thử Cloudflare của commit `ab63f4d`)
+
+Mở bằng đường dẫn có `utm_*`, `fbclid`, `email`, `weight` (giá trị thử). Kiểm bằng danh sách request trình duyệt đã gửi (Performance API) và nội dung request gửi tới máy chủ API Chuyển đổi với Meta (bắt `fetch` trong trang).
+
+| Trạng thái | Meta Pixel (`facebook.com/tr`) | API Chuyển đổi với Meta (`…run.app/events`) | Cookie, bộ nhớ |
+| --- | --- | --- | --- |
+| Lần đầu, chưa chọn | Không tải `fbevents.js`, 0 request | 0 request | Không `_fbp` |
+| Bấm Đồng ý | 1 PageView | 1 request | Có `_fbp`; không tạo `_fbc` (fbclid đã bị bỏ khỏi URL) |
+| Bấm 1 nút Google Play | 1 GooglePlayClick | 1 request, cùng `custom_data` | |
+| Tải lại khi đã đồng ý | 1 PageView tự gửi, banner ẩn | 1 request | |
+| Rút lại (Cài đặt cookie → Từ chối) rồi bấm nút Play | 0 request mới | 0 request mới | `_fbp` và 2 mục `lastExternalReferrer…` bị xóa |
+| Tải lại khi đã từ chối, bấm nút Play | Không tải `fbevents.js`, 0 request | 0 request | Không `_fbp` |
+| Lần đầu bấm Từ chối ngay, bấm nút Play | 0 request | 0 request | Không `_fbp` |
+
+Nội dung gửi đi khi đã đồng ý:
+- Địa chỉ trang (`dl`, `website_context.location`) chỉ còn `utm_source, utm_medium, utm_campaign, utm_content`. `fbclid`, `email`, `weight` bị bỏ trước khi Pixel tải.
+- `custom_data` / `cd[…]`: `cta_placement` (chỉ với GooglePlayClick) và 4 UTM. Request tới máy chủ API Chuyển đổi gồm `event_name, custom_data, event_id, fb.pixel_id, website_context (location, referrer, isInIFrame), fb.fbp`. Không có email, số điện thoại, tên, dữ liệu sức khỏe.
+- Link Google Play: chỉ `id` và `referrer`; `referrer` chỉ gồm 5 UTM (thêm `utm_term`).
+
+Giới hạn: từ trình duyệt chỉ thấy được những gì trình duyệt gửi đi. Không thấy được máy chủ API Chuyển đổi với Meta chuyển gì cho Meta, Meta lưu bao lâu, hay Meta xử lý `consent revoke` thế nào phía máy chủ. Cookie HttpOnly (như cookie bảo mật của Cloudflare) không đọc được bằng script. Kiểm thử đã gửi vài sự kiện thử từ tên miền xem thử `*.pages.dev` vào dataset (UTM `qa_test`, `consent_qa`), không đổi cấu hình Meta.
+
+## 3d. Đối chiếu nguồn chính thức (21/12/2026)
+
+- Pháp nhân, MSDN, trụ sở, email: khớp Chính sách quyền riêng tư ứng dụng đang công bố tại `app.hocviensogiambeo.vn/chinh-sach-bao-mat` (hiệu lực 12/12/2026). Không tra được trang Cổng đăng ký kinh doanh quốc gia từ máy kiểm.
+- Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, ban hành 26/06/2025, hiệu lực 01/01/2026 (chinhphu.vn, congbao.chinhphu.vn). Nội dung điều khoản đọc qua bản đăng lại (congluatviet.vn) vì bản PDF chính thức không đọc được từ máy kiểm: Điều 4 khoản 1 (quyền chủ thể), Điều 10 khoản 4 (rút/hạn chế không áp dụng cho xử lý trước đó), Điều 20 (chuyển dữ liệu xuyên biên giới), Điều 28 (dữ liệu trong dịch vụ quảng cáo).
+- Link chính sách: Meta `facebook.com/privacy/policy/`, Google `policies.google.com/privacy`, Cloudflare `cloudflare.com/privacypolicy/` và danh sách cookie Cloudflare trên `developers.cloudflare.com`.
+- Google Play: tài liệu Google mô tả UTM trong tham số `referrer` (Install Referrer) và Play Console thống kê nguồn UTM theo lượt xem trang ứng dụng/lượt cài dạng tổng hợp. App CNFI Health không đọc Install Referrer.
 
 ## 4. Link và trạng thái App Store
 
@@ -112,5 +140,6 @@ Chụp bằng trình duyệt đám mây, desktop 1440×900, mobile 500×900 (đ�
 
 - Owner chọn quyền riêng tư riêng cho website (20/12). Đã làm ở vòng 2, ngay trên landing; chờ Owner duyệt nội dung. Chính sách của app giữ nguyên.
 - Nếu sau này dán landing vào GoHighLevel, cần sửa lại mục 6 của chính sách theo phần GoHighLevel tự chèn.
+- Pháp lý cần Owner/người phụ trách xem: Luật 91/2025/QH15 Điều 20 yêu cầu hồ sơ đánh giá tác động chuyển dữ liệu cá nhân xuyên biên giới trong 60 ngày kể từ lần chuyển đầu tiên. Chưa xác minh CNFI đã lập hay việc dùng Meta Pixel có thuộc diện này; chính sách website không khẳng định gì về việc này.
 - Lỗi mô tả quyền lợi ở màn Nâng cấp của app: ghi riêng, xử lý ngoài PR landing.
 - Branch tạm `claude/tmp-preview-shots`: Owner để nguyên, xử lý sau.
