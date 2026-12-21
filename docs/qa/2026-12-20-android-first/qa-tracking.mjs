@@ -107,6 +107,7 @@ const hrefs = [...d.querySelectorAll('a[href]')].map((a) => a.getAttribute('href
 check('Không còn CTA tới Web App/trang thanh toán web', !hrefs.some((h) => /^https:\/\/app\.hocviensogiambeo\.vn\/?$|offer\.hocviensogiambeo\.vn|fitprosolution/.test(h)), hrefs.filter((h) => /app\.hocviensogiambeo\.vn\/?$|offer\.|fitpro/.test(h)).join(','));
 // Revoke via "Cài đặt cookie"
 d.cookie = '_fbp=fb.1.test; path=/';
+w.localStorage.setItem('lastExternalReferrer', 'facebook.com'); w.localStorage.setItem('lastExternalReferrerTime', '1');
 const footBtn = d.querySelector('footer [data-consent-open]');
 check('Footer có nút "Cài đặt cookie"', !!footBtn && footBtn.textContent.trim() === 'Cài đặt cookie');
 footBtn.click();
@@ -114,6 +115,7 @@ check('Bấm "Cài đặt cookie": banner hiện lại', !banner.hidden);
 banner.querySelector('[data-consent-choice="denied"]').click();
 check('Đổi sang Từ chối: gửi consent revoke cho Meta', calls(w, 'consent').some((a) => a[1] === 'revoke'));
 check('Đổi sang Từ chối: cookie _fbp bị xóa', !d.cookie.includes('_fbp'));
+check('Đổi sang Từ chối: xóa mục lastExternalReferrer của Meta trong localStorage', w.localStorage.getItem('lastExternalReferrer') === null && w.localStorage.getItem('lastExternalReferrerTime') === null);
 const gpBeforeRevokeClick = calls(w, 'trackCustom', 'GooglePlayClick').length;
 ctas[2].dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
 check('Sau khi từ chối: bấm CTA không gửi GooglePlayClick', calls(w, 'trackCustom', 'GooglePlayClick').length === gpBeforeRevokeClick);
@@ -122,7 +124,7 @@ check('Sau khi từ chối: bấm CTA không gửi GooglePlayClick', calls(w, 't
 const pv = d.getElementById('quyen-rieng-tu-website');
 d.querySelector('footer [data-privacy-open]').click();
 check('Footer "Quyền riêng tư website" mở hộp thoại chính sách', !pv.hidden);
-check('Hộp thoại có 10 mục, nêu Meta Pixel, GoHighLevel, Cloudflare, Google Play', pv.querySelectorAll('h3').length === 10 && /Meta Pixel/.test(pv.textContent) && /GoHighLevel/.test(pv.textContent) && /Cloudflare/.test(pv.textContent) && /Google Play/.test(pv.textContent));
+check('Hộp thoại có 10 mục, nêu Meta Pixel, Conversions API Gateway, Cloudflare Pages, Google Play; không còn GoHighLevel', pv.querySelectorAll('h3').length === 10 && /Meta Pixel/.test(pv.textContent) && /Conversions API Gateway/.test(pv.textContent) && /Cloudflare Pages/.test(pv.textContent) && !/GoHighLevel|LeadConnector/.test(pv.textContent) && /Cloudflare/.test(pv.textContent) && /Google Play/.test(pv.textContent));
 const bgInert = () => ['cnfi-consent'].map((id) => d.getElementById(id)).concat([d.querySelector('footer'), d.querySelector('nav')]);
 check('Hộp thoại mở: banner cookie, footer, nav bị khóa (inert, aria-hidden)', bgInert().every((el) => el.hasAttribute('inert') && el.getAttribute('aria-hidden') === 'true') && !pv.hasAttribute('inert'));
 const pf = [...pv.querySelectorAll('a[href], button:not([disabled])')];

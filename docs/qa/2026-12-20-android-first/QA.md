@@ -8,8 +8,8 @@ Ngày kiểm: 20/12/2026. Người kiểm: Claude. Chưa merge, chưa deploy, ch
 |---|---|
 | Bản gốc | `a5dc3901b6449ab7dd5a2023feafe2615d02201e` (main) |
 | Commit sửa landing | `2072a8b` (nội dung, CTA, logo, tracking), `3dd7848` (thẻ Review ở Hero) |
-| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở), `c937ae0` (đồng bộ giữa các tab, giữ focus trong hộp thoại, theo góp ý Codex tại 481ede4) |
-| `index.html` được kiểm | git blob `0e1fdd3b72f4069e56c9186bb0a9d4957ecd32be`, SHA-256 `6c747f79164be2b550e37a44bdb2cea7b9e9cde1ce6f1792dd51dd462c958a70` |
+| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở), `c937ae0` (đồng bộ giữa các tab, giữ focus trong hộp thoại, theo góp ý Codex tại 481ede4), `43e372d` (chính sách theo trang thật trên Cloudflare Pages, xóa thêm localStorage của Meta khi từ chối) |
+| `index.html` được kiểm | git blob `b8889a0e77fb6aaa470207e1a8074fbfa5ab6af2`, SHA-256 `e49faf4ffba5ea819b3c2817268aa2f01fe0af2aa3da862bd00cf460af22e18a` |
 | File thay đổi so với main | `index.html` (+369 −130). Thư mục `docs/qa/2026-12-20-android-first/` chỉ chứa bằng chứng QA, không phải mã chạy của landing |
 
 Kiểm định độc lập: so blob của `index.html` tại HEAD với blob ở trên. Nếu khác, kết quả QA này không còn áp dụng.
@@ -37,7 +37,7 @@ npm install --no-save jsdom@31.3.0
 node qa-tracking.mjs ../../../index.html
 ```
 
-Kết quả: **57/57 PASS** (vòng 2 sau góp ý Codex, 21/12; trước đó 49/49, vòng 1 là 27/27). Trên bản 481ede4, 6 kiểm tra mới đều FAIL, đúng 2 lỗi Codex nêu. Các điểm chính:
+Kết quả: **58/58 PASS** (vòng 2, 21/12; trước đó 57/57 và 49/49, vòng 1 là 27/27). Trên bản 481ede4, 8 kiểm tra mới đều FAIL: 6 cho 2 lỗi Codex nêu, 2 cho chính sách theo trang thật và xóa localStorage của Meta. Các điểm chính:
 
 - 9 CTA Google Play: `nav, hero, feature-demo, pricing-free, pricing-month, pricing-year, final-cta, footer, sticky`. Mỗi CTA trỏ `https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi`, mở tab mới, `rel=noopener`.
 - Bấm mỗi CTA một lần → đúng 9 sự kiện `trackCustom GooglePlayClick`, mỗi CTA 1 lần, `cta_placement` đúng vị trí. Không có sự kiện trùng.
@@ -62,13 +62,16 @@ Kết quả: **57/57 PASS** (vòng 2 sau góp ý Codex, 21/12; trước đó 49/
 - Hộp thoại mở: nav, các section, footer, banner cookie và sticky CTA có `inert` + `aria-hidden`; Tab ở cuối về đầu, Shift+Tab ở đầu về cuối, focus lọt ra ngoài bị kéo về. Đóng hộp thoại thì bỏ khóa và trả focus về chỗ cũ.
 - Footer: thêm "Quyền riêng tư website", "Cài đặt cookie"; đổi "Chính sách bảo mật" thành "Chính sách quyền riêng tư ứng dụng" (cùng link cũ). Chính sách của ứng dụng không đổi.
 
-Kiểm tra tracking thực tế do GoHighLevel chèn (21/12/2026, Chrome, trang `offer.hocviensogiambeo.vn/lt_28_ngay` cùng tài khoản GoHighLevel):
-- Script `stcdn.leadconnectorhq.com`, gửi tới `backend.leadconnectorhq.com/attribution_service/user_session_v3` và `/stats/event`.
-- Cookie `msgsndr_id`, `hl_timer_…`; localStorage lịch sử phiên của LeadConnector.
-- Cloudflare Web Analytics (`static.cloudflareinsights.com`, `/cdn-cgi/rum`), không cookie.
-- Không có Meta Pixel, GTM hay gtag trên trang đó. Tên miền đã có cookie `_fbp` từ trước, nghĩa là có trang khác trên cùng tên miền hoặc cài đặt GoHighLevel đã gắn Meta Pixel.
-- Mã landing không tắt được phần GoHighLevel chèn; chính sách website ghi rõ phần này.
-- Chưa xác định được địa chỉ landing đang chạy: không thấy liên kết từ hocviensogiambeo.vn, không có kết quả tìm kiếm, và phiên GoHighLevel không đăng nhập trong trình duyệt kiểm.
+Trang đang chạy (Owner gửi ảnh Cloudflare 21/12): `cnfihealth.hocviensogiambeo.vn`, dự án Cloudflare Pages `landing-page-app-giam-beo`, production = `main` (`a5dc390`), bật tự deploy. **Merge PR vào `main` là deploy production ngay.**
+
+Kiểm tra trang thật (21/12/2026, Chrome, bản `main` hiện tại):
+- Script: Google Fonts, cdnjs (GSAP, ScrollTrigger, Three.js), `connect.facebook.net` (fbevents.js + cấu hình Pixel). Không có script GoHighLevel/LeadConnector, không có Cloudflare Web Analytics.
+- Bản `main` hiện tại tải Meta Pixel ngay khi mở trang, chưa hỏi đồng ý (PR này sửa).
+- Cookie đọc được từ trang: chỉ `_fbp`. localStorage: `lastExternalReferrer`, `lastExternalReferrerTime` (do fbevents.js ghi).
+- Cấu hình Pixel phía Meta (`signals/config`) có mục `openbridge` (Conversions API Gateway) trỏ tới một máy chủ trên Google Cloud Run; trình duyệt gửi sự kiện tới máy chủ đó ngay trước `facebook.com/tr`. Chính sách mục 4 đã nêu.
+- Header phản hồi: `server: cloudflare`, không thấy công cụ thống kê chèn vào HTML.
+
+Kiểm tra trước đó trên trang GoHighLevel cùng tài khoản (`offer.hocviensogiambeo.vn`) không áp dụng cho landing này, vì landing không chạy trên GoHighLevel. Phần GoHighLevel đã bỏ khỏi chính sách.
 
 ## 4. Link và trạng thái App Store
 
@@ -107,6 +110,7 @@ Chụp bằng trình duyệt đám mây, desktop 1440×900, mobile 500×900 (đ�
 ## 7. Việc còn mở (ngoài PR này)
 
 - Owner chọn quyền riêng tư riêng cho website (20/12). Đã làm ở vòng 2, ngay trên landing; chờ Owner duyệt nội dung. Chính sách của app giữ nguyên.
-- Owner cần kiểm trong GoHighLevel: funnel chứa landing không gắn Meta Pixel trong cài đặt/Tracking code (Pixel gắn ở đó chạy trước khi người xem đồng ý), và cho biết địa chỉ landing.
+- Owner xác nhận ai vận hành máy chủ Conversions API Gateway gắn với Pixel (Events Manager → Cài đặt → Conversions API Gateway), để chính sách mục 4 nêu đúng bên xử lý.
+- Nếu sau này dán landing vào GoHighLevel, cần sửa lại mục 6 của chính sách theo phần GoHighLevel tự chèn.
 - Lỗi mô tả quyền lợi ở màn Nâng cấp của app: ghi riêng, xử lý ngoài PR landing.
 - Branch tạm `claude/tmp-preview-shots`: Owner để nguyên, xử lý sau.
