@@ -24,7 +24,7 @@ function load(url) {
   return { dom, errors };
 }
 const calls = (w, method, name) =>
-  w.fbq.queue.map((a) => Array.from(a)).filter((a) => a[0] === method && (!name || a[1] === name));
+  (w.fbq && w.fbq.queue ? w.fbq.queue : []).map((a) => Array.from(a)).filter((a) => a[0] === method && (!name || a[1] === name));
 
 // ---------- Run 1: campaign URL with extra/sensitive params ----------
 const url1 = 'https://landing.example/?utm_source=facebook&utm_medium=paid_social&utm_campaign=android_launch' +
@@ -123,8 +123,20 @@ const pv = d.getElementById('quyen-rieng-tu-website');
 d.querySelector('footer [data-privacy-open]').click();
 check('Footer "Quyền riêng tư website" mở hộp thoại chính sách', !pv.hidden);
 check('Hộp thoại có 10 mục, nêu Meta Pixel, GoHighLevel, Cloudflare, Google Play', pv.querySelectorAll('h3').length === 10 && /Meta Pixel/.test(pv.textContent) && /GoHighLevel/.test(pv.textContent) && /Cloudflare/.test(pv.textContent) && /Google Play/.test(pv.textContent));
+const bgInert = () => ['cnfi-consent'].map((id) => d.getElementById(id)).concat([d.querySelector('footer'), d.querySelector('nav')]);
+check('Hộp thoại mở: banner cookie, footer, nav bị khóa (inert, aria-hidden)', bgInert().every((el) => el.hasAttribute('inert') && el.getAttribute('aria-hidden') === 'true') && !pv.hasAttribute('inert'));
+const pf = [...pv.querySelectorAll('a[href], button:not([disabled])')];
+pf[pf.length - 1].focus();
+d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+const tabWrap = d.activeElement === pf[0];
+d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
+check('Tab ở cuối quay về đầu hộp thoại; Shift+Tab ở đầu sang cuối', tabWrap && d.activeElement === pf[pf.length - 1]);
+d.getElementById('cnfi-consent').querySelector('button').focus();
+d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
+check('Focus lọt ra ngoài thì Shift+Tab kéo về trong hộp thoại', pv.contains(d.activeElement));
 d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
 check('Esc đóng hộp thoại chính sách', pv.hidden);
+check('Đóng hộp thoại: bỏ khóa nền (không còn inert, aria-hidden)', bgInert().every((el) => !el.hasAttribute('inert') && !el.hasAttribute('aria-hidden')));
 
 const legal = ['https://app.hocviensogiambeo.vn/chinh-sach-bao-mat', 'https://app.hocviensogiambeo.vn/dieu-khoan-su-dung', 'https://app.hocviensogiambeo.vn/xoa-tai-khoan.html'];
 check('Footer có đủ 3 link pháp lý', legal.every((l) => hrefs.includes(l)));
@@ -157,6 +169,22 @@ check('Không có UTM: link Play giữ nguyên, không thêm referrer', c2.every
 c2[0].dispatchEvent(new r2.dom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
 const gp2 = calls(r2.dom.window, 'trackCustom', 'GooglePlayClick');
 check('Không có UTM: payload chỉ có cta_placement', gp2.length === 1 && JSON.stringify(gp2[0][2]) === '{"cta_placement":"nav"}', JSON.stringify(gp2[0] && gp2[0][2]));
+
+// ---------- Đồng bộ lựa chọn giữa các tab (sự kiện storage) ----------
+function otherTabWrites(win, rec) {
+  if (rec) win.localStorage.setItem('cnfi_ads_consent_v1', JSON.stringify(rec)); else win.localStorage.removeItem('cnfi_ads_consent_v1');
+  win.dispatchEvent(new win.StorageEvent('storage', { key: 'cnfi_ads_consent_v1' }));
+}
+const w2 = r2.dom.window;
+otherTabWrites(w2, { v: 1, choice: 'denied', ts: Date.now() });
+check('Tab khác Từ chối: tab này gửi consent revoke, adsGranted() = false', calls(w2, 'consent').some((a) => a[1] === 'revoke') && w2.CNFIConsent.adsGranted() === false);
+c2[0].dispatchEvent(new w2.MouseEvent('click', { bubbles: true, cancelable: true }));
+check('Tab khác Từ chối: bấm CTA ở tab này không gửi GooglePlayClick', calls(w2, 'trackCustom', 'GooglePlayClick').length === 1);
+const w3 = r3.dom.window;
+otherTabWrites(w3, { v: 1, choice: 'granted', ts: Date.now() });
+check('Tab khác Đồng ý: tab này tải Pixel, PageView 1 lần', typeof w3.fbq === 'function' && calls(w3, 'track', 'PageView').length === 1);
+otherTabWrites(w3, null);
+check('Lựa chọn bị xóa ở tab khác: tab này revoke và hiện lại banner', calls(w3, 'consent').some((a) => a[1] === 'revoke') && !w3.document.getElementById('cnfi-consent').hidden && w3.CNFIConsent.choice() === null);
 
 console.log(results.join('\n'));
 console.log(`\nScript errors in jsdom (CDN libraries are not loaded here): ${[...new Set(errors)].slice(0, 5).join(' | ') || 'none'}`);

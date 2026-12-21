@@ -8,8 +8,8 @@ Ngày kiểm: 20/12/2026. Người kiểm: Claude. Chưa merge, chưa deploy, ch
 |---|---|
 | Bản gốc | `a5dc3901b6449ab7dd5a2023feafe2615d02201e` (main) |
 | Commit sửa landing | `2072a8b` (nội dung, CTA, logo, tracking), `3dd7848` (thẻ Review ở Hero) |
-| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở) |
-| `index.html` được kiểm | git blob `b342294fe3220045d7a6e89f50169ad9ebd771e3`, SHA-256 `54ab00412fe4fec03cc8a76c9f20ef0eeb48575d27310791e99c889716f61231` |
+| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở), `c937ae0` (đồng bộ giữa các tab, giữ focus trong hộp thoại, theo góp ý Codex tại 481ede4) |
+| `index.html` được kiểm | git blob `0e1fdd3b72f4069e56c9186bb0a9d4957ecd32be`, SHA-256 `6c747f79164be2b550e37a44bdb2cea7b9e9cde1ce6f1792dd51dd462c958a70` |
 | File thay đổi so với main | `index.html` (+369 −130). Thư mục `docs/qa/2026-12-20-android-first/` chỉ chứa bằng chứng QA, không phải mã chạy của landing |
 
 Kiểm định độc lập: so blob của `index.html` tại HEAD với blob ở trên. Nếu khác, kết quả QA này không còn áp dụng.
@@ -37,7 +37,7 @@ npm install --no-save jsdom@31.3.0
 node qa-tracking.mjs ../../../index.html
 ```
 
-Kết quả: **49/49 PASS** (vòng 2, 21/12; vòng 1 là 27/27). Các điểm chính:
+Kết quả: **57/57 PASS** (vòng 2 sau góp ý Codex, 21/12; trước đó 49/49, vòng 1 là 27/27). Trên bản 481ede4, 6 kiểm tra mới đều FAIL, đúng 2 lỗi Codex nêu. Các điểm chính:
 
 - 9 CTA Google Play: `nav, hero, feature-demo, pricing-free, pricing-month, pricing-year, final-cta, footer, sticky`. Mỗi CTA trỏ `https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi`, mở tab mới, `rel=noopener`.
 - Bấm mỗi CTA một lần → đúng 9 sự kiện `trackCustom GooglePlayClick`, mỗi CTA 1 lần, `cta_placement` đúng vị trí. Không có sự kiện trùng.
@@ -58,6 +58,8 @@ Kết quả: **49/49 PASS** (vòng 2, 21/12; vòng 1 là 27/27). Các điểm ch
 - Từ chối hoặc đổi sang Từ chối qua nút "Cài đặt cookie" ở footer: gửi `consent revoke` nếu Pixel đã tải, xóa cookie `_fbp`, `_fbc` trên tên miền hiện tại và tên miền cha; GooglePlayClick dừng.
 - Lựa chọn hết hạn sau 180 ngày thì hỏi lại. Đã đồng ý trước đó: Pixel tự tải, banner không hiện. Đã từ chối trước đó: không tải, banner không hiện.
 - Hộp thoại "Quyền riêng tư website" (`#quyen-rieng-tu-website`) mở từ footer, từ banner và qua đường dẫn có `#quyen-rieng-tu-website`; Esc hoặc nút × để đóng.
+- Đồng bộ giữa các tab (sự kiện `storage`): tab khác Từ chối thì tab này gửi `consent revoke`, xóa `_fbp`/`_fbc`, dừng GooglePlayClick; tab khác Đồng ý thì tab này tải Pixel, 1 PageView; lựa chọn bị xóa thì revoke và hiện lại banner.
+- Hộp thoại mở: nav, các section, footer, banner cookie và sticky CTA có `inert` + `aria-hidden`; Tab ở cuối về đầu, Shift+Tab ở đầu về cuối, focus lọt ra ngoài bị kéo về. Đóng hộp thoại thì bỏ khóa và trả focus về chỗ cũ.
 - Footer: thêm "Quyền riêng tư website", "Cài đặt cookie"; đổi "Chính sách bảo mật" thành "Chính sách quyền riêng tư ứng dụng" (cùng link cũ). Chính sách của ứng dụng không đổi.
 
 Kiểm tra tracking thực tế do GoHighLevel chèn (21/12/2026, Chrome, trang `offer.hocviensogiambeo.vn/lt_28_ngay` cùng tài khoản GoHighLevel):
