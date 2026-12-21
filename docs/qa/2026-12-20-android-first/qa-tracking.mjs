@@ -51,11 +51,26 @@ const ref = new URLSearchParams(new URL(ctas[0].href).searchParams.get('referrer
 check('Link Play mang UTM qua tham số referrer', ref.get('utm_source') === 'facebook' && ref.get('utm_campaign') === 'android_launch' && ref.get('utm_term') === 'giam_mo');
 check('referrer không chứa fbclid/email/phone/name', !['fbclid', 'email', 'phone', 'name'].some((k) => ref.has(k)), ref.toString());
 
+// ---------- Consent gate ----------
+const scriptTagsBefore = d.querySelectorAll('script[src*="fbevents.js"]').length;
+check('Chưa chọn: không tải fbevents.js, không có fbq', scriptTagsBefore === 0 && typeof w.fbq === 'undefined');
+const banner = d.getElementById('cnfi-consent');
+check('Chưa chọn: banner đồng ý hiện, có nút Từ chối và Đồng ý', banner && !banner.hidden && !!banner.querySelector('[data-consent-choice="denied"]') && !!banner.querySelector('[data-consent-choice="granted"]'));
+check('Banner hiện thì ẩn sticky CTA (class consent-open)', d.getElementById('cnfi-landing').classList.contains('consent-open'));
+// Click a CTA before consent: no Meta event, dataLayer still records
+ctas[0].dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+check('Bấm CTA trước khi đồng ý: không gửi gì cho Meta', typeof w.fbq === 'undefined');
+w.dataLayer = [];
+banner.querySelector('[data-consent-choice="granted"]').click();
+check('Bấm Đồng ý: banner ẩn, sticky CTA hiện lại', banner.hidden && !d.getElementById('cnfi-landing').classList.contains('consent-open'));
+check('Bấm Đồng ý: lưu lựa chọn granted trong localStorage', JSON.parse(w.localStorage.getItem('cnfi_ads_consent_v1')).choice === 'granted');
+
 // URL that Meta sees after load
 check('URL trang sau khi tải chỉ giữ 4 UTM cho Meta', [...new URL(w.location.href).searchParams.keys()].every((k) => META_KEYS.includes(k)), w.location.search);
 
 // Pixel bootstrap
 check('Pixel: autoConfig tắt (không có sự kiện bấm nút tự động trùng)', calls(w, 'set').some((a) => a[1] === 'autoConfig' && a[2] === false));
+check('Pixel: gửi consent grant trước khi init', calls(w, 'consent').some((a) => a[1] === 'grant'));
 check('Pixel: init đúng 1 lần, ID 25557731277214603', calls(w, 'init').length === 1 && calls(w, 'init')[0][1] === '25557731277214603');
 check('Pixel: PageView đúng 1 lần', calls(w, 'track', 'PageView').length === 1);
 check('Chỉ 1 thẻ fbevents.js', d.querySelectorAll('script[src*="fbevents.js"]').length === 1);
@@ -90,12 +105,53 @@ check('2 nút App Store "Sắp ra mắt" không phải thẻ <a>, không href, a
 check('Không có link apps.apple.com', !html.includes('apps.apple.com'));
 const hrefs = [...d.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
 check('Không còn CTA tới Web App/trang thanh toán web', !hrefs.some((h) => /^https:\/\/app\.hocviensogiambeo\.vn\/?$|offer\.hocviensogiambeo\.vn|fitprosolution/.test(h)), hrefs.filter((h) => /app\.hocviensogiambeo\.vn\/?$|offer\.|fitpro/.test(h)).join(','));
+// Revoke via "Cài đặt cookie"
+d.cookie = '_fbp=fb.1.test; path=/';
+const footBtn = d.querySelector('footer [data-consent-open]');
+check('Footer có nút "Cài đặt cookie"', !!footBtn && footBtn.textContent.trim() === 'Cài đặt cookie');
+footBtn.click();
+check('Bấm "Cài đặt cookie": banner hiện lại', !banner.hidden);
+banner.querySelector('[data-consent-choice="denied"]').click();
+check('Đổi sang Từ chối: gửi consent revoke cho Meta', calls(w, 'consent').some((a) => a[1] === 'revoke'));
+check('Đổi sang Từ chối: cookie _fbp bị xóa', !d.cookie.includes('_fbp'));
+const gpBeforeRevokeClick = calls(w, 'trackCustom', 'GooglePlayClick').length;
+ctas[2].dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+check('Sau khi từ chối: bấm CTA không gửi GooglePlayClick', calls(w, 'trackCustom', 'GooglePlayClick').length === gpBeforeRevokeClick);
+
+// Privacy dialog
+const pv = d.getElementById('quyen-rieng-tu-website');
+d.querySelector('footer [data-privacy-open]').click();
+check('Footer "Quyền riêng tư website" mở hộp thoại chính sách', !pv.hidden);
+check('Hộp thoại có 10 mục, nêu Meta Pixel, GoHighLevel, Cloudflare, Google Play', pv.querySelectorAll('h3').length === 10 && /Meta Pixel/.test(pv.textContent) && /GoHighLevel/.test(pv.textContent) && /Cloudflare/.test(pv.textContent) && /Google Play/.test(pv.textContent));
+d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
+check('Esc đóng hộp thoại chính sách', pv.hidden);
+
 const legal = ['https://app.hocviensogiambeo.vn/chinh-sach-bao-mat', 'https://app.hocviensogiambeo.vn/dieu-khoan-su-dung', 'https://app.hocviensogiambeo.vn/xoa-tai-khoan.html'];
 check('Footer có đủ 3 link pháp lý', legal.every((l) => hrefs.includes(l)));
 check('Không còn ClickToApp / data-app-cta', !/ClickToApp|data-app-cta/.test(html));
 
-// ---------- Run 2: no campaign params ----------
-const r2 = load('https://landing.example/');
+check('Link chính sách app đổi nhãn thành "Chính sách quyền riêng tư ứng dụng"', [...d.querySelectorAll('footer a')].some((a) => a.getAttribute('href') === legal[0] && a.textContent.trim() === 'Chính sách quyền riêng tư ứng dụng'));
+check('Không còn script Pixel ở <head> (ngoài phần copy GHL)', html.indexOf('fbevents.js') > html.indexOf('GHL: COPY TỪ ĐÂY'));
+
+// ---------- Run 2: no campaign params, consent stored as granted ----------
+function loadWithChoice(url, rec) {
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errors.push(String(e.message || e).split('\n')[0]));
+  const dom = new JSDOM(html, { url, runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc,
+    beforeParse(win) { if (rec) win.localStorage.setItem('cnfi_ads_consent_v1', JSON.stringify(rec)); } });
+  dom.window.document.addEventListener('click', (e) => e.preventDefault());
+  return { dom, errors };
+}
+const r2 = loadWithChoice('https://landing.example/', { v: 1, choice: 'granted', ts: Date.now() });
+check('Đã đồng ý trước đó: tự tải Pixel, banner ẩn', typeof r2.dom.window.fbq === 'function' && r2.dom.window.document.getElementById('cnfi-consent').hidden);
+check('Đã đồng ý trước đó: PageView đúng 1 lần', calls(r2.dom.window, 'track', 'PageView').length === 1);
+const r3 = loadWithChoice('https://landing.example/', { v: 1, choice: 'denied', ts: Date.now() });
+check('Đã từ chối trước đó: không tải Pixel, banner ẩn', typeof r3.dom.window.fbq === 'undefined' && r3.dom.window.document.getElementById('cnfi-consent').hidden);
+const r4 = loadWithChoice('https://landing.example/', { v: 1, choice: 'granted', ts: Date.now() - 181 * 864e5 });
+check('Lựa chọn quá 180 ngày: hỏi lại, không tải Pixel', typeof r4.dom.window.fbq === 'undefined' && !r4.dom.window.document.getElementById('cnfi-consent').hidden);
+const r5 = loadWithChoice('https://landing.example/#quyen-rieng-tu-website', null);
+check('Mở đường dẫn #quyen-rieng-tu-website: hiện hộp thoại chính sách', !r5.dom.window.document.getElementById('quyen-rieng-tu-website').hidden);
 const c2 = [...r2.dom.window.document.querySelectorAll('a[data-play-cta]')];
 check('Không có UTM: link Play giữ nguyên, không thêm referrer', c2.every((a) => a.href === PLAY));
 c2[0].dispatchEvent(new r2.dom.window.MouseEvent('click', { bubbles: true, cancelable: true }));

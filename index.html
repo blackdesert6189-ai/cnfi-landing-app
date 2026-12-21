@@ -8,64 +8,6 @@
 <meta property="og:title" content="CNFI Health — Quản lý dinh dưỡng và sức khỏe. Giảm mỡ có cơ sở khoa học.">
 <meta property="og:description" content="Ứng dụng Android: mục tiêu calo và macro riêng, ghi bữa bằng ảnh hoặc mã vạch, Health Connect, review tuần 60 giây. Tải miễn phí trên Google Play.">
 <meta property="og:type" content="website">
-<!-- Meta Pixel: existing CNFI dataset only; no advanced matching or PII. -->
-<script>
-(function (w, d, pixelId) {
-  'use strict';
-  if (w.__cnfiMetaPixelInitialized) return;
-
-  var appAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
-  var metaAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-  var originalUrl = new URL(w.location.href);
-  var originalAttribution = {};
-
-  appAttributionKeys.forEach(function (key) {
-    var value = originalUrl.searchParams.get(key);
-    if (value) originalAttribution[key] = value.slice(0, 500);
-  });
-  w.__cnfiLandingAttribution = originalAttribution;
-
-  // Keep only explicitly allowed campaign fields in the URL Meta receives.
-  var safeUrl = new URL(originalUrl.origin + originalUrl.pathname);
-  metaAttributionKeys.forEach(function (key) {
-    if (originalAttribution[key]) safeUrl.searchParams.set(key, originalAttribution[key]);
-  });
-  safeUrl.hash = originalUrl.hash;
-  if (safeUrl.href !== originalUrl.href) {
-    w.history.replaceState(w.history.state, '', safeUrl.pathname + safeUrl.search + safeUrl.hash);
-  }
-
-  !function (f, b, e, v, n, t, s) {
-    if (f.fbq) return;
-    n = f.fbq = function () {
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    };
-    if (!f._fbq) f._fbq = n;
-    n.push = n;
-    n.loaded = true;
-    n.version = '2.0';
-    n.queue = [];
-    t = b.createElement(e);
-    t.async = true;
-    t.src = v;
-    s = b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t, s);
-  }(w, d, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-
-  w.__cnfiMetaPixelInitialized = true;
-  w.fbq('set', 'autoConfig', false, pixelId);
-  w.fbq('init', pixelId);
-
-  if (!w.__cnfiMetaPageViewTracked) {
-    var pageViewData = {};
-    w.__cnfiMetaPageViewTracked = true;
-    metaAttributionKeys.forEach(function (key) {
-      if (originalAttribution[key]) pageViewData[key] = originalAttribution[key];
-    });
-    w.fbq('track', 'PageView', pageViewData);
-  }
-})(window, document, '25557731277214603');
-</script>
 <!--
   ═══════════════════════════════════════════════════════════════
   CNFI HEALTH — SALES LANDING PAGE cho GoHighLevel
@@ -76,6 +18,9 @@
   Android First: mọi nút tải dẫn tới Google Play; gói Nâng cao bán trong app qua
   Google Play Billing (CNFI Health 1.2.0 (12), giá đối chiếu Play Console 12/2026).
   Logo: bộ CNFI LOGO SSOT v2.0 (01_cnfi-mark-primary).
+  Meta Pixel chỉ tải sau khi người xem bấm "Đồng ý" ở banner cookie (nằm trong
+  phần copy). KHÔNG gắn thêm Meta Pixel trong cài đặt funnel/Tracking code của
+  GHL, vì Pixel gắn ở đó sẽ chạy trước khi người xem đồng ý.
   ═══════════════════════════════════════════════════════════════
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,6 +29,120 @@
 <body>
 
 <!-- ▼▼▼ GHL: COPY TỪ ĐÂY ĐẾN HẾT FILE ▼▼▼ -->
+<!-- ══ Đồng ý cookie quảng cáo + Meta Pixel (chỉ tải sau khi người xem đồng ý) ══ -->
+<script>
+(function (w, d, pixelId) {
+  'use strict';
+  if (w.CNFIConsent) return;
+
+  var STORAGE_KEY = 'cnfi_ads_consent_v1';
+  var MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
+  var appAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  var metaAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+
+  // Ghi nhận tham số chiến dịch rồi chỉ giữ 4 UTM trên URL (không phụ thuộc đồng ý, không gửi đi đâu).
+  var originalAttribution = {};
+  try {
+    var originalUrl = new URL(w.location.href);
+    appAttributionKeys.forEach(function (key) {
+      var value = originalUrl.searchParams.get(key);
+      if (value) originalAttribution[key] = value.slice(0, 500);
+    });
+    var safeUrl = new URL(originalUrl.origin + originalUrl.pathname);
+    metaAttributionKeys.forEach(function (key) {
+      if (originalAttribution[key]) safeUrl.searchParams.set(key, originalAttribution[key]);
+    });
+    safeUrl.hash = originalUrl.hash;
+    if (safeUrl.href !== originalUrl.href) {
+      w.history.replaceState(w.history.state, '', safeUrl.pathname + safeUrl.search + safeUrl.hash);
+    }
+  } catch (e) {}
+  w.__cnfiLandingAttribution = originalAttribution;
+
+  function readChoice() {
+    try {
+      var raw = w.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var rec = JSON.parse(raw);
+      if (!rec || (rec.choice !== 'granted' && rec.choice !== 'denied')) return null;
+      if (typeof rec.ts !== 'number' || Date.now() - rec.ts > MAX_AGE_MS) return null;
+      return rec.choice;
+    } catch (e) { return null; }
+  }
+
+  function writeChoice(choice) {
+    try { w.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, choice: choice, ts: Date.now() })); } catch (e) {}
+  }
+
+  var pixelLoaded = false;
+  function loadPixel() {
+    if (pixelLoaded) { if (typeof w.fbq === 'function') w.fbq('consent', 'grant'); return; }
+    pixelLoaded = true;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    }(w, d, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    w.fbq('consent', 'grant');
+    w.fbq('set', 'autoConfig', false, pixelId);
+    w.fbq('init', pixelId);
+    var pageViewData = {};
+    metaAttributionKeys.forEach(function (key) {
+      if (originalAttribution[key]) pageViewData[key] = originalAttribution[key];
+    });
+    w.fbq('track', 'PageView', pageViewData);
+  }
+
+  // Xóa cookie Meta (_fbp, _fbc) trên tên miền hiện tại và các tên miền cha.
+  function clearMetaCookies() {
+    var parts = w.location.hostname.split('.');
+    var domains = [''];
+    for (var i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
+    ['_fbp', '_fbc'].forEach(function (name) {
+      domains.forEach(function (dom) {
+        d.cookie = name + '=; Max-Age=0; path=/' + (dom ? '; domain=' + dom : '');
+      });
+    });
+  }
+
+  var choice = readChoice();
+  var listeners = [];
+
+  w.CNFIConsent = {
+    choice: function () { return choice; },
+    adsGranted: function () { return choice === 'granted'; },
+    set: function (next) {
+      if (next !== 'granted' && next !== 'denied') return;
+      var previous = choice;
+      choice = next;
+      writeChoice(next);
+      if (next === 'granted') {
+        loadPixel();
+      } else if (previous === 'granted' || pixelLoaded) {
+        if (typeof w.fbq === 'function') w.fbq('consent', 'revoke');
+        clearMetaCookies();
+      } else {
+        clearMetaCookies();
+      }
+      listeners.forEach(function (fn) { try { fn(choice); } catch (e) {} });
+    },
+    onChange: function (fn) { listeners.push(fn); }
+  };
+
+  if (choice === 'granted') loadPixel();
+})(window, document, '25557731277214603');
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
@@ -458,6 +517,42 @@
   #cnfi-landing .sticky-cta.show { transform:translateY(0); }
   #cnfi-landing .sticky-cta .btn { flex:1; padding:13px 10px; font-size:14px; }
   @media (min-width:861px){ #cnfi-landing .sticky-cta { display:none; } }
+
+  /* ── Đồng ý cookie quảng cáo ───────────────────────────────── */
+  #cnfi-landing .consent {
+    position:fixed; left:16px; right:16px; bottom:16px; z-index:120; max-width:560px;
+    padding:22px 22px 20px; border-radius:20px; background:rgba(17,23,14,.97); backdrop-filter:blur(14px);
+    border:1px solid var(--border); box-shadow:0 18px 50px rgba(0,0,0,.55);
+  }
+  #cnfi-landing .consent[hidden], #cnfi-landing .privacy[hidden] { display:none; }
+  #cnfi-landing .consent h2 { font-size:17px; font-weight:900; letter-spacing:-.2px; margin-bottom:8px; }
+  #cnfi-landing .consent p { font-size:14px; color:var(--text2); line-height:1.6; }
+  #cnfi-landing .consent p button, #cnfi-landing .privacy-body button.link { background:none; border:none; padding:0; font:inherit; color:var(--primary2); font-weight:700; text-decoration:underline; cursor:pointer; }
+  #cnfi-landing .consent-actions { display:flex; gap:10px; margin-top:16px; }
+  #cnfi-landing .consent-actions .btn { flex:1; padding:12px 14px; font-size:14.5px; border-radius:12px; }
+  #cnfi-landing.consent-open .sticky-cta { display:none; }
+  #cnfi-landing .foot-links button { background:none; border:none; padding:0; font:inherit; color:inherit; cursor:pointer; text-align:left; }
+  #cnfi-landing .foot-links button:hover { color:var(--primary2); }
+  #cnfi-landing .btn:focus-visible, #cnfi-landing .consent button:focus-visible, #cnfi-landing .foot-links button:focus-visible, #cnfi-landing .privacy-close:focus-visible { outline:2px solid var(--primary2); outline-offset:3px; }
+  @media (min-width:861px){ #cnfi-landing .consent { left:24px; right:auto; bottom:24px; } }
+
+  /* ── Quyền riêng tư website (hộp thoại) ────────────────────── */
+  #cnfi-landing .privacy { position:fixed; inset:0; z-index:130; background:rgba(3,5,3,.72); display:flex; align-items:center; justify-content:center; padding:16px; }
+  #cnfi-landing .privacy-panel {
+    width:min(720px,100%); max-height:88vh; overflow:auto; border-radius:22px;
+    background:var(--card); border:1px solid var(--border2); box-shadow:0 24px 70px rgba(0,0,0,.6);
+  }
+  #cnfi-landing .privacy-head { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 24px; background:var(--card); border-bottom:1px solid var(--border2); }
+  #cnfi-landing .privacy-head h2 { font-size:19px; font-weight:900; letter-spacing:-.3px; }
+  #cnfi-landing .privacy-close { width:38px; height:38px; flex-shrink:0; border-radius:50%; border:1px solid var(--border); background:rgba(154,201,59,.08); color:var(--primary2); font-size:20px; font-weight:900; cursor:pointer; }
+  #cnfi-landing .privacy-body { padding:8px 24px 26px; }
+  #cnfi-landing .privacy-body h3 { font-size:15px; font-weight:800; color:var(--primary2); margin:20px 0 8px; }
+  #cnfi-landing .privacy-body p, #cnfi-landing .privacy-body li { font-size:14px; color:var(--text2); line-height:1.7; }
+  #cnfi-landing .privacy-body ul { padding-left:20px; }
+  #cnfi-landing .privacy-body li { margin-bottom:6px; }
+  #cnfi-landing .privacy-body a { color:var(--primary2); text-decoration:underline; }
+  #cnfi-landing .privacy-body b { color:var(--text); }
+  #cnfi-landing .privacy-meta { margin-top:22px; font-size:12.5px !important; color:var(--text3) !important; }
 
   /* ── Reveal helper (JS bật) ────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
@@ -868,7 +963,9 @@
           <a href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="footer" target="_blank" rel="noopener">Tải trên Google Play</a>
           <a href="#pricing">Bảng giá</a>
           <a href="https://hocviensogiambeo.vn/" target="_blank" rel="noopener">Hỗ trợ</a>
-          <a href="https://app.hocviensogiambeo.vn/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a>
+          <a href="#quyen-rieng-tu-website" data-privacy-open>Quyền riêng tư website</a>
+          <button type="button" data-consent-open>Cài đặt cookie</button>
+          <a href="https://app.hocviensogiambeo.vn/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách quyền riêng tư ứng dụng</a>
           <a href="https://app.hocviensogiambeo.vn/dieu-khoan-su-dung" target="_blank" rel="noopener">Điều khoản sử dụng</a>
           <a href="https://app.hocviensogiambeo.vn/xoa-tai-khoan.html" target="_blank" rel="noopener">Xóa tài khoản</a>
         </div>
@@ -876,6 +973,71 @@
       <p style="margin-top:26px;font-size:12px">© 2026 HVSGB — Học Viện Số Giảm Béo. Bảo lưu mọi quyền.</p>
     </div>
   </footer>
+
+  <!-- ══ ĐỒNG Ý COOKIE QUẢNG CÁO ══ -->
+  <div class="consent" id="cnfi-consent" role="dialog" aria-modal="false" aria-labelledby="cnfi-consent-title" aria-describedby="cnfi-consent-desc" hidden>
+    <h2 id="cnfi-consent-title">Cookie quảng cáo</h2>
+    <p id="cnfi-consent-desc">Chúng tôi muốn dùng Meta Pixel để đo hiệu quả quảng cáo CNFI Health trên Facebook và Instagram. Pixel chỉ chạy khi bạn đồng ý. Trang vẫn dùng bình thường nếu bạn từ chối. <button type="button" data-privacy-open>Xem chi tiết</button></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" data-consent-choice="denied">Từ chối</button>
+      <button type="button" class="btn btn-lime" data-consent-choice="granted">Đồng ý</button>
+    </div>
+  </div>
+
+  <!-- ══ QUYỀN RIÊNG TƯ WEBSITE ══ -->
+  <div class="privacy" id="quyen-rieng-tu-website" role="dialog" aria-modal="true" aria-labelledby="cnfi-privacy-title" hidden>
+    <div class="privacy-panel">
+      <div class="privacy-head">
+        <h2 id="cnfi-privacy-title">Quyền riêng tư trên trang giới thiệu CNFI Health</h2>
+        <button type="button" class="privacy-close" data-privacy-close aria-label="Đóng">×</button>
+      </div>
+      <div class="privacy-body">
+        <h3>1. Phạm vi</h3>
+        <p>Nội dung này giải thích dữ liệu được xử lý khi bạn xem trang giới thiệu CNFI Health. Nội dung này không áp dụng cho ứng dụng CNFI Health. Ứng dụng trên web, Google Play và App Store tuân theo <a href="https://app.hocviensogiambeo.vn/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách quyền riêng tư ứng dụng</a>.</p>
+        <h3>2. Đơn vị chịu trách nhiệm</h3>
+        <p>CÔNG TY TNHH CNFI (thương hiệu Học Viện Số Giảm Béo), mã số doanh nghiệp 2902296207, trụ sở 174 Hoàng Nguyên Cát, Khối Nghi Tân 1, Phường Cửa Lò, Tỉnh Nghệ An, Việt Nam. Liên hệ: <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>.</p>
+        <h3>3. Trang này không hỏi thông tin của bạn</h3>
+        <p>Trang không có biểu mẫu. Trang không hỏi tên, email, số điện thoại hay thông tin sức khỏe của bạn.</p>
+        <h3>4. Meta Pixel, chỉ khi bạn đồng ý</h3>
+        <p>Meta Pixel của Meta Platforms giúp chúng tôi đo hiệu quả quảng cáo CNFI Health trên Facebook và Instagram. Pixel <b>chỉ tải sau khi bạn bấm "Đồng ý"</b>. Nếu bạn từ chối hoặc chưa chọn, trang không tải Pixel và không gửi gì cho Meta.</p>
+        <p>Khi bạn đồng ý, Meta nhận:</p>
+        <ul>
+          <li>Sự kiện xem trang.</li>
+          <li>Sự kiện bấm nút tải ứng dụng trên Google Play, kèm vị trí của nút (ví dụ đầu trang, bảng giá).</li>
+          <li>Tham số chiến dịch trong đường dẫn, nếu có: utm_source, utm_medium, utm_campaign, utm_content.</li>
+          <li>Thông tin Meta tự thu từ trình duyệt: địa chỉ IP, loại trình duyệt và thiết bị, địa chỉ trang, và cookie của Meta (_fbp, cùng _fbc khi bạn đến từ quảng cáo).</li>
+        </ul>
+        <p>Nếu bạn đang đăng nhập Facebook hoặc Instagram trên cùng trình duyệt, Meta có thể liên kết các sự kiện này với tài khoản của bạn theo <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Chính sách quyền riêng tư của Meta</a>. Chúng tôi không gửi cho Meta tên, email, số điện thoại hay dữ liệu sức khỏe, và chỉ xem số liệu tổng hợp về chiến dịch.</p>
+        <h3>5. Lựa chọn của bạn</h3>
+        <ul>
+          <li>Bạn đổi lựa chọn bất cứ lúc nào bằng nút <button type="button" class="link" data-consent-open>Cài đặt cookie</button> ở cuối trang. Khi bạn rút lại đồng ý, trang dừng gửi sự kiện cho Meta và xóa cookie _fbp, _fbc trên tên miền của trang.</li>
+          <li>Lựa chọn của bạn được lưu trên chính trình duyệt này trong 180 ngày (mục cnfi_ads_consent_v1 trong bộ nhớ trình duyệt) và không gửi về máy chủ của chúng tôi. Hết 180 ngày, trang hỏi lại.</li>
+          <li>Bạn cũng có thể chặn cookie bên thứ ba trong trình duyệt hoặc chỉnh tùy chọn quảng cáo trong tài khoản Facebook, Instagram.</li>
+        </ul>
+        <h3>6. Nền tảng lưu trữ trang</h3>
+        <p>Trang được đặt trên nền tảng GoHighLevel (LeadConnector). Nền tảng này tự ghi nhận lượt truy cập để thống kê và xác định nguồn truy cập, kể cả khi bạn từ chối cookie quảng cáo. Mã của trang không tắt được phần này. Theo kiểm tra ngày 21/12/2026 trên trang GoHighLevel cùng tài khoản, nền tảng:</p>
+        <ul>
+          <li>gửi sự kiện xem trang và thông tin phiên truy cập (trang đã xem, nguồn truy cập) tới máy chủ LeadConnector;</li>
+          <li>đặt cookie msgsndr_id và cookie hl_timer_… trên tên miền của trang;</li>
+          <li>lưu lịch sử phiên truy cập trong bộ nhớ trình duyệt.</li>
+        </ul>
+        <p>Tên miền của trang dùng Cloudflare. Cloudflare Web Analytics đếm lượt xem trang ẩn danh và không đặt cookie.</p>
+        <h3>7. Nhà cung cấp kỹ thuật khác</h3>
+        <ul>
+          <li>Cloudflare (cdnjs): tải thư viện hiệu ứng của trang.</li>
+          <li>Google Fonts: tải phông chữ.</li>
+        </ul>
+        <p>Các nhà cung cấp này nhận địa chỉ IP và thông tin trình duyệt khi trang tải tài nguyên.</p>
+        <h3>8. Khi bạn bấm sang Google Play</h3>
+        <p>Nút tải ứng dụng mở Google Play. Đường dẫn mang theo tham số chiến dịch (utm_source, utm_medium, utm_campaign, utm_content, utm_term) để Google Play đếm lượt cài theo chiến dịch. Việc này không phụ thuộc cookie quảng cáo. Google xử lý dữ liệu trên Google Play theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>.</p>
+        <h3>9. Lưu giữ và quyền của bạn</h3>
+        <p>CNFI không lưu dữ liệu từ trang này trên máy chủ riêng của CNFI. Meta, Google, GoHighLevel và Cloudflare lưu dữ liệu theo chính sách của họ. Với câu hỏi hoặc yêu cầu về dữ liệu cá nhân, bạn gửi thư tới <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>.</p>
+        <h3>10. Thay đổi</h3>
+        <p>Khi trang dùng thêm công cụ khác, chúng tôi cập nhật nội dung này và ngày cập nhật.</p>
+        <p class="privacy-meta">CNFI Health — CÔNG TY TNHH CNFI · MSDN 2902296207 · Cập nhật: 21/12/2026</p>
+      </div>
+    </div>
+  </div>
 
   <!-- ══ STICKY CTA (mobile) ══ -->
   <div class="sticky-cta" id="sticky-cta">
@@ -929,6 +1091,7 @@
       if (attribution[key]) payload[key] = attribution[key];
     });
     try {
+      if (!window.CNFIConsent || !window.CNFIConsent.adsGranted()) return;
       if (typeof window.fbq === 'function') window.fbq('trackCustom', 'GooglePlayClick', payload);
     } catch (e) {}
   }
@@ -1191,6 +1354,58 @@
     new IntersectionObserver(function (en) { inFinal = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(finalSection);
     new IntersectionObserver(function (en) { inFooter = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(footer);
   }
+
+  /* ── Banner đồng ý cookie + hộp thoại quyền riêng tư website ── */
+  var consentBox = document.getElementById('cnfi-consent');
+  var privacyBox = document.getElementById('quyen-rieng-tu-website');
+  var consentApi = window.CNFIConsent;
+  var lastFocus = null;
+  function showConsent(focus) {
+    if (!consentBox) return;
+    consentBox.hidden = false;
+    root.classList.add('consent-open');
+    if (focus) { var b = consentBox.querySelector('[data-consent-choice="denied"]'); if (b) b.focus(); }
+  }
+  function hideConsent() {
+    if (!consentBox) return;
+    consentBox.hidden = true;
+    root.classList.remove('consent-open');
+  }
+  function openPrivacy(e) {
+    if (e) e.preventDefault();
+    if (!privacyBox) return;
+    lastFocus = document.activeElement;
+    privacyBox.hidden = false;
+    var c = privacyBox.querySelector('[data-privacy-close]');
+    if (c) c.focus();
+  }
+  function closePrivacy() {
+    if (!privacyBox || privacyBox.hidden) return;
+    privacyBox.hidden = true;
+    if (window.location.hash === '#quyen-rieng-tu-website') {
+      try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (err) {}
+    }
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  root.querySelectorAll('[data-consent-choice]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (consentApi) consentApi.set(btn.getAttribute('data-consent-choice'));
+      hideConsent();
+    });
+  });
+  root.querySelectorAll('[data-consent-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { closePrivacy(); showConsent(true); });
+  });
+  root.querySelectorAll('[data-privacy-open]').forEach(function (el) { el.addEventListener('click', openPrivacy); });
+  root.querySelectorAll('[data-privacy-close]').forEach(function (el) { el.addEventListener('click', closePrivacy); });
+  if (privacyBox) {
+    privacyBox.addEventListener('click', function (e) { if (e.target === privacyBox) closePrivacy(); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (privacyBox && !privacyBox.hidden) closePrivacy(); else if (consentBox && !consentBox.hidden && consentApi && consentApi.choice()) hideConsent(); }
+  });
+  if (!consentApi || !consentApi.choice()) showConsent(false);
+  if (window.location.hash === '#quyen-rieng-tu-website') openPrivacy();
 })();
 </script>
 <!-- ▲▲▲ GHL: COPY ĐẾN HẾT ĐÂY ▲▲▲ -->
