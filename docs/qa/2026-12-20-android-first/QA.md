@@ -8,8 +8,9 @@ Ngày kiểm: 20/12/2026. Người kiểm: Claude. Chưa merge, chưa deploy, ch
 |---|---|
 | Bản gốc | `a5dc3901b6449ab7dd5a2023feafe2615d02201e` (main) |
 | Commit sửa landing | `2072a8b` (nội dung, CTA, logo, tracking), `3dd7848` (thẻ Review ở Hero) |
-| `index.html` được kiểm | git blob `af300ae0bbda3cf4b73843824dd965574d601814`, SHA-256 `db93462ec3e59d7d02ca856593ee6fa649581c872a0ecdd35f55f5b55e531a80` |
-| File thay đổi so với main | `index.html` (+96 −74). Thư mục `docs/qa/2026-12-20-android-first/` chỉ chứa bằng chứng QA, không phải mã chạy của landing |
+| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở) |
+| `index.html` được kiểm | git blob `b342294fe3220045d7a6e89f50169ad9ebd771e3`, SHA-256 `54ab00412fe4fec03cc8a76c9f20ef0eeb48575d27310791e99c889716f61231` |
+| File thay đổi so với main | `index.html` (+369 −130). Thư mục `docs/qa/2026-12-20-android-first/` chỉ chứa bằng chứng QA, không phải mã chạy của landing |
 
 Kiểm định độc lập: so blob của `index.html` tại HEAD với blob ở trên. Nếu khác, kết quả QA này không còn áp dụng.
 
@@ -36,17 +37,36 @@ npm install --no-save jsdom@31.3.0
 node qa-tracking.mjs ../../../index.html
 ```
 
-Kết quả: **27/27 PASS**. Các điểm chính:
+Kết quả: **49/49 PASS** (vòng 2, 21/12; vòng 1 là 27/27). Các điểm chính:
 
 - 9 CTA Google Play: `nav, hero, feature-demo, pricing-free, pricing-month, pricing-year, final-cta, footer, sticky`. Mỗi CTA trỏ `https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi`, mở tab mới, `rel=noopener`.
 - Bấm mỗi CTA một lần → đúng 9 sự kiện `trackCustom GooglePlayClick`, mỗi CTA 1 lần, `cta_placement` đúng vị trí. Không có sự kiện trùng.
 - Chạy lại script landing lần 2 (giả lập GoHighLevel render lại): 1 lần bấm vẫn ra 1 sự kiện; link Play chỉ có 1 tham số `referrer`.
-- Pixel: chỉ 1 thẻ `fbevents.js`, `init` 1 lần (ID `25557731277214603`, không đổi), `PageView` 1 lần, `autoConfig` tắt nên Meta không tự gửi sự kiện bấm nút trùng.
+- Bấm "Đồng ý" rồi mới bấm CTA (vòng 2). Trước khi đồng ý, bấm CTA không gửi gì cho Meta.
+- Pixel: chỉ 1 thẻ `fbevents.js`, `consent grant` trước `init`, `init` 1 lần (ID `25557731277214603`, không đổi), `PageView` 1 lần, `autoConfig` tắt nên Meta không tự gửi sự kiện bấm nút trùng.
 - Payload `GooglePlayClick` chỉ có `cta_placement` và tối đa 4 khóa `utm_source, utm_medium, utm_campaign, utm_content`. Không có `fbclid`, email, số điện thoại, tên hay dữ liệu sức khỏe. URL trang mà Meta thấy cũng chỉ giữ 4 UTM đó.
 - Link Play mang UTM qua tham số `referrer` (thêm `utm_term`), không mang `fbclid` hay tham số lạ. Không có UTM thì link giữ nguyên.
 - Không còn `ClickToApp`, `data-app-cta`, link Web App gốc hay trang thanh toán web.
 - `GooglePlayClick` là lượt bấm sang Google Play, không phải lượt cài. App không có Install Referrer hay Meta SDK, nên lượt cài theo chiến dịch xem trong Play Console (nguồn từ `referrer`).
 - Ghi chú: `dataLayer`/`gtag` (nếu GoHighLevel có cài) nhận thêm `utm_term` và `fbclid` như bản gốc; không gửi cho Meta.
+
+## 3b. Đồng ý cookie quảng cáo (vòng 2, 21/12/2026)
+
+- Script Pixel cũ nằm trong `<head>`, ngoài phần copy dán vào GoHighLevel, và chạy không cần đồng ý. Đã chuyển vào trong phần copy, ngay sau dấu `GHL: COPY TỪ ĐÂY`, và chỉ tải `fbevents.js` khi người xem đã đồng ý.
+- Chưa chọn: không có `fbq`, không có thẻ `fbevents.js`, banner "Cookie quảng cáo" hiện với 2 nút ngang nhau "Từ chối" và "Đồng ý", kèm "Xem chi tiết". Sticky CTA mobile ẩn khi banner mở; footer chừa chỗ để banner không che link.
+- Đồng ý: lưu `cnfi_ads_consent_v1` = granted trong localStorage, gửi `consent grant`, `init`, 1 `PageView`; GooglePlayClick chạy.
+- Từ chối hoặc đổi sang Từ chối qua nút "Cài đặt cookie" ở footer: gửi `consent revoke` nếu Pixel đã tải, xóa cookie `_fbp`, `_fbc` trên tên miền hiện tại và tên miền cha; GooglePlayClick dừng.
+- Lựa chọn hết hạn sau 180 ngày thì hỏi lại. Đã đồng ý trước đó: Pixel tự tải, banner không hiện. Đã từ chối trước đó: không tải, banner không hiện.
+- Hộp thoại "Quyền riêng tư website" (`#quyen-rieng-tu-website`) mở từ footer, từ banner và qua đường dẫn có `#quyen-rieng-tu-website`; Esc hoặc nút × để đóng.
+- Footer: thêm "Quyền riêng tư website", "Cài đặt cookie"; đổi "Chính sách bảo mật" thành "Chính sách quyền riêng tư ứng dụng" (cùng link cũ). Chính sách của ứng dụng không đổi.
+
+Kiểm tra tracking thực tế do GoHighLevel chèn (21/12/2026, Chrome, trang `offer.hocviensogiambeo.vn/lt_28_ngay` cùng tài khoản GoHighLevel):
+- Script `stcdn.leadconnectorhq.com`, gửi tới `backend.leadconnectorhq.com/attribution_service/user_session_v3` và `/stats/event`.
+- Cookie `msgsndr_id`, `hl_timer_…`; localStorage lịch sử phiên của LeadConnector.
+- Cloudflare Web Analytics (`static.cloudflareinsights.com`, `/cdn-cgi/rum`), không cookie.
+- Không có Meta Pixel, GTM hay gtag trên trang đó. Tên miền đã có cookie `_fbp` từ trước, nghĩa là có trang khác trên cùng tên miền hoặc cài đặt GoHighLevel đã gắn Meta Pixel.
+- Mã landing không tắt được phần GoHighLevel chèn; chính sách website ghi rõ phần này.
+- Chưa xác định được địa chỉ landing đang chạy: không thấy liên kết từ hocviensogiambeo.vn, không có kết quả tìm kiếm, và phiên GoHighLevel không đăng nhập trong trình duyệt kiểm.
 
 ## 4. Link và trạng thái App Store
 
@@ -76,9 +96,15 @@ Chụp bằng trình duyệt đám mây, desktop 1440×900, mobile 500×900 (đ�
 | `05-truoc-mobile-hero.png` / `06-sau-mobile-hero.png` | Hero mobile |
 | `07-truoc-mobile-bang-gia.png` / `08-sau-mobile-bang-gia.png` | Bảng giá mobile (gói tháng) |
 | `09-play-listing-phien-ban-va-gia.png` | Trang Google Play: 1.2.0, 13/12/2026, 99.000 ₫ – 499.000 ₫ |
+| `10-consent-desktop-banner.png` | Banner đồng ý cookie, desktop |
+| `11-consent-desktop-chinh-sach.png` | Hộp thoại quyền riêng tư website, desktop |
+| `12-consent-mobile-banner.png` | Banner đồng ý cookie, mobile |
+| `13-consent-mobile-chinh-sach.png` | Hộp thoại quyền riêng tư website, mobile |
+| `14-consent-mobile-footer.png` | Footer mobile khi banner đang mở: link mới, không bị che |
 
 ## 7. Việc còn mở (ngoài PR này)
 
-- Chính sách quyền riêng tư của app ghi "không dùng công cụ phân tích hay theo dõi của bên thứ ba", còn landing dùng Meta Pixel. Đề xuất xử lý đã gửi Owner; chưa sửa văn bản pháp lý.
+- Owner chọn quyền riêng tư riêng cho website (20/12). Đã làm ở vòng 2, ngay trên landing; chờ Owner duyệt nội dung. Chính sách của app giữ nguyên.
+- Owner cần kiểm trong GoHighLevel: funnel chứa landing không gắn Meta Pixel trong cài đặt/Tracking code (Pixel gắn ở đó chạy trước khi người xem đồng ý), và cho biết địa chỉ landing.
 - Lỗi mô tả quyền lợi ở màn Nâng cấp của app: ghi riêng, xử lý ngoài PR landing.
 - Branch tạm `claude/tmp-preview-shots`: Owner để nguyên, xử lý sau.
