@@ -1012,7 +1012,7 @@
         <h3>1. Phạm vi</h3>
         <p>Nội dung này giải thích dữ liệu được xử lý khi bạn xem trang giới thiệu CNFI Health. Nội dung này không áp dụng cho ứng dụng CNFI Health. Ứng dụng trên web, Google Play và App Store tuân theo <a href="https://app.hocviensogiambeo.vn/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách quyền riêng tư ứng dụng</a>.</p>
         <h3>2. Đơn vị chịu trách nhiệm</h3>
-        <p>CÔNG TY TNHH CNFI (thương hiệu Học Viện Số Giảm Béo), mã số doanh nghiệp 2902296207, trụ sở 174 Hoàng Nguyên Cát, Khối Nghi Tân 1, Phường Cửa Lò, Tỉnh Nghệ An, Việt Nam. Liên hệ: <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>.</p>
+        <p>CÔNG TY TNHH CNFI (CNFI COMPANY LIMITED, thương hiệu Học Viện Số Giảm Béo), mã số doanh nghiệp 2902296207 do Phòng Đăng ký kinh doanh, Sở Tài chính tỉnh Nghệ An cấp; trụ sở 174 Hoàng Nguyên Cát, Khối Nghi Tân 1, Phường Cửa Lò, Tỉnh Nghệ An, Việt Nam. Liên hệ về quyền riêng tư: <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>.</p>
         <h3>3. Trang này không hỏi thông tin của bạn</h3>
         <p>Trang không có biểu mẫu. Trang không hỏi tên, email, số điện thoại hay thông tin sức khỏe của bạn.</p>
         <h3>4. Meta Pixel, chỉ khi bạn đồng ý</h3>
@@ -1021,29 +1021,36 @@
         <ul>
           <li>Sự kiện xem trang.</li>
           <li>Sự kiện bấm nút tải ứng dụng trên Google Play, kèm vị trí của nút (ví dụ đầu trang, bảng giá).</li>
-          <li>Tham số chiến dịch trong đường dẫn, nếu có: utm_source, utm_medium, utm_campaign, utm_content.</li>
-          <li>Thông tin Meta tự thu từ trình duyệt: địa chỉ IP, loại trình duyệt và thiết bị, địa chỉ trang, và cookie của Meta (_fbp, cùng _fbc khi bạn đến từ quảng cáo) và mục ghi trang bạn đến từ đó trong bộ nhớ trình duyệt.</li>
+          <li>Tham số chiến dịch trong đường dẫn, nếu có: utm_source, utm_medium, utm_campaign, utm_content. Trang tự bỏ mọi tham số khác khỏi đường dẫn trước khi Pixel tải.</li>
+          <li>Thông tin Meta tự thu từ trình duyệt: địa chỉ IP, loại trình duyệt và thiết bị, địa chỉ trang, và cookie _fbp của Meta (cùng _fbc nếu trình duyệt đã có từ trước; trang bỏ mã nhấp quảng cáo fbclid khỏi đường dẫn nên không tạo mới _fbc) và mục ghi trang bạn đến từ đó trong bộ nhớ trình duyệt.</li>
         </ul>
         <p>Pixel này bật tính năng API Chuyển đổi với Meta (Conversions API) do Meta cung cấp và vận hành. Khi bạn đã đồng ý, trình duyệt gửi cùng các sự kiện trên tới một máy chủ của tính năng này (chạy trên hạ tầng Google Cloud), rồi máy chủ chuyển tiếp cho Meta; Meta tự gỡ sự kiện trùng. CNFI không vận hành máy chủ này và không nhận thêm dữ liệu từ đó.</p>
         <p>Nếu bạn đang đăng nhập Facebook hoặc Instagram trên cùng trình duyệt, Meta có thể liên kết các sự kiện này với tài khoản của bạn theo <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Chính sách quyền riêng tư của Meta</a>. Chúng tôi không gửi cho Meta tên, email, số điện thoại hay dữ liệu sức khỏe, và chỉ xem số liệu tổng hợp về chiến dịch.</p>
         <h3>5. Lựa chọn của bạn</h3>
         <ul>
-          <li>Bạn đổi lựa chọn bất cứ lúc nào bằng nút <button type="button" class="link" data-consent-open>Cài đặt cookie</button> ở cuối trang. Khi bạn rút lại đồng ý, trang dừng gửi sự kiện cho Meta và xóa cookie _fbp, _fbc trên tên miền của trang.</li>
-          <li>Lựa chọn của bạn được lưu trên chính trình duyệt này trong 180 ngày (mục cnfi_ads_consent_v1 trong bộ nhớ trình duyệt) và không gửi về máy chủ của chúng tôi. Hết 180 ngày, trang hỏi lại.</li>
+          <li>Bạn đổi lựa chọn bất cứ lúc nào bằng nút <button type="button" class="link" data-consent-open>Cài đặt cookie</button> ở cuối trang. Khi bạn rút lại đồng ý, trang dừng gửi sự kiện cho Meta từ lúc đó và xóa cookie _fbp, _fbc cùng mục ghi trang nguồn của Meta trên trình duyệt này.</li>
+          <li>Rút lại đồng ý không tự xóa dữ liệu Meta đã nhận trước đó. Dữ liệu đó do Meta lưu giữ và xử lý theo <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Chính sách quyền riêng tư của Meta</a>; bạn có thể dùng các công cụ Meta cung cấp trong tài khoản Facebook, Instagram hoặc gửi yêu cầu cho chúng tôi theo mục 9.</li>
+          <li>Lựa chọn của bạn được lưu trên chính trình duyệt này trong 180 ngày (mục cnfi_ads_consent_v1 trong bộ nhớ trình duyệt) và không gửi về máy chủ của chúng tôi. Hết 180 ngày, hoặc khi bạn xóa dữ liệu trình duyệt, trang hỏi lại.</li>
           <li>Bạn cũng có thể chặn cookie bên thứ ba trong trình duyệt hoặc chỉnh tùy chọn quảng cáo trong tài khoản Facebook, Instagram.</li>
         </ul>
         <h3>6. Nền tảng lưu trữ trang</h3>
-        <p>Trang được đặt trên Cloudflare Pages. Theo kiểm tra ngày 21/12/2026, Cloudflare không đặt cookie và không gắn công cụ thống kê nào lên trang. Như mọi máy chủ web, Cloudflare ghi nhận địa chỉ IP và thông tin trình duyệt để vận hành và bảo vệ trang.</p>
+        <p>Trang được đặt trên Cloudflare Pages. Theo kiểm tra ngày 21/12/2026, trang không có cookie của Cloudflare và không có công cụ thống kê nào của Cloudflare. Cloudflare có thể đặt cookie kỹ thuật phục vụ bảo mật, ví dụ khi trình duyệt phải qua bước kiểm tra chống truy cập tự động; các cookie này không dùng cho quảng cáo (<a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener">danh sách cookie của Cloudflare</a>). Như mọi máy chủ web, Cloudflare ghi nhận địa chỉ IP và thông tin trình duyệt để vận hành và bảo vệ trang, theo <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Chính sách quyền riêng tư của Cloudflare</a>.</p>
         <h3>7. Nhà cung cấp kỹ thuật khác</h3>
         <ul>
           <li>Cloudflare (cdnjs): tải thư viện hiệu ứng của trang.</li>
-          <li>Google Fonts: tải phông chữ.</li>
+          <li>Google Fonts: tải phông chữ, theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>.</li>
         </ul>
         <p>Các nhà cung cấp này nhận địa chỉ IP và thông tin trình duyệt khi trang tải tài nguyên.</p>
         <h3>8. Khi bạn bấm sang Google Play</h3>
-        <p>Nút tải ứng dụng mở Google Play. Đường dẫn mang theo tham số chiến dịch (utm_source, utm_medium, utm_campaign, utm_content, utm_term) để Google Play đếm lượt cài theo chiến dịch. Việc này không phụ thuộc cookie quảng cáo. Google xử lý dữ liệu trên Google Play theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>.</p>
-        <h3>9. Lưu giữ và quyền của bạn</h3>
-        <p>CNFI không lưu dữ liệu từ trang này trên máy chủ riêng của CNFI. Meta, Google và Cloudflare lưu dữ liệu theo chính sách của họ. Với câu hỏi hoặc yêu cầu về dữ liệu cá nhân, bạn gửi thư tới <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>.</p>
+        <p>Nút tải ứng dụng mở trang CNFI Health trên Google Play. Nếu bạn đến trang này từ một chiến dịch, đường dẫn sang Google Play mang theo tham số chiến dịch (utm_source, utm_medium, utm_campaign, utm_content, utm_term) trong tham số referrer theo định dạng Google mô tả. Google Play có thể dùng các tham số này để thống kê tổng hợp lượt xem trang ứng dụng và lượt cài theo nguồn; ứng dụng CNFI Health hiện không đọc thông tin này. Việc này không phụ thuộc cookie quảng cáo và không gửi thông tin nào khác của bạn.</p>
+        <p>Một lượt bấm nút chỉ cho biết bạn đã mở trang Google Play, không có nghĩa bạn đã cài ứng dụng. Google xử lý dữ liệu trên Google Play theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>.</p>
+        <h3>9. Lưu giữ, chuyển dữ liệu ra nước ngoài và quyền của bạn</h3>
+        <ul>
+          <li>Lưu giữ: CNFI không lưu dữ liệu từ trang này trên máy chủ riêng của CNFI và chỉ xem số liệu tổng hợp trong công cụ của Meta và Google Play. Lựa chọn cookie giữ 180 ngày trên trình duyệt của bạn. Meta, Google và Cloudflare tự quyết định thời hạn lưu dữ liệu họ nhận, theo chính sách của họ nêu ở trên.</li>
+          <li>Chuyển ra nước ngoài: Meta, Google và Cloudflare có thể xử lý dữ liệu trên máy chủ đặt ngoài Việt Nam. Khi bạn đồng ý cookie quảng cáo, sự kiện ở mục 4 được gửi tới hệ thống của Meta.</li>
+          <li>Quyền của bạn theo Luật Bảo vệ dữ liệu cá nhân (số 91/2025/QH15): được biết về việc xử lý dữ liệu; đồng ý, không đồng ý hoặc rút lại đồng ý; xem, chỉnh sửa; yêu cầu cung cấp, xóa, hạn chế xử lý dữ liệu; phản đối việc xử lý; khiếu nại, tố cáo, khởi kiện, yêu cầu bồi thường thiệt hại theo quy định của pháp luật.</li>
+          <li>Để thực hiện các quyền này hoặc hỏi về dữ liệu cá nhân, bạn gửi thư tới <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>. Với dữ liệu do Meta, Google hoặc Cloudflare lưu giữ, chúng tôi hướng dẫn bạn cách gửi yêu cầu tới đơn vị đó.</li>
+        </ul>
         <h3>10. Thay đổi</h3>
         <p>Khi trang dùng thêm công cụ khác, chúng tôi cập nhật nội dung này và ngày cập nhật.</p>
         <p class="privacy-meta">CNFI Health — CÔNG TY TNHH CNFI · MSDN 2902296207 · Cập nhật: 21/12/2026</p>
