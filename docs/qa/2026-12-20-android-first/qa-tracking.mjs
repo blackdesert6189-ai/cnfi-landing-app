@@ -124,7 +124,7 @@ check('Sau khi từ chối: bấm CTA không gửi GooglePlayClick', calls(w, 't
 const pv = d.getElementById('quyen-rieng-tu-website');
 d.querySelector('footer [data-privacy-open]').click();
 check('Footer "Quyền riêng tư website" mở hộp thoại chính sách', !pv.hidden);
-check('Hộp thoại có 10 mục, nêu Meta Pixel, Conversions API Gateway, Cloudflare Pages, Google Play; không còn GoHighLevel', pv.querySelectorAll('h3').length === 10 && /Meta Pixel/.test(pv.textContent) && /Conversions API Gateway/.test(pv.textContent) && /Cloudflare Pages/.test(pv.textContent) && !/GoHighLevel|LeadConnector/.test(pv.textContent) && /Cloudflare/.test(pv.textContent) && /Google Play/.test(pv.textContent));
+check('Hộp thoại có 10 mục, nêu Meta Pixel, API Chuyển đổi với Meta, Cloudflare Pages, Google Play; không còn GoHighLevel', pv.querySelectorAll('h3').length === 10 && /Meta Pixel/.test(pv.textContent) && /API Chuyển đổi với Meta/.test(pv.textContent) && /Cloudflare Pages/.test(pv.textContent) && !/GoHighLevel|LeadConnector/.test(pv.textContent) && /Cloudflare/.test(pv.textContent) && /Google Play/.test(pv.textContent));
 const bgInert = () => ['cnfi-consent'].map((id) => d.getElementById(id)).concat([d.querySelector('footer'), d.querySelector('nav')]);
 check('Hộp thoại mở: banner cookie, footer, nav bị khóa (inert, aria-hidden)', bgInert().every((el) => el.hasAttribute('inert') && el.getAttribute('aria-hidden') === 'true') && !pv.hasAttribute('inert'));
 const pf = [...pv.querySelectorAll('a[href], button:not([disabled])')];

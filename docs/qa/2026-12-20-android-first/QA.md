@@ -8,8 +8,8 @@ Ngày kiểm: 20/12/2026. Người kiểm: Claude. Chưa merge, chưa deploy, ch
 |---|---|
 | Bản gốc | `a5dc3901b6449ab7dd5a2023feafe2615d02201e` (main) |
 | Commit sửa landing | `2072a8b` (nội dung, CTA, logo, tracking), `3dd7848` (thẻ Review ở Hero) |
-| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở), `c937ae0` (đồng bộ giữa các tab, giữ focus trong hộp thoại, theo góp ý Codex tại 481ede4), `43e372d` (chính sách theo trang thật trên Cloudflare Pages, xóa thêm localStorage của Meta khi từ chối) |
-| `index.html` được kiểm | git blob `b8889a0e77fb6aaa470207e1a8074fbfa5ab6af2`, SHA-256 `e49faf4ffba5ea819b3c2817268aa2f01fe0af2aa3da862bd00cf460af22e18a` |
+| Commit đồng ý cookie (vòng 2, 21/12) | `1d13478` (banner đồng ý, Pixel chỉ tải sau khi đồng ý, quyền riêng tư website), `7fe40a2` (giãn dòng hộp thoại), `67fb4da` (chừa chỗ footer khi banner mở), `c937ae0` (đồng bộ giữa các tab, giữ focus trong hộp thoại, theo góp ý Codex tại 481ede4), `43e372d` (chính sách theo trang thật trên Cloudflare Pages, xóa thêm localStorage của Meta khi từ chối), `290e336` (nêu đúng API Chuyển đổi với Meta do Meta vận hành) |
+| `index.html` được kiểm | git blob `fdeb504a39d6a95d78050f17cd712d3cf666742f`, SHA-256 `e83e7c543f268e2f823181ada7a76fb7fbc0f979f8a814780f7ab84845d46846` |
 | File thay đổi so với main | `index.html` (+369 −130). Thư mục `docs/qa/2026-12-20-android-first/` chỉ chứa bằng chứng QA, không phải mã chạy của landing |
 
 Kiểm định độc lập: so blob của `index.html` tại HEAD với blob ở trên. Nếu khác, kết quả QA này không còn áp dụng.
@@ -69,6 +69,7 @@ Kiểm tra trang thật (21/12/2026, Chrome, bản `main` hiện tại):
 - Bản `main` hiện tại tải Meta Pixel ngay khi mở trang, chưa hỏi đồng ý (PR này sửa).
 - Cookie đọc được từ trang: chỉ `_fbp`. localStorage: `lastExternalReferrer`, `lastExternalReferrerTime` (do fbevents.js ghi).
 - Cấu hình Pixel phía Meta (`signals/config`) có mục `openbridge` (Conversions API Gateway) trỏ tới một máy chủ trên Google Cloud Run; trình duyệt gửi sự kiện tới máy chủ đó ngay trước `facebook.com/tr`. Chính sách mục 4 đã nêu.
+- Events Manager (đọc bằng phiên đăng nhập của Owner, không đổi cấu hình, 21/12): dataset `25557731277214603` tên "Lead free opt-in", chủ sở hữu CNFI Business (`795298647488037`). Mục "API Chuyển đổi với Meta": đã kết nối, đang hoạt động, bật từ 7/1/2026 trong quy trình tạo Pixel. Trang Conversions API của Trình quản lý kinh doanh ghi "Supported by Meta", kết nối tự động bật cho 2 dataset của doanh nghiệp. Đây là kết nối phía máy chủ do Meta vận hành, không phải Conversions API Gateway CNFI tự dựng trên cloud riêng. So khớp nâng cao tự động: tắt. Cookie bên thứ nhất: bật.
 - Header phản hồi: `server: cloudflare`, không thấy công cụ thống kê chèn vào HTML.
 
 Kiểm tra trước đó trên trang GoHighLevel cùng tài khoản (`offer.hocviensogiambeo.vn`) không áp dụng cho landing này, vì landing không chạy trên GoHighLevel. Phần GoHighLevel đã bỏ khỏi chính sách.
@@ -110,7 +111,6 @@ Chụp bằng trình duyệt đám mây, desktop 1440×900, mobile 500×900 (đ�
 ## 7. Việc còn mở (ngoài PR này)
 
 - Owner chọn quyền riêng tư riêng cho website (20/12). Đã làm ở vòng 2, ngay trên landing; chờ Owner duyệt nội dung. Chính sách của app giữ nguyên.
-- Owner xác nhận ai vận hành máy chủ Conversions API Gateway gắn với Pixel (Events Manager → Cài đặt → Conversions API Gateway), để chính sách mục 4 nêu đúng bên xử lý.
 - Nếu sau này dán landing vào GoHighLevel, cần sửa lại mục 6 của chính sách theo phần GoHighLevel tự chèn.
 - Lỗi mô tả quyền lợi ở màn Nâng cấp của app: ghi riêng, xử lý ngoài PR landing.
 - Branch tạm `claude/tmp-preview-shots`: Owner để nguyên, xử lý sau.
