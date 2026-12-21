@@ -3,69 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CNFI Health — Ghi bữa, theo dõi calories và macro mỗi ngày</title>
-<meta name="description" content="Chụp món, tìm thực phẩm hoặc nhập nhanh. CNFI giúp bạn kiểm tra khẩu phần trước khi lưu và theo dõi calories, protein, carb, fat, fiber trong ngày.">
-<meta property="og:title" content="CNFI Health — Ghi bữa dễ hơn. Biết hôm nay còn bao nhiêu.">
-<meta property="og:description" content="Quét bữa bằng AI, tra cứu hoặc nhập món, kiểm tra khẩu phần và theo dõi calories cùng macro mỗi ngày.">
+<title>CNFI Health — Ứng dụng dinh dưỡng, sức khỏe và giảm mỡ khoa học</title>
+<meta name="description" content="Hiểu cơ thể, quản lý dinh dưỡng, giảm mỡ có cơ sở khoa học: mục tiêu dinh dưỡng cá nhân hóa, ghi bữa món Việt bằng AI hoặc mã vạch, theo dõi tiến độ và đánh giá kế hoạch mỗi tuần. Tải miễn phí trên Google Play.">
+<meta property="og:title" content="CNFI Health — Hiểu cơ thể. Quản lý dinh dưỡng. Giảm mỡ có cơ sở khoa học.">
+<meta property="og:description" content="Ứng dụng Android: mục tiêu dinh dưỡng cá nhân hóa, ghi bữa món Việt bằng AI hoặc mã vạch, theo dõi tiến độ, đánh giá kế hoạch mỗi tuần. Tải miễn phí trên Google Play.">
 <meta property="og:type" content="website">
-<!-- Meta Pixel: existing CNFI dataset only; no advanced matching or PII. -->
-<script>
-(function (w, d, pixelId) {
-  'use strict';
-  if (w.__cnfiMetaPixelInitialized) return;
-
-  var appAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
-  var metaAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-  var originalUrl = new URL(w.location.href);
-  var originalAttribution = {};
-
-  appAttributionKeys.forEach(function (key) {
-    var value = originalUrl.searchParams.get(key);
-    if (value) originalAttribution[key] = value.slice(0, 500);
-  });
-  w.__cnfiLandingAttribution = originalAttribution;
-
-  // Keep only explicitly allowed campaign fields in the URL Meta receives.
-  var safeUrl = new URL(originalUrl.origin + originalUrl.pathname);
-  metaAttributionKeys.forEach(function (key) {
-    if (originalAttribution[key]) safeUrl.searchParams.set(key, originalAttribution[key]);
-  });
-  safeUrl.hash = originalUrl.hash;
-  if (safeUrl.href !== originalUrl.href) {
-    w.history.replaceState(w.history.state, '', safeUrl.pathname + safeUrl.search + safeUrl.hash);
-  }
-
-  !function (f, b, e, v, n, t, s) {
-    if (f.fbq) return;
-    n = f.fbq = function () {
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    };
-    if (!f._fbq) f._fbq = n;
-    n.push = n;
-    n.loaded = true;
-    n.version = '2.0';
-    n.queue = [];
-    t = b.createElement(e);
-    t.async = true;
-    t.src = v;
-    s = b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t, s);
-  }(w, d, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-
-  w.__cnfiMetaPixelInitialized = true;
-  w.fbq('set', 'autoConfig', false, pixelId);
-  w.fbq('init', pixelId);
-
-  if (!w.__cnfiMetaPageViewTracked) {
-    var pageViewData = {};
-    w.__cnfiMetaPageViewTracked = true;
-    metaAttributionKeys.forEach(function (key) {
-      if (originalAttribution[key]) pageViewData[key] = originalAttribution[key];
-    });
-    w.fbq('track', 'PageView', pageViewData);
-  }
-})(window, document, '25557731277214603');
-</script>
+<meta property="og:url" content="https://cnfihealth.hocviensogiambeo.vn/">
+<meta property="og:image" content="https://cnfihealth.hocviensogiambeo.vn/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CNFI Health: Hiểu cơ thể. Quản lý dinh dưỡng. Giảm mỡ có cơ sở khoa học.">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a06">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!--
   ═══════════════════════════════════════════════════════════════
   CNFI HEALTH — SALES LANDING PAGE cho GoHighLevel
@@ -73,7 +26,12 @@
   "Custom JS/HTML" full-width → dán TOÀN BỘ nội dung từ dòng
   <div id="cnfi-landing"> đến hết </script> cuối file.
   (Hoặc host file này và nhúng iframe.)
-  Link thanh toán & giá lấy từ CONFIG thật trong index.html (v553).
+  Android First: mọi nút tải dẫn tới Google Play; gói Nâng cao bán trong app qua
+  Google Play Billing (CNFI Health 1.2.0 (12), giá đối chiếu Play Console 12/2026).
+  Logo: bộ CNFI LOGO SSOT v2.0 (01_cnfi-mark-primary).
+  Meta Pixel chỉ tải sau khi người xem bấm "Đồng ý" ở banner cookie (nằm trong
+  phần copy). KHÔNG gắn thêm Meta Pixel trong cài đặt funnel/Tracking code của
+  GHL, vì Pixel gắn ở đó sẽ chạy trước khi người xem đồng ý.
   ═══════════════════════════════════════════════════════════════
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +40,135 @@
 <body>
 
 <!-- ▼▼▼ GHL: COPY TỪ ĐÂY ĐẾN HẾT FILE ▼▼▼ -->
+<!-- ══ Đồng ý cookie quảng cáo + Meta Pixel (chỉ tải sau khi người xem đồng ý) ══ -->
+<script>
+(function (w, d, pixelId) {
+  'use strict';
+  if (w.CNFIConsent) return;
+
+  var STORAGE_KEY = 'cnfi_ads_consent_v1';
+  var MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
+  var appAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  var metaAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+
+  // Ghi nhận tham số chiến dịch rồi chỉ giữ 4 UTM trên URL (không phụ thuộc đồng ý, không gửi đi đâu).
+  var originalAttribution = {};
+  try {
+    var originalUrl = new URL(w.location.href);
+    appAttributionKeys.forEach(function (key) {
+      var value = originalUrl.searchParams.get(key);
+      if (value) originalAttribution[key] = value.slice(0, 500);
+    });
+    var safeUrl = new URL(originalUrl.origin + originalUrl.pathname);
+    metaAttributionKeys.forEach(function (key) {
+      if (originalAttribution[key]) safeUrl.searchParams.set(key, originalAttribution[key]);
+    });
+    safeUrl.hash = originalUrl.hash;
+    if (safeUrl.href !== originalUrl.href) {
+      w.history.replaceState(w.history.state, '', safeUrl.pathname + safeUrl.search + safeUrl.hash);
+    }
+  } catch (e) {}
+  w.__cnfiLandingAttribution = originalAttribution;
+
+  function readChoice() {
+    try {
+      var raw = w.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var rec = JSON.parse(raw);
+      if (!rec || (rec.choice !== 'granted' && rec.choice !== 'denied')) return null;
+      if (typeof rec.ts !== 'number' || Date.now() - rec.ts > MAX_AGE_MS) return null;
+      return rec.choice;
+    } catch (e) { return null; }
+  }
+
+  function writeChoice(choice) {
+    try { w.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, choice: choice, ts: Date.now() })); } catch (e) {}
+  }
+
+  var pixelLoaded = false;
+  function loadPixel() {
+    if (pixelLoaded) { if (typeof w.fbq === 'function') w.fbq('consent', 'grant'); return; }
+    pixelLoaded = true;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    }(w, d, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    w.fbq('consent', 'grant');
+    w.fbq('set', 'autoConfig', false, pixelId);
+    w.fbq('init', pixelId);
+    var pageViewData = {};
+    metaAttributionKeys.forEach(function (key) {
+      if (originalAttribution[key]) pageViewData[key] = originalAttribution[key];
+    });
+    w.fbq('track', 'PageView', pageViewData);
+  }
+
+  // Xóa cookie Meta (_fbp, _fbc) trên tên miền hiện tại và các tên miền cha,
+  // cùng mục ghi trang nguồn mà Meta Pixel lưu trong localStorage.
+  function clearMetaCookies() {
+    try {
+      ['lastExternalReferrer', 'lastExternalReferrerTime'].forEach(function (k) { w.localStorage.removeItem(k); });
+    } catch (e) {}
+    var parts = w.location.hostname.split('.');
+    var domains = [''];
+    for (var i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
+    ['_fbp', '_fbc'].forEach(function (name) {
+      domains.forEach(function (dom) {
+        d.cookie = name + '=; Max-Age=0; path=/' + (dom ? '; domain=' + dom : '');
+      });
+    });
+  }
+
+  var choice = readChoice();
+  var listeners = [];
+
+  // Áp dụng một lựa chọn: bật Pixel khi đồng ý; khi rút lại thì gửi revoke và xóa cookie Meta.
+  function apply(next) {
+    var previous = choice;
+    choice = next;
+    if (next === 'granted') {
+      loadPixel();
+    } else {
+      if ((previous === 'granted' || pixelLoaded) && typeof w.fbq === 'function') w.fbq('consent', 'revoke');
+      clearMetaCookies();
+    }
+    listeners.forEach(function (fn) { try { fn(choice); } catch (e) {} });
+  }
+
+  w.CNFIConsent = {
+    choice: function () { return choice; },
+    adsGranted: function () { return choice === 'granted'; },
+    set: function (next) {
+      if (next !== 'granted' && next !== 'denied') return;
+      writeChoice(next);
+      apply(next);
+    },
+    onChange: function (fn) { listeners.push(fn); }
+  };
+
+  // Đồng bộ lựa chọn giữa các tab đang mở: tab này nhận thay đổi do tab khác ghi.
+  w.addEventListener('storage', function (e) {
+    if (e.key !== null && e.key !== STORAGE_KEY) return;
+    var next = readChoice();
+    if (next === choice) return;
+    apply(next);
+  });
+
+  if (choice === 'granted') loadPixel();
+})(window, document, '25557731277214603');
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
@@ -133,7 +220,11 @@
   }
   #cnfi-landing .nav-in { width:min(1120px,92%); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
   #cnfi-landing .logo { font-weight:900; font-size:19px; letter-spacing:-.3px; display:flex; align-items:center; gap:9px; }
-  #cnfi-landing .logo-dot { width:11px; height:11px; border-radius:50%; background:var(--primary); box-shadow:0 0 14px var(--primary); }
+  #cnfi-landing .logo-mark { width:34px; height:34px; flex-shrink:0; }
+  #cnfi-landing .store-ico { width:18px; height:18px; flex-shrink:0; }
+  #cnfi-landing .btn-sm .store-ico { width:15px; height:15px; }
+  #cnfi-landing .btn-soon { opacity:.55; cursor:default; }
+  #cnfi-landing .btn-soon:hover { transform:none; background:rgba(154,201,59,.08); }
   #cnfi-landing .logo b { color:var(--primary); }
   #cnfi-landing .nav-links { display:flex; gap:26px; font-size:14px; font-weight:600; color:var(--text2); }
   #cnfi-landing .nav-links a:hover { color:var(--primary2); }
@@ -453,6 +544,150 @@
   #cnfi-landing .sticky-cta .btn { flex:1; padding:13px 10px; font-size:14px; }
   @media (min-width:861px){ #cnfi-landing .sticky-cta { display:none; } }
 
+  /* ── Đồng ý cookie quảng cáo ───────────────────────────────── */
+  #cnfi-landing .consent {
+    position:fixed; left:16px; right:16px; bottom:16px; z-index:120; max-width:560px;
+    padding:22px 22px 20px; border-radius:20px; background:rgba(17,23,14,.97); backdrop-filter:blur(14px);
+    border:1px solid var(--border); box-shadow:0 18px 50px rgba(0,0,0,.55);
+  }
+  #cnfi-landing .consent[hidden], #cnfi-landing .privacy[hidden] { display:none; }
+  #cnfi-landing .consent h2 { font-size:17px; font-weight:900; letter-spacing:-.2px; margin-bottom:8px; }
+  #cnfi-landing .consent p { font-size:14px; color:var(--text2); line-height:1.6; }
+  #cnfi-landing .consent p button, #cnfi-landing .privacy-body button.link { background:none; border:none; padding:0; font:inherit; color:var(--primary2); font-weight:700; text-decoration:underline; cursor:pointer; }
+  #cnfi-landing .consent-actions { display:flex; gap:10px; margin-top:16px; }
+  #cnfi-landing .consent-actions .btn { flex:1; padding:12px 14px; font-size:14.5px; border-radius:12px; }
+  #cnfi-landing.consent-open .sticky-cta { display:none; }
+  #cnfi-landing.consent-open footer { padding-bottom:280px; }
+  #cnfi-landing .foot-links button { background:none; border:none; padding:0; font:inherit; color:inherit; cursor:pointer; text-align:left; }
+  #cnfi-landing .foot-links button:hover { color:var(--primary2); }
+  #cnfi-landing .btn:focus-visible, #cnfi-landing .consent button:focus-visible, #cnfi-landing .foot-links button:focus-visible, #cnfi-landing .privacy-close:focus-visible { outline:2px solid var(--primary2); outline-offset:3px; }
+  @media (min-width:861px){ #cnfi-landing .consent { left:24px; right:auto; bottom:24px; } }
+
+  /* ── Quyền riêng tư website (hộp thoại) ────────────────────── */
+  #cnfi-landing .privacy { position:fixed; inset:0; z-index:130; background:rgba(3,5,3,.72); display:flex; align-items:center; justify-content:center; padding:16px; }
+  #cnfi-landing .privacy-panel {
+    width:min(720px,100%); max-height:88vh; overflow:auto; border-radius:22px;
+    background:var(--card); border:1px solid var(--border2); box-shadow:0 24px 70px rgba(0,0,0,.6);
+  }
+  #cnfi-landing .privacy-head { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 24px; background:var(--card); border-bottom:1px solid var(--border2); }
+  #cnfi-landing .privacy-head h2 { font-size:19px; font-weight:900; letter-spacing:-.3px; }
+  #cnfi-landing .privacy-close { width:38px; height:38px; flex-shrink:0; border-radius:50%; border:1px solid var(--border); background:rgba(154,201,59,.08); color:var(--primary2); font-size:20px; font-weight:900; cursor:pointer; }
+  #cnfi-landing .privacy-body { padding:8px 24px 26px; }
+  #cnfi-landing .privacy-body h3 { font-size:15px; font-weight:800; color:var(--primary2); margin:20px 0 8px; }
+  #cnfi-landing .privacy-body p, #cnfi-landing .privacy-body li { font-size:14px; color:var(--text2); line-height:1.7; }
+  #cnfi-landing .privacy-body ul { padding-left:20px; }
+  #cnfi-landing .privacy-body p + p, #cnfi-landing .privacy-body p + ul, #cnfi-landing .privacy-body ul + p { margin-top:10px; }
+  #cnfi-landing .privacy-body li { margin-bottom:6px; }
+  #cnfi-landing .privacy-body a { color:var(--primary2); text-decoration:underline; }
+  #cnfi-landing .privacy-body b { color:var(--text); }
+  #cnfi-landing .privacy-meta { margin-top:22px; font-size:12.5px !important; color:var(--text3) !important; }
+
+  /* ── Vòng 3 (21/12): Hero 2 cột, ảnh app thật, icon SVG, lợi ích, review tuần ── */
+  #cnfi-landing .ico { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  #cnfi-landing .hero-grid { display:grid; grid-template-columns:1fr; gap:40px; align-items:center; }
+  #cnfi-landing .hero-visual { display:flex; justify-content:center; }
+  #cnfi-landing .shot {
+    width:270px; border-radius:38px; border:1.5px solid rgba(255,255,255,.14); background:#0a0e08; padding:9px;
+    box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 70px rgba(154,201,59,.12); position:relative;
+  }
+  #cnfi-landing .shot img { width:100%; height:auto; border-radius:30px; }
+  #cnfi-landing .shot-cap { margin-top:14px; font-size:12px; color:var(--text3); text-align:center; text-wrap:balance; }
+  #cnfi-landing .btn-soon-sm { padding:9px 16px; font-size:13px; border-radius:11px; }
+  #cnfi-landing .btn-soon-sm .store-ico { width:14px; height:14px; }
+  @media (min-width:980px){
+    #cnfi-landing .hero-grid { grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:56px; }
+    #cnfi-landing .hero-grid .hero-center { text-align:left; margin:0; max-width:none; }
+    #cnfi-landing .hero-grid .hero-sub { margin-left:0; }
+    #cnfi-landing .hero-grid .hero-ctas { justify-content:flex-start; }
+    #cnfi-landing .hero-grid .hero-trust { text-align:left; }
+    #cnfi-landing .hero-grid h1 { font-size:clamp(40px,4.4vw,58px); }
+  }
+  @media (max-width:979px){
+    #cnfi-landing .hero { padding-top:104px; }
+    #cnfi-landing .hero-visual .shot { width:236px; max-height:420px; overflow:hidden; }
+    #cnfi-landing .hero-visual .shot::after { content:''; position:absolute; left:0; right:0; bottom:0; height:110px; border-radius:0 0 38px 38px; background:linear-gradient(180deg,transparent,#070a06); }
+  }
+  #cnfi-landing .hero-ctas.stack { flex-direction:column; align-items:center; gap:12px; }
+  @media (min-width:980px){ #cnfi-landing .hero-grid .hero-ctas.stack { align-items:flex-start; } }
+  #cnfi-landing .ben-grid { margin-top:52px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:960px){ #cnfi-landing .ben-grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ #cnfi-landing .ben-grid { grid-template-columns:1fr; gap:12px; } }
+  #cnfi-landing .ben { background:var(--card); border:1px solid var(--border2); border-radius:18px; padding:22px 20px; transition:border-color .25s, transform .25s; }
+  #cnfi-landing .ben:hover { border-color:rgba(154,201,59,.45); transform:translateY(-4px); }
+  #cnfi-landing .ben.key { border-color:rgba(154,201,59,.5); background:linear-gradient(160deg,rgba(154,201,59,.1),var(--card) 60%); }
+  #cnfi-landing .ben-head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  #cnfi-landing .ben-ico { width:42px; height:42px; flex-shrink:0; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(154,201,59,.1); border:1px solid rgba(154,201,59,.28); color:var(--primary2); }
+  #cnfi-landing .ben h3 { font-size:16.5px; font-weight:800; line-height:1.3; }
+  #cnfi-landing .ben p { font-size:14px; color:var(--text2); }
+  #cnfi-landing .split { margin-top:56px; display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:56px; align-items:center; }
+  #cnfi-landing .split.rev { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); }
+  #cnfi-landing .split.rev > .split-media { order:2; }
+  @media (max-width:900px){
+    #cnfi-landing .split, #cnfi-landing .split.rev { grid-template-columns:1fr; gap:36px; }
+    #cnfi-landing .split.rev > .split-media { order:0; }
+  }
+  #cnfi-landing .split-media { display:flex; flex-direction:column; align-items:center; }
+  #cnfi-landing .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  #cnfi-landing .chip { font-size:13px; font-weight:700; padding:7px 13px; border-radius:99px; background:rgba(154,201,59,.08); border:1px solid rgba(154,201,59,.3); color:var(--primary2); }
+  #cnfi-landing .track-list { list-style:none; }
+  #cnfi-landing .track-list li { display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--border2); }
+  #cnfi-landing .track-list li:last-child { border-bottom:none; }
+  #cnfi-landing .track-list h4 { font-size:16.5px; font-weight:800; margin-bottom:4px; }
+  #cnfi-landing .track-list p { font-size:14px; color:var(--text2); }
+  #cnfi-landing .rv { background:var(--bg2); }
+  #cnfi-landing .rv-opts { list-style:none; display:grid; gap:10px; margin-top:24px; }
+  #cnfi-landing .rv-opts li { display:flex; gap:12px; align-items:flex-start; padding:13px 15px; border-radius:14px; background:var(--card); border:1px solid var(--border2); font-size:14px; color:var(--text2); }
+  #cnfi-landing .rv-opts li b { color:var(--text); }
+  #cnfi-landing .rv-dot { width:9px; height:9px; border-radius:50%; background:var(--primary); margin-top:7px; flex-shrink:0; }
+  #cnfi-landing .rv-note { margin-top:18px; font-size:13.5px; color:var(--text2); line-height:1.65; }
+  #cnfi-landing .rv-note b { color:var(--primary2); }
+  #cnfi-landing .rv-safe { margin-top:12px; font-size:12.5px; color:var(--text3); line-height:1.6; }
+  #cnfi-landing .stat-num { font-size:clamp(18px,2.3vw,26px); letter-spacing:-.5px; line-height:1.2; }
+  @media (max-width:480px){
+    #cnfi-landing .hero-ctas.stack .btn-lime { width:100%; max-width:380px; padding:15px 14px; font-size:14.5px; gap:7px; letter-spacing:0; white-space:nowrap; }
+  }
+  @media (max-width:359px){
+    #cnfi-landing .hero-ctas.stack .btn-lime { font-size:13px; padding:14px 10px; gap:6px; }
+    #cnfi-landing .hero-ctas.stack .btn-lime .store-ico { width:16px; height:16px; }
+  }
+  @media (max-width:480px) and (max-height:700px){
+    #cnfi-landing .hero { padding-top:88px; }
+    #cnfi-landing .hero-badge { margin-bottom:16px; }
+    #cnfi-landing .hero-sub { margin-top:14px; font-size:15px; line-height:1.55; }
+    #cnfi-landing .hero-ctas { margin-top:22px; }
+  }
+  @media (max-width:359px) and (max-height:620px){
+    #cnfi-landing .hero { padding-top:80px; }
+    #cnfi-landing .hero-badge { margin-bottom:12px; }
+    #cnfi-landing h1 { font-size:22px; }
+    #cnfi-landing .hero-sub { margin-top:10px; font-size:14px; line-height:1.5; }
+    #cnfi-landing .hero-ctas { margin-top:16px; }
+  }
+  /* Màn rộng: banner cookie nằm góc phải, không đè nút Google Play ở cột trái của Hero */
+  @media (min-width:980px){
+    #cnfi-landing .consent { left:auto; right:24px; bottom:24px; max-width:420px; }
+  }
+  #cnfi-landing .sticky-cta .btn { white-space:nowrap; }
+  @media (max-width:389px){ #cnfi-landing .sticky-cta .btn { font-size:13.5px; padding:13px 8px; gap:6px; } }
+  #cnfi-landing .demo-note { margin-top:16px; font-size:12.5px; color:var(--text3); }
+  #cnfi-landing .nowrap { white-space:nowrap; }
+  @media (max-width:860px){
+    #cnfi-landing .foot-links { gap:4px 22px; }
+    #cnfi-landing .foot-links a, #cnfi-landing .foot-links button { padding:10px 0; }
+    #cnfi-landing .consent { left:10px; right:10px; bottom:10px; padding:14px 14px 12px; border-radius:16px; }
+    #cnfi-landing .consent h2 { font-size:15px; margin-bottom:4px; }
+    #cnfi-landing .consent p { font-size:12.5px; line-height:1.5; }
+    #cnfi-landing .consent-actions { margin-top:10px; }
+    #cnfi-landing .consent-actions .btn { padding:10px 12px; font-size:14px; }
+  }
+  @media (max-width:359px), (max-height:640px) and (max-width:480px){
+    #cnfi-landing .consent { padding:12px 12px 10px; left:8px; right:8px; bottom:8px; }
+    #cnfi-landing .consent h2 { font-size:14px; }
+    #cnfi-landing .consent p { font-size:12px; line-height:1.45; }
+    #cnfi-landing .consent-actions { margin-top:8px; }
+    #cnfi-landing .consent-actions .btn { padding:9px 10px; font-size:13.5px; min-height:40px; }
+  }
+
   /* ── Reveal helper (JS bật) ────────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior:auto; }
@@ -461,19 +696,21 @@
 </style>
 
 <div id="cnfi-landing">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cnfi-mark" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="500" fill="#9AC93B"/><g fill="#101403"><path d="M241.98 624.41Q210.65 624.41 187.32 613.34Q163.99 602.27 148.33 583.71Q132.66 565.15 124.83 541.99Q117 518.84 117 494.66Q117 470.82 124.83 447.66Q132.66 424.51 148.33 405.95Q163.99 387.39 187.32 376.49Q210.65 365.59 241.98 365.59Q268.2 365.59 286.76 372.24Q305.32 378.88 317.75 389.26Q330.18 399.65 337.84 411.4Q345.5 423.15 349.25 433.53Q352.99 443.92 354.19 450.56Q355.38 457.2 355.38 457.2L303.28 457.2Q303.28 457.2 302.08 452.6Q300.89 448.01 297.49 441.36Q294.08 434.72 287.44 428.25Q280.8 421.78 269.73 417.19Q258.66 412.59 242.32 412.59Q218.82 412.59 202.99 424.68Q187.15 436.77 179.15 455.5Q171.15 474.23 171.15 494.66Q171.15 515.09 179.15 533.99Q187.15 552.89 202.99 564.98Q218.82 577.07 242.32 577.07Q258.66 577.07 269.73 572.64Q280.8 568.22 287.44 561.58Q294.08 554.94 297.49 548.29Q300.89 541.65 302.08 537.23Q303.28 532.8 303.28 532.8L355.38 532.8Q355.38 532.8 354.19 539.44Q352.99 546.08 349.25 556.47Q345.5 566.85 337.84 578.6Q330.18 590.35 317.75 600.74Q305.32 611.12 286.76 617.76Q268.2 624.41 241.98 624.41Z"/><path d="M387.38 621L387.38 369L435.4 369L544.03 529.74L544.03 369L596.13 369L596.13 621L547.43 621L439.48 464.69L439.48 621Z"/></g><g fill="#FFFFFF"><path d="M647.13 369 L857.13 369 C837.13 383 819.13 397 803.13 411 L677.13 411 L677.13 457 L775.13 457 C765.13 469 756.13 482 749.13 495 L677.13 495 C677.13 537 689.13 571 714.13 599 C706.13 611 700.13 621 695.13 629 C654.13 585 633.13 537 633.13 483 L633.13 383 Q633.13 369 647.13 369 Z"/><path d="M707.13 638 C729.13 581 757.13 527 783.13 485 C805.13 445 837.13 405 883.13 369 C883.13 429 869.13 485 837.13 521 C813.13 547 785.13 555 767.13 565 C749.13 589 734.13 619 725.13 649 L707.13 638 Z M781.13 527 C799.13 497 825.13 464 855.13 431 C834.13 469 813.13 501 793.13 529 C787.13 535 779.13 533 781.13 527 Z" fill-rule="evenodd"/></g></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol><symbol id="i-week" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol></svg>
 
   <!-- ══ NAV ══ -->
   <nav class="nav" aria-label="Điều hướng chính">
     <div class="nav-in">
-      <a class="logo" href="#top"><span class="logo-dot"></span>CNFI&nbsp;<b>Health</b></a>
+      <a class="logo" href="#top"><svg class="logo-mark" role="img" aria-label="Logo CNFI"><use href="#cnfi-mark"/></svg>CNFI&nbsp;<b>Health</b></a>
       <div class="nav-links">
-        <a href="#van-de">Mỗi ngày</a>
-        <a href="#giai-phap">Tính năng</a>
+        <a href="#van-de">Lợi ích</a>
+        <a href="#giai-phap">Ghi bữa</a>
         <a href="#khac-biet">Theo dõi</a>
+        <a href="#review-tuan">Review tuần</a>
         <a href="#demo">Demo</a>
         <a href="#pricing">Bảng giá</a>
       </div>
-      <a class="btn btn-lime btn-sm" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="nav" target="_blank" rel="noopener">Bắt đầu miễn phí</a>
+      <a class="btn btn-lime btn-sm" href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="nav" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9.1-9.4-9.1-9.4zm10.5 10.8L5.7 22.2c.4.1.9 0 1.4-.3l10.4-6-2.8-2.5zm4.2-3.3-2.9-1.7-3.1 3.2 3.1 3.2 2.9-1.7c.9-.5.9-1.9 0-2.5zM7.1 2.1c-.5-.3-1-.4-1.4-.3l9 8.8 2.8-2.5-10.4-6z"/></svg>Tải app</a>
     </div>
   </nav>
 
@@ -481,21 +718,26 @@
   <header class="hero" id="top">
     <canvas id="cnfi-hero-canvas"></canvas>
     <div class="wrap">
-      <div class="hero-center">
-        <div class="hero-badge" id="hero-badge">CNFI HEALTH · DINH DƯỠNG &amp; GIẢM MỠ</div>
-        <h1 id="hero-h1">Ghi bữa dễ hơn. <br><span class="grad">Biết hôm nay còn bao nhiêu.</span></h1>
-        <p class="hero-sub" id="hero-sub">Chụp món, tìm thực phẩm hoặc nhập nhanh. CNFI giúp bạn kiểm tra khẩu phần trước khi lưu, theo dõi calories và macro trong ngày, rồi tiếp tục kế hoạch theo mục tiêu đã thiết lập.</p>
-        <div class="hero-ctas" id="hero-ctas">
-          <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="hero" target="_blank" rel="noopener">BẮT ĐẦU MIỄN PHÍ</a>
-          <a class="btn btn-ghost" href="#demo">XEM CNFI HOẠT ĐỘNG</a>
+      <div class="hero-grid">
+        <div class="hero-center">
+          <div class="hero-badge" id="hero-badge">DINH DƯỠNG · SỨC KHỎE · GIẢM MỠ</div>
+          <h1 id="hero-h1"><span class="nowrap">Hiểu cơ thể.</span> <span class="nowrap">Quản lý dinh dưỡng.</span> <br><span class="grad">Giảm mỡ có <span class="nowrap">cơ sở khoa học.</span></span></h1>
+          <p class="hero-sub" id="hero-sub">Mục tiêu dinh dưỡng cá nhân hóa, ghi bữa món Việt bằng AI hoặc mã vạch, theo dõi tiến độ và đánh giá kế hoạch mỗi tuần.</p>
+          <div class="hero-ctas stack" id="hero-ctas">
+            <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="hero" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9.1-9.4-9.1-9.4zm10.5 10.8L5.7 22.2c.4.1.9 0 1.4-.3l10.4-6-2.8-2.5zm4.2-3.3-2.9-1.7-3.1 3.2 3.1 3.2 2.9-1.7c.9-.5.9-1.9 0-2.5zM7.1 2.1c-.5-.3-1-.4-1.4-.3l9 8.8 2.8-2.5-10.4-6z"/></svg>TẢI MIỄN PHÍ TRÊN GOOGLE PLAY</a>
+            <span class="btn btn-ghost btn-soon btn-soon-sm" role="link" aria-disabled="true" title="Sắp ra mắt trên App Store"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store · Sắp ra mắt</span>
+          </div>
+          <div class="hero-trust" id="hero-trust">Android · Bản miễn phí dùng lâu dài, không giới hạn ngày</div>
         </div>
-        <div class="hero-trust" id="hero-trust">Bản miễn phí dùng lâu dài · Không cần thẻ để bắt đầu</div>
-        <div class="hero-stats" id="hero-stats">
-          <div class="stat"><div class="stat-num">AI gợi ý</div><div class="stat-lbl">món &amp; thành phần</div></div>
-          <div class="stat"><div class="stat-num">Kiểm tra</div><div class="stat-lbl">chỉnh khẩu phần / gram</div></div>
-          <div class="stat"><div class="stat-num">Theo dõi</div><div class="stat-lbl">calories · macro · chất xơ</div></div>
-          <div class="stat"><div class="stat-num">Tiến độ</div><div class="stat-lbl">cân nặng · vòng eo</div></div>
+        <div class="hero-visual" id="hero-visual">
+          <div class="shot"><img src="assets/app/home.webp" width="560" height="1104" alt="Màn Hôm nay của CNFI Health: lời nhắc của Coach, vòng calo đã ăn và còn lại" decoding="async" fetchpriority="low"></div>
         </div>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat"><div class="stat-num">Mục tiêu</div><div class="stat-lbl">dinh dưỡng của riêng bạn</div></div>
+        <div class="stat"><div class="stat-num">AI + mã vạch</div><div class="stat-lbl">ghi món Việt nhanh</div></div>
+        <div class="stat"><div class="stat-num">Tiến độ</div><div class="stat-lbl">cân, eo, % mỡ</div></div>
+        <div class="stat"><div class="stat-num">Mỗi tuần</div><div class="stat-lbl">đánh giá 60 giây</div></div>
       </div>
     </div>
   </header>
@@ -508,143 +750,93 @@
     </div>
   </div>
 
-  <!-- ══ VẤN ĐỀ ══ -->
+  <!-- ══ LỢI ÍCH ══ -->
   <section id="van-de">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow reveal">Dùng được mỗi ngày</span>
-        <h2 class="reveal">Theo dõi dinh dưỡng khó nhất ở chỗ phải làm đều mỗi ngày.</h2>
+        <span class="eyebrow reveal">Một ứng dụng, sáu việc</span>
+        <h2 class="reveal">Từ mục tiêu đến đánh giá mỗi tuần, ở cùng một nơi.</h2>
       </div>
-      <div class="pain-grid">
-        <div class="pain reveal">
-          <div class="pain-ico">📷</div>
-          <h3>Chụp xong vẫn cần kiểm tra</h3>
-          <p>Hình ảnh là điểm bắt đầu. Món, thành phần và khẩu phần cần được bạn xác nhận trước khi trở thành dữ liệu trong nhật ký.</p>
-        </div>
-        <div class="pain reveal">
-          <div class="pain-ico">⚖️</div>
-          <h3>Khẩu phần không phải lúc nào cũng giống nhau</h3>
-          <p>Cùng một món nhưng lượng ăn có thể khác. Khả năng chỉnh khẩu phần hoặc gram giúp nhật ký phản ánh phần bạn thực sự dùng.</p>
-        </div>
-        <div class="pain reveal">
-          <div class="pain-ico">📊</div>
-          <h3>Ghi một bữa nhưng cần nhìn cả ngày</h3>
-          <p>Điều hữu ích không chỉ là calories của một món, mà còn là tổng đã ăn và phần còn lại so với mục tiêu trong ngày.</p>
-        </div>
-        <div class="pain reveal">
-          <div class="pain-ico">🧭</div>
-          <h3>Dữ liệu tiến độ dễ bị rời rạc</h3>
-          <p>Bữa ăn, cân nặng, vòng eo và đánh giá tuần cần ở cùng một nơi để bạn tiếp tục kế hoạch đã thiết lập.</p>
-        </div>
+      <div class="ben-grid">
+        <div class="ben reveal"><div class="ben-head"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></div><h3>Mục tiêu cá nhân hóa</h3></div><p>6 câu hỏi để có mục tiêu calo, TDEE và dưỡng chất của riêng bạn, kèm giải thích vì sao là con số đó.</p></div>
+        <div class="ben reveal"><div class="ben-head"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></div><h3>Ghi bữa bằng AI, mã vạch, món Việt</h3></div><p>Chụp món, quét mã vạch, chụp nhãn hoặc tìm món Việt. Bạn kiểm tra khẩu phần trước khi lưu.</p></div>
+        <div class="ben reveal"><div class="ben-head"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg></div><h3>Theo dõi dinh dưỡng và sức khỏe</h3></div><p>Calo và dưỡng chất trong ngày. Trên Android, đồng bộ bước chân, giấc ngủ, cân nặng từ Health Connect theo nhóm bạn chọn.</p></div>
+        <div class="ben reveal"><div class="ben-head"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg></div><h3>Theo dõi tiến độ giảm mỡ</h3></div><p>Cân nặng, vòng eo, % mỡ, ảnh tiến trình và đường xu hướng từ 7 ngày đến 6 tháng.</p></div>
+        <div class="ben key reveal"><div class="ben-head"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-week"/></svg></div><h3>Đánh giá kế hoạch mỗi tuần</h3></div><p>60 giây mỗi tuần, app gợi ý nên giữ hay điều chỉnh kế hoạch, kèm lý do. Bạn là người quyết định.</p></div>
+        <div class="ben reveal"><div class="ben-head"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>An toàn và công cụ đi kèm</h3></div><p>Cảnh báo khi mục tiêu dưới 1.200 kcal (nữ) hoặc 1.500 kcal (nam). Kèm công thức CNFI, Coach hỏi đáp, sàng lọc tiêu hóa, bài tập tại nhà.</p></div>
       </div>
-      <p class="pain-kicker reveal">CNFI gom các bước đó vào một luồng: <b>ghi bữa, kiểm tra, lưu và theo dõi trong ngày.</b></p>
     </div>
   </section>
 
-  <!-- ══ GIẢI PHÁP ══ -->
+  <!-- ══ GHI BỮA ══ -->
   <section class="sol" id="giai-phap">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow reveal">Quét bữa ăn bằng AI</span>
+        <span class="eyebrow reveal">Ghi bữa ăn bằng AI</span>
         <h2 class="reveal">AI gợi ý. <br><span style="color:var(--primary2)">Bạn vẫn là người xác nhận.</span></h2>
-        <p class="sec-sub reveal">Không phải chụp xong rồi tin mù quáng. Bạn kiểm tra trước khi lưu.</p>
+        <p class="sec-sub reveal">Chụp món, quét mã vạch hoặc tìm món Việt. Chỉ bữa bạn đã xác nhận mới được cộng vào hôm nay.</p>
       </div>
-
-      <div class="flow">
-        <div class="flow-line"></div>
-        <div class="flow-step reveal">
-          <div class="flow-num">1</div>
-          <h4>Chụp bữa ăn</h4>
-          <p>Mở tính năng quét món và chụp phần ăn bạn muốn ghi.</p>
+      <div class="split">
+        <div class="split-media reveal">
+          <div class="shot"><img src="assets/app/scan-result.webp" width="560" height="1075" alt="Màn Kết quả quét của CNFI Health: tổng calo, dưỡng chất và từng thành phần để bạn kiểm tra" loading="lazy" decoding="async"></div>
+          <p class="shot-cap">Màn hình CNFI Health, dữ liệu từ hồ sơ mẫu</p>
         </div>
-        <div class="flow-step reveal">
-          <div class="flow-num">2</div>
-          <h4>CNFI gợi ý</h4>
-          <p>AI gợi ý món và các thành phần nhận diện được trong ảnh.</p>
+        <div>
+          <div class="step reveal"><div class="step-n">1</div><div><h4>Chụp bữa ăn</h4><p>Mở quét món và chụp phần ăn, hoặc quét mã vạch, chụp nhãn dinh dưỡng, tìm món Việt.</p></div></div>
+          <div class="step reveal"><div class="step-n">2</div><div><h4>CNFI gợi ý</h4><p>AI gợi ý món và các thành phần nhận diện được, kèm calo và dưỡng chất.</p></div></div>
+          <div class="step reveal"><div class="step-n">3</div><div><h4>Bạn kiểm tra</h4><p>Chọn hoặc bỏ thành phần, chỉnh khẩu phần hoặc gram khi cần.</p></div></div>
+          <div class="step reveal"><div class="step-n">4</div><div><h4>Lưu và xem phần còn lại</h4><p>Bữa vừa lưu cập nhật calo đã ăn và còn lại trong ngày theo mục tiêu.</p></div></div>
+          <div class="chips reveal"><span class="chip">Cơm tấm</span><span class="chip">Phở bò</span><span class="chip">Bún chả</span><span class="chip">Mã vạch</span><span class="chip">Nhãn dinh dưỡng</span><span class="chip">Món của tôi</span></div>
         </div>
-        <div class="flow-step reveal">
-          <div class="flow-num">3</div>
-          <h4>Bạn kiểm tra</h4>
-          <p>Chỉnh món, thành phần và khẩu phần hoặc gram khi cần.</p>
-        </div>
-        <div class="flow-step reveal">
-          <div class="flow-num">4</div>
-          <h4>Lưu vào hôm nay</h4>
-          <p>Chỉ dữ liệu bạn đã xác nhận mới được cộng vào nhật ký trong ngày.</p>
-        </div>
-      </div>
-
-      <div class="center" style="margin-top:72px">
-        <span class="eyebrow reveal">Không chỉ có quét món</span>
-        <h2 class="reveal">Các công cụ cho cả ngày, không chỉ một bức ảnh.</h2>
-      </div>
-      <div class="feat-grid">
-        <div class="feat reveal"><div class="feat-ico">🎯</div><h3>Tính mục tiêu cá nhân</h3><p>Thiết lập BMI, TDEE cùng mục tiêu calories và macro làm mốc theo dõi.</p></div>
-        <div class="feat reveal"><div class="feat-ico">📷</div><h3>Quét bữa ăn bằng AI</h3><p>CNFI gợi ý món và thành phần để bạn kiểm tra trước khi lưu.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🔎</div><h3>Tra cứu &amp; nhập món</h3><p>Tìm thực phẩm, quét mã vạch sản phẩm đóng gói hoặc nhập món thủ công.</p></div>
-        <div class="feat reveal"><div class="feat-ico">⚖️</div><h3>Chỉnh khẩu phần / gram</h3><p>Điều chỉnh món và lượng ăn trước khi đưa dữ liệu vào nhật ký.</p></div>
-        <div class="feat reveal"><div class="feat-ico">📊</div><h3>Theo dõi trong ngày</h3><p>Xem calories, protein, carb, fat, fiber đã ăn và phần còn lại theo mục tiêu.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🥗</div><h3>Thư viện công thức</h3><p>Xem công thức cùng thông tin dinh dưỡng và thêm vào nhật ký khi phù hợp.</p></div>
-        <div class="feat reveal"><div class="feat-ico">📈</div><h3>Theo dõi tiến độ</h3><p>Ghi lại cân nặng và vòng eo để xem thay đổi theo thời gian.</p></div>
-        <div class="feat reveal"><div class="feat-ico">💬</div><h3>Trợ lý CNFI dạng chat</h3><p>Hỗ trợ dựa trên kế hoạch và dữ liệu có trong app.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🧭</div><h3>Đánh giá R-D-R</h3><p>Luồng đánh giá tiến độ hỗ trợ lựa chọn giai đoạn như tiếp tục kế hoạch, refeed, diet break, reverse diet hoặc duy trì khi phù hợp.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🩺</div><h3>Các bảng đánh giá</h3><p>Luồng đánh giá tiêu hóa, tuyến giáp và hormone được hiển thị theo quyền lợi từng gói.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🛡️</div><h3>An toàn trước tiên</h3><p>Trường hợp nhạy cảm được nhắc tham khảo bác sĩ hoặc chuyên gia thay vì tự áp dụng chế độ nâng cao.</p></div>
-        <div class="feat reveal"><div class="feat-ico">🔍</div><h3>Thông tin để kiểm tra</h3><p>Kế hoạch và đánh giá trong app đi cùng phần giải thích để bạn xem lại trước khi tiếp tục.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ══ THEO DÕI TRONG NGÀY ══ -->
+  <!-- ══ THEO DÕI ══ -->
   <section id="khac-biet">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow reveal">Theo dõi trong ngày</span>
-        <h2 class="reveal">Một bữa vừa ghi sẽ cập nhật bức tranh trong ngày.</h2>
-        <p class="sec-sub reveal">CNFI tổng hợp calories và macro từ các bữa đã ghi, rồi so với mục tiêu bạn đã thiết lập.</p>
+        <span class="eyebrow reveal">Theo dõi dinh dưỡng, sức khỏe và tiến độ</span>
+        <h2 class="reveal">Thấy rõ hôm nay và xu hướng nhiều tuần.</h2>
       </div>
-
-      <div class="cmp reveal">
-        <div class="cmp-row cmp-head">
-          <div class="cmp-c1">Khi bạn ghi</div>
-          <div class="cmp-c2">CNFI tổng hợp</div>
-          <div class="cmp-c3">Bạn nhìn thấy</div>
+      <div class="split rev">
+        <div class="split-media reveal">
+          <div class="shot"><img src="assets/app/progress.webp" width="560" height="1104" alt="Màn Tiến độ của CNFI Health: nhận xét của Coach, cân nặng, vòng eo, % mỡ và xu hướng" loading="lazy" decoding="async"></div>
+          <p class="shot-cap">Màn hình CNFI Health, dữ liệu từ hồ sơ mẫu</p>
         </div>
-        <div class="cmp-row">
-          <div class="cmp-c1">Bữa ăn đã xác nhận</div>
-          <div class="cmp-c2">Calories và macro từ các món đã lưu</div>
-          <div class="cmp-c3"><span class="v">✓</span>Tổng đã ăn trong ngày</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-c1">Mục tiêu đã thiết lập</div>
-          <div class="cmp-c2">Calories, protein, carb, fat và fiber</div>
-          <div class="cmp-c3"><span class="v">✓</span>Phần còn lại trong ngày</div>
-        </div>
-        <div class="cmp-row">
-          <div class="cmp-c1">Nhật ký được cập nhật</div>
-          <div class="cmp-c2">Dữ liệu từ các bữa bạn đã ghi</div>
-          <div class="cmp-c3"><span class="v">✓</span>Bức tranh dinh dưỡng trong ngày</div>
-        </div>
+        <ul class="track-list">
+          <li class="reveal"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-today"/></svg></div><div><h4>Hôm nay</h4><p>Calo đã ăn, phần còn lại so với mục tiêu, cùng chất đạm, bột đường, chất béo và chất xơ.</p></div></li>
+          <li class="reveal"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg></div><div><h4>Tiến độ</h4><p>Cân nặng, vòng eo, % mỡ, ảnh tiến trình. Đường xu hướng giúp bạn không hoảng vì một buổi sáng cân lên.</p></div></li>
+          <li class="reveal"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg></div><div><h4>Health Connect trên Android</h4><p>Bước chân, vận động, giấc ngủ, cân nặng và % mỡ, nhịp tim nghỉ. App chỉ đọc nhóm bạn đã chọn và cấp quyền.</p></div></li>
+        </ul>
       </div>
+    </div>
+  </section>
 
-      <div class="sci-grid">
-        <div class="sci reveal">
-          <div class="sci-src">ĐÃ ĂN</div>
-          <p>Tổng calories và macro từ những bữa bạn đã xác nhận và lưu.</p>
-        </div>
-        <div class="sci reveal">
-          <div class="sci-src">CÒN LẠI</div>
-          <p>Khoảng còn lại trong ngày được tính so với mục tiêu đã thiết lập.</p>
-        </div>
-        <div class="sci reveal">
-          <div class="sci-src">THEO MỤC TIÊU</div>
-          <p>Calories, protein, carb, fat và fiber được trình bày cùng một nơi.</p>
-        </div>
+  <!-- ══ REVIEW TUẦN ══ -->
+  <section class="rv" id="review-tuan">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow reveal">Đánh giá mỗi tuần</span>
+        <h2 class="reveal">60 giây mỗi tuần để biết nên giữ hay điều chỉnh kế hoạch.</h2>
+        <p class="sec-sub reveal">App đọc dữ liệu bạn đã ghi trong tuần và gợi ý một hướng, kèm lý do. Bạn là người bấm nút cuối.</p>
       </div>
-
-      <div class="honest reveal">
-        Mỗi con số bắt đầu từ món và khẩu phần <b>bạn đã xác nhận</b>. <br>
-        Bạn có thể kiểm tra lại nhật ký trước khi tiếp tục kế hoạch.
+      <div class="split">
+        <div class="split-media reveal">
+          <div class="shot"><img src="assets/app/review-result.webp" width="560" height="718" alt="Màn Quyết định tuần của CNFI Health: gợi ý giữ kế hoạch, mục tiêu calo và thời lượng" loading="lazy" decoding="async"></div>
+          <p class="shot-cap">Màn hình CNFI Health, dữ liệu từ hồ sơ mẫu</p>
+        </div>
+        <div>
+          <ul class="rv-opts">
+            <li class="reveal"><span class="rv-dot"></span><span><b>Giữ kế hoạch</b>: tiếp tục mục tiêu hiện tại.</span></li>
+            <li class="reveal"><span class="rv-dot"></span><span><b>Ngày ăn thoải mái (Refeed)</b>: linh hoạt lượng ăn trong kế hoạch cá nhân.</span></li>
+            <li class="reveal"><span class="rv-dot"></span><span><b>Nghỉ giảm cân (Diet Break)</b>: tạm nghỉ để cơ thể và tinh thần hồi sức.</span></li>
+            <li class="reveal"><span class="rv-dot"></span><span><b>Tăng calo từ từ (Reverse)</b>: nâng dần lượng ăn để giữ thành quả.</span></li>
+            <li class="reveal"><span class="rv-dot"></span><span><b>Duy trì</b>: giữ cân hiện tại, kiểm tra kỹ trước khi giảm tiếp.</span></li>
+          </ul>
+          <p class="rv-note reveal">Ai cũng làm được đánh giá tuần. <b>Áp dụng Refeed, Diet Break, Reverse, Duy trì cần gói Nâng cao.</b></p>
+          <p class="rv-safe reveal">App không tự áp dụng các chế độ này cho người dưới 18 tuổi, đang mang thai hoặc sau sinh, có bệnh nền hoặc tiền sử rối loạn ăn uống; khi đó hãy hỏi chuyên gia.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -653,8 +845,8 @@
   <section class="demo" id="demo">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow reveal">Xem app làm việc</span>
-        <h2 class="reveal">Xem CNFI hoạt động từ lúc chụp đến khi lưu.</h2>
+        <span class="eyebrow reveal">Xem thử</span>
+        <h2 class="reveal">Bấm thử ba màn hình chính.</h2>
       </div>
       <div class="demo-grid">
         <div>
@@ -677,13 +869,13 @@
                       <div class="ring-kcal"><b id="kcal-num">0</b><span>/ 1.780 kcal mục tiêu</span></div>
                     </div>
                   </div>
-                  <div class="macro-row"><span>Protein</span><span>128 / 140g</span></div>
+                  <div class="macro-row"><span>Chất đạm</span><span>128 / 140g</span></div>
                   <div class="macro-bar"><div class="macro-fill mf" data-w="91%" style="background:#9ac93b"></div></div>
-                  <div class="macro-row"><span>Carb</span><span>132 / 160g</span></div>
+                  <div class="macro-row"><span>Bột đường</span><span>132 / 160g</span></div>
                   <div class="macro-bar"><div class="macro-fill mf" data-w="82%" style="background:#5ec4d6"></div></div>
-                  <div class="macro-row"><span>Fat</span><span>44 / 55g</span></div>
+                  <div class="macro-row"><span>Chất béo</span><span>44 / 55g</span></div>
                   <div class="macro-bar"><div class="macro-fill mf" data-w="80%" style="background:#e8b64c"></div></div>
-                  <div class="macro-row"><span>Fiber</span><span>18 / 25g</span></div>
+                  <div class="macro-row"><span>Chất xơ</span><span>18 / 25g</span></div>
                   <div class="macro-bar"><div class="macro-fill mf" data-w="72%" style="background:#b58bdb"></div></div>
                   <div class="meal-chip"><div>🍚 Cơm tấm sườn (1 phần)</div><span>612 kcal</span></div>
                 </div>
@@ -705,7 +897,7 @@
                 <div class="pscreen" data-s="2">
                   <div class="ps-title">Trợ lý CNFI Health</div>
                   <div class="bub bub-u">Tôi nên xem gì trước khi ghi bữa tối?</div>
-                  <div class="bub bub-a">Bạn có thể mở phần <b>Còn lại trong ngày</b> để xem calories và macro so với mục tiêu đã thiết lập.</div>
+                  <div class="bub bub-a">Bạn có thể mở phần <b>Còn lại trong ngày</b> để xem calo và dưỡng chất so với mục tiêu đã thiết lập.</div>
                   <div class="bub bub-a">Khi ghi bữa, hãy kiểm tra lại món và <b>khẩu phần / gram</b> trước khi lưu.</div>
                   <div class="bub bub-u">Câu trả lời này dựa trên đâu?</div>
                   <div class="bub bub-a">Trợ lý CNFI hỗ trợ dựa trên <b>kế hoạch và dữ liệu có trong app</b>.</div>
@@ -721,12 +913,14 @@
           </div>
         </div>
         <div>
-          <div class="step reveal"><div class="step-n">1</div><div><h4>Chụp bữa ăn</h4><p>Dùng quét món AI khi bạn muốn bắt đầu từ một bức ảnh.</p></div></div>
-          <div class="step reveal"><div class="step-n">2</div><div><h4>Kiểm tra gợi ý</h4><p>Xem lại món và thành phần CNFI gợi ý trước khi dùng dữ liệu.</p></div></div>
-          <div class="step reveal"><div class="step-n">3</div><div><h4>Chỉnh khẩu phần / gram</h4><p>Sửa lượng ăn hoặc dùng tra cứu, quét mã vạch và nhập thủ công khi phù hợp.</p></div></div>
-          <div class="step reveal"><div class="step-n">4</div><div><h4>Lưu và xem phần còn lại</h4><p>Bữa vừa lưu cập nhật calories và macro trong ngày theo mục tiêu đã thiết lập.</p></div></div>
+          <ul class="track-list">
+            <li class="reveal"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-today"/></svg></div><div><h4>Hôm nay</h4><p>Vòng calo và bốn dưỡng chất so với mục tiêu trong ngày.</p></div></li>
+            <li class="reveal"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></div><div><h4>Quét bữa</h4><p>AI gợi ý món và thành phần, bạn chỉnh rồi mới lưu.</p></div></li>
+            <li class="reveal"><div class="ben-ico"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg></div><div><h4>AI Coach</h4><p>Hỏi đáp dựa trên kế hoạch và dữ liệu có trong app.</p></div></li>
+          </ul>
+          <p class="demo-note reveal">Màn hình mô phỏng, số liệu minh họa.</p>
           <div style="margin-top:28px" class="reveal">
-            <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="feature-demo" target="_blank" rel="noopener">Bắt đầu miễn phí</a>
+            <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="feature-demo" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9.1-9.4-9.1-9.4zm10.5 10.8L5.7 22.2c.4.1.9 0 1.4-.3l10.4-6-2.8-2.5zm4.2-3.3-2.9-1.7-3.1 3.2 3.1 3.2 2.9-1.7c.9-.5.9-1.9 0-2.5zM7.1 2.1c-.5-.3-1-.4-1.4-.3l9 8.8 2.8-2.5-10.4-6z"/></svg>Tải miễn phí trên Google Play</a>
           </div>
         </div>
       </div>
@@ -748,49 +942,47 @@
           <div class="plan-price"><span class="p-new">0đ</span></div>
           <div class="plan-note">Dùng lâu dài, không giới hạn ngày</div>
           <ul class="plan-feats">
-            <li><span class="tick">✓</span><span>Log bữa, tra cứu thực phẩm &amp; món ăn, quét mã vạch sản phẩm đóng gói</span></li>
-            <li><span class="tick">✓</span><span>BMI, TDEE &amp; mục tiêu macro cá nhân</span></li>
-            <li><span class="tick">✓</span><span>Theo dõi calories, macro, cân nặng và số đo</span></li>
-            <li><span class="tick">✓</span><span>Hệ thống đánh giá <b>tiêu hóa</b></span></li>
-            <li><span class="tick">✓</span><span>Thư viện công thức dinh dưỡng</span></li>
-            <li><span class="tick">✓</span><span>Trợ lý CNFI với hạn mức cơ bản</span></li>
+            <li><span class="tick">✓</span><span>Ghi bữa, tìm món, quét mã vạch sản phẩm đóng gói</span></li>
+            <li><span class="tick">✓</span><span>BMI, TDEE &amp; mục tiêu dưỡng chất (macro) cá nhân</span></li>
+            <li><span class="tick">✓</span><span>Theo dõi calo, dưỡng chất, cân nặng, số đo, ảnh và xu hướng</span></li>
+            <li><span class="tick">✓</span><span><b>Đánh giá tuần 60 giây</b> và bài tập trọng lượng cơ thể</span></li>
+            <li><span class="tick">✓</span><span>Quét ảnh món, nhãn bằng AI và mở công thức CNFI, có giới hạn lượt</span></li>
+            <li><span class="tick">✓</span><span>Hỏi Coach có giới hạn lượt, sàng lọc <b>tiêu hóa</b></span></li>
           </ul>
-          <a class="btn btn-ghost" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="pricing-free" target="_blank" rel="noopener">Tạo tài khoản miễn phí</a>
+          <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="pricing-free" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9.1-9.4-9.1-9.4zm10.5 10.8L5.7 22.2c.4.1.9 0 1.4-.3l10.4-6-2.8-2.5zm4.2-3.3-2.9-1.7-3.1 3.2 3.1 3.2 2.9-1.7c.9-.5.9-1.9 0-2.5zM7.1 2.1c-.5-.3-1-.4-1.4-.3l9 8.8 2.8-2.5-10.4-6z"/></svg>Tải miễn phí</a>
         </div>
 
         <!-- THÁNG -->
         <div class="price-card reveal">
           <div class="plan-name">Nâng cao · Tháng</div>
-          <div class="plan-price"><span class="p-old">199.000đ</span><span class="p-new">99.000đ</span><span class="p-unit">/tháng</span></div>
-          <div class="plan-note">Giá hiện tại trên trang thanh toán</div>
+          <div class="plan-price"><span class="p-new">99.000đ</span><span class="p-unit">/tháng</span></div>
+          <div class="plan-note">Mua trong app qua Google Play, tự gia hạn hằng tháng</div>
           <ul class="plan-feats">
             <li><span class="tick">✓</span><span><b>Tất cả tính năng miễn phí</b>, cộng thêm:</span></li>
-            <li><span class="tick">✓</span><span>Luồng <b>R-D-R chuyên sâu</b> + áp dụng kế hoạch tuần</span></li>
-            <li><span class="tick">✓</span><span>Các protocol nâng cao theo tính năng trong app</span></li>
-            <li><span class="tick">✓</span><span>Bảng đánh giá <b>Tuyến giáp &amp; Hormone</b></span></li>
-            <li><span class="tick">✓</span><span>Trợ lý AI hạn mức mở rộng</span></li>
-            <li><span class="tick">✓</span><span>Biểu đồ tiến độ đầy đủ + nhắc nhở thông minh</span></li>
+            <li><span class="tick">✓</span><span>Áp dụng <b>Refeed, Diet Break, Reverse, Duy trì</b> từ đánh giá tuần</span></li>
+            <li><span class="tick">✓</span><span>Chu kỳ calo cá nhân hóa theo ngày</span></li>
+            <li><span class="tick">✓</span><span>Sàng lọc <b>Tuyến giáp &amp; Hormone</b></span></li>
+            <li><span class="tick">✓</span><span>Quét ảnh AI, Coach và công thức theo hạn mức gói</span></li>
+            <li><span class="tick">✓</span><span>Bài tập dây kháng lực và gợi ý từ chỉ số xét nghiệm</span></li>
           </ul>
-          <a class="btn btn-lime" href="https://offer.hocviensogiambeo.vn/trang-thanh-toan-1-thang" target="_blank" rel="noopener">Nâng cấp gói tháng</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="pricing-month" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9.1-9.4-9.1-9.4zm10.5 10.8L5.7 22.2c.4.1.9 0 1.4-.3l10.4-6-2.8-2.5zm4.2-3.3-2.9-1.7-3.1 3.2 3.1 3.2 2.9-1.7c.9-.5.9-1.9 0-2.5zM7.1 2.1c-.5-.3-1-.4-1.4-.3l9 8.8 2.8-2.5-10.4-6z"/></svg>Cài app để nâng cấp</a>
         </div>
 
         <!-- NĂM -->
         <div class="price-card hot reveal">
           <div class="hot-badge">GÓI 12 THÁNG</div>
           <div class="plan-name">Nâng cao · Năm</div>
-          <div class="plan-price"><span class="p-old">970.000đ</span><span class="p-new">499.000đ</span><span class="p-unit">/năm</span></div>
+          <div class="plan-price"><span class="p-new">499.000đ</span><span class="p-unit">/năm</span></div>
           <div class="plan-note">Tương đương khoảng <b>41.600đ/tháng</b> khi quy đổi theo 12 tháng</div>
           <ul class="plan-feats">
-            <li><span class="tick">✓</span><span><b>Toàn bộ quyền lợi gói tháng</b> trong 12 tháng</span></li>
-            <li><span class="tick">✓</span><span>Quyền lợi Nâng cao trong kỳ hạn 12 tháng</span></li>
-            <li><span class="tick">✓</span><span>Theo dõi biểu đồ tiến độ trong suốt kỳ hạn</span></li>
-            <li><span class="tick">✓</span><span>Thanh toán một lần cho kỳ hạn hiện tại</span></li>
+            <li><span class="tick">✓</span><span><b>Mọi quyền lợi Nâng cao</b> của gói tháng, trong 12 tháng</span></li>
+            <li><span class="tick">✓</span><span>Mua trong app qua Google Play, tự gia hạn hằng năm</span></li>
           </ul>
-          <a class="btn btn-lime" href="https://offer.hocviensogiambeo.vn/trang-thanh-toan-1-nam-910643" target="_blank" rel="noopener">Nâng cấp gói năm</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="pricing-year" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9.1-9.4-9.1-9.4zm10.5 10.8L5.7 22.2c.4.1.9 0 1.4-.3l10.4-6-2.8-2.5zm4.2-3.3-2.9-1.7-3.1 3.2 3.1 3.2 2.9-1.7c.9-.5.9-1.9 0-2.5zM7.1 2.1c-.5-.3-1-.4-1.4-.3l9 8.8 2.8-2.5-10.4-6z"/></svg>Cài app để nâng cấp</a>
         </div>
       </div>
 
-      <p class="price-foot reveal">Giá tại trang thanh toán là giá áp dụng cuối cùng. Các gói trả phí mở quyền lợi theo kỳ hạn đã chọn.</p>
+      <p class="price-foot reveal">Giá hiện trên màn hình thanh toán của Google Play khi bạn xác nhận mua là giá áp dụng. Gói tự gia hạn sau mỗi kỳ cho tới khi bạn hủy trong Google Play; sau khi hủy, gói vẫn dùng được tới hết kỳ đã trả.</p>
     </div>
   </section>
 
@@ -803,24 +995,36 @@
       </div>
       <div class="faq-list">
         <div class="faq reveal">
+          <button class="faq-q" type="button" aria-expanded="false">CNFI Health dành cho ai?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Cho người từ 18 tuổi dùng điện thoại Android, muốn quản lý dinh dưỡng, theo dõi sức khỏe và tiến độ giảm mỡ một cách bền vững. Người đang mang thai, sau sinh hoặc có bệnh nền nên hỏi chuyên gia trước khi thay đổi chế độ ăn.</div></div>
+        </div>
+        <div class="faq reveal">
           <button class="faq-q" type="button" aria-expanded="false">Bản miễn phí dùng được những gì? Có bị giới hạn ngày không?<span class="pm">+</span></button>
-          <div class="faq-a"><div>Bản miễn phí dùng lâu dài, không giới hạn ngày: log bữa, tra cứu thực phẩm và món ăn, quét mã vạch sản phẩm đóng gói, xem mục tiêu TDEE và macro cá nhân, theo dõi cân nặng/số đo, dùng bảng đánh giá tiêu hóa, thư viện công thức và trợ lý CNFI với hạn mức cơ bản.</div></div>
+          <div class="faq-a"><div>Bản miễn phí dùng lâu dài, không giới hạn ngày: ghi bữa, tìm món, quét mã vạch, mục tiêu TDEE và dưỡng chất cá nhân, theo dõi cân nặng, số đo, ảnh và xu hướng, đánh giá tuần 60 giây, bài tập trọng lượng cơ thể và sàng lọc tiêu hóa. Quét ảnh món và nhãn bằng AI, hỏi Coach và mở công thức CNFI có giới hạn lượt.</div></div>
         </div>
         <div class="faq reveal">
           <button class="faq-q" type="button" aria-expanded="false">Gói Nâng cao mở thêm những gì?<span class="pm">+</span></button>
-          <div class="faq-a"><div>Gói Nâng cao bổ sung luồng R-D-R chuyên sâu với áp dụng kế hoạch tuần, các protocol nâng cao có trong app, bảng đánh giá Tuyến giáp &amp; Hormone, hạn mức trợ lý CNFI mở rộng, biểu đồ tiến độ đầy đủ và nhắc nhở.</div></div>
+          <div class="faq-a"><div>Gói Nâng cao cho phép áp dụng Ngày ăn thoải mái (Refeed), Nghỉ giảm cân (Diet Break), Tăng calo từ từ (Reverse) và Duy trì từ đánh giá tuần, chu kỳ calo cá nhân hóa, sàng lọc tuyến giáp và hormone, bài tập dây kháng lực, gợi ý từ chỉ số xét nghiệm, cùng hạn mức quét ảnh AI, Coach và công thức theo gói.</div></div>
         </div>
         <div class="faq reveal">
-          <button class="faq-q" type="button" aria-expanded="false">Có bị tự động trừ tiền hàng tháng không?<span class="pm">+</span></button>
-          <div class="faq-a"><div>Không. Gói Nâng cao kích hoạt qua cổng thanh toán của Học viện Số Giảm Béo. Bạn gia hạn theo tháng hoặc năm tùy nhu cầu — hệ thống không tự động trừ tiền âm thầm, bạn hoàn toàn làm chủ.</div></div>
+          <button class="faq-q" type="button" aria-expanded="false">Gói Nâng cao có tự gia hạn không?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Có. Gói mua trong app qua Google Play tự gia hạn sau mỗi kỳ (tháng hoặc năm) cho tới khi bạn hủy trong Google Play, mục Thanh toán và gói thuê bao. Sau khi hủy, gói vẫn dùng được tới hết kỳ đã trả; hết hạn, app tự về bản Miễn phí và dữ liệu giữ nguyên.</div></div>
         </div>
         <div class="faq reveal">
           <button class="faq-q" type="button" aria-expanded="false">Đăng nhập có phức tạp không? Đổi điện thoại có mất dữ liệu?<span class="pm">+</span></button>
-          <div class="faq-a"><div>Đăng nhập bằng email + mã 6 số gửi qua email — không cần nhớ mật khẩu. Toàn bộ dữ liệu lưu trên đám mây: đổi máy, chỉ cần đăng nhập lại là hành trình của bạn còn nguyên.</div></div>
+          <div class="faq-a"><div>Đăng nhập bằng email và mã 6 số gửi qua email, không cần nhớ mật khẩu. Khi đã đăng nhập, dữ liệu được đồng bộ vào tài khoản: đổi máy, chỉ cần đăng nhập lại. Khi chưa đăng nhập, nhật ký chỉ nằm trên máy, nên hãy đăng nhập trước khi đổi máy.</div></div>
         </div>
         <div class="faq reveal">
           <button class="faq-q" type="button" aria-expanded="false">App có thay được bác sĩ / chuyên gia dinh dưỡng không?<span class="pm">+</span></button>
-          <div class="faq-a"><div>Không — và chúng tôi nói rõ điều đó ngay trong app. Nếu bạn dưới 18 tuổi, đang mang thai/sau sinh, có bệnh nền hoặc tiền sử rối loạn ăn uống, Safety Gate sẽ không áp chế độ nâng cao mà hướng bạn gặp huấn luyện viên/chuyên gia. Thông tin trong app là tham khảo theo phương pháp CNFI Health, không thay tư vấn y khoa.</div></div>
+          <div class="faq-a"><div>Không, và app nói rõ điều đó. App không tự áp dụng Refeed, Diet Break hay Reverse nếu bạn dưới 18 tuổi, đang mang thai hoặc sau sinh, có bệnh nền hoặc tiền sử rối loạn ăn uống; khi đó hãy hỏi chuyên gia. App cũng cảnh báo khi mục tiêu xuống dưới 1.200 kcal (nữ) hoặc 1.500 kcal (nam). Thông tin trong app là tham khảo theo phương pháp CNFI Health, không thay tư vấn y khoa.</div></div>
+        </div>
+        <div class="faq reveal">
+          <button class="faq-q" type="button" aria-expanded="false">Có bản cho iPhone không?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Bản iPhone đang được chuẩn bị và sẽ có trên App Store. Hiện CNFI Health có trên Android qua Google Play.</div></div>
+        </div>
+        <div class="faq reveal">
+          <button class="faq-q" type="button" aria-expanded="false">CNFI đọc dữ liệu gì từ Health Connect?<span class="pm">+</span></button>
+          <div class="faq-a"><div>Trên Android, bạn chọn từng nhóm muốn đồng bộ: bước chân, vận động, giấc ngủ, cân nặng và % mỡ, nhịp tim nghỉ. App chỉ đọc nhóm bạn đã đồng ý và cấp quyền, và bạn rút đồng ý được bất kỳ lúc nào trong Hồ sơ.</div></div>
         </div>
       </div>
     </div>
@@ -831,13 +1035,13 @@
     <div class="wrap">
       <div class="final reveal">
         <span class="eyebrow">Bắt đầu</span>
-        <h2>Ghi bữa đầu tiên hôm nay. <br><span style="color:var(--primary2)">Để biết hôm nay còn bao nhiêu.</span></h2>
-        <p class="sec-sub">Bắt đầu bằng bản miễn phí và nâng cấp khi bạn cần thêm công cụ.</p>
+        <h2>Tải <span class="nowrap">CNFI Health</span> miễn phí. <br><span style="color:var(--primary2)">Đặt mục tiêu đầu tiên với 6 câu hỏi.</span></h2>
+        <p class="sec-sub">Bản miễn phí dùng lâu dài. Gói Nâng cao mua trong app khi bạn cần.</p>
         <div class="hero-ctas">
-          <a class="btn btn-lime" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="final-cta" target="_blank" rel="noopener">BẮT ĐẦU MIỄN PHÍ</a>
-          <a class="btn btn-ghost" href="#pricing">XEM BẢNG GIÁ</a>
+          <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="final-cta" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9.1-9.4-9.1-9.4zm10.5 10.8L5.7 22.2c.4.1.9 0 1.4-.3l10.4-6-2.8-2.5zm4.2-3.3-2.9-1.7-3.1 3.2 3.1 3.2 2.9-1.7c.9-.5.9-1.9 0-2.5zM7.1 2.1c-.5-.3-1-.4-1.4-.3l9 8.8 2.8-2.5-10.4-6z"/></svg>TẢI MIỄN PHÍ TRÊN GOOGLE PLAY</a>
+          <span class="btn btn-ghost btn-soon" role="link" aria-disabled="true" title="Sắp ra mắt trên App Store"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>App Store · Sắp ra mắt</span>
         </div>
-        <div class="hero-trust">Bản miễn phí dùng lâu dài · Không cần thẻ để bắt đầu</div>
+        <div class="hero-trust">Android · Bản iPhone sắp ra mắt</div>
       </div>
     </div>
   </section>
@@ -847,23 +1051,95 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <a class="logo" href="#top" style="margin-bottom:14px"><span class="logo-dot"></span>CNFI&nbsp;<b>Health</b></a>
+          <a class="logo" href="#top" style="margin-bottom:14px"><svg class="logo-mark" role="img" aria-label="Logo CNFI"><use href="#cnfi-mark"/></svg>CNFI&nbsp;<b>Health</b></a>
           <p>Sản phẩm của <b>HVSGB — Học Viện Số Giảm Béo</b>. Ứng dụng hỗ trợ dinh dưỡng &amp; giảm mỡ dựa trên dữ liệu và mục tiêu bạn thiết lập; thông tin mang tính tham khảo theo phương pháp CNFI Health, <b>không thay thế tư vấn, chẩn đoán hay điều trị y khoa</b>.</p>
         </div>
         <div class="foot-links" style="align-items:flex-start">
-          <a href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="footer" target="_blank" rel="noopener">Mở ứng dụng</a>
+          <a href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="footer" target="_blank" rel="noopener">Tải trên Google Play</a>
           <a href="#pricing">Bảng giá</a>
           <a href="https://hocviensogiambeo.vn/" target="_blank" rel="noopener">Hỗ trợ</a>
+          <a href="#quyen-rieng-tu-website" data-privacy-open>Quyền riêng tư website</a>
+          <button type="button" data-consent-open>Cài đặt cookie</button>
+          <a href="https://app.hocviensogiambeo.vn/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách quyền riêng tư ứng dụng</a>
+          <a href="https://app.hocviensogiambeo.vn/dieu-khoan-su-dung" target="_blank" rel="noopener">Điều khoản sử dụng</a>
+          <a href="https://app.hocviensogiambeo.vn/xoa-tai-khoan.html" target="_blank" rel="noopener">Xóa tài khoản</a>
         </div>
       </div>
       <p style="margin-top:26px;font-size:12px">© 2026 HVSGB — Học Viện Số Giảm Béo. Bảo lưu mọi quyền.</p>
     </div>
   </footer>
 
+  <!-- ══ ĐỒNG Ý COOKIE QUẢNG CÁO ══ -->
+  <div class="consent" id="cnfi-consent" role="dialog" aria-modal="false" aria-labelledby="cnfi-consent-title" aria-describedby="cnfi-consent-desc" hidden>
+    <h2 id="cnfi-consent-title">Cookie quảng cáo</h2>
+    <p id="cnfi-consent-desc">Chúng tôi muốn dùng Meta Pixel để đo hiệu quả quảng cáo CNFI Health trên Facebook và Instagram. Pixel chỉ chạy khi bạn đồng ý. Trang vẫn dùng bình thường nếu bạn từ chối. <button type="button" data-privacy-open>Xem chi tiết</button></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" data-consent-choice="denied">Từ chối</button>
+      <button type="button" class="btn btn-lime" data-consent-choice="granted">Đồng ý</button>
+    </div>
+  </div>
+
+  <!-- ══ QUYỀN RIÊNG TƯ WEBSITE ══ -->
+  <div class="privacy" id="quyen-rieng-tu-website" role="dialog" aria-modal="true" aria-labelledby="cnfi-privacy-title" hidden>
+    <div class="privacy-panel">
+      <div class="privacy-head">
+        <h2 id="cnfi-privacy-title">Quyền riêng tư trên trang giới thiệu CNFI Health</h2>
+        <button type="button" class="privacy-close" data-privacy-close aria-label="Đóng">×</button>
+      </div>
+      <div class="privacy-body">
+        <h3>1. Phạm vi</h3>
+        <p>Nội dung này giải thích dữ liệu được xử lý khi bạn xem trang giới thiệu CNFI Health. Nội dung này không áp dụng cho ứng dụng CNFI Health. Ứng dụng trên web, Google Play và App Store tuân theo <a href="https://app.hocviensogiambeo.vn/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách quyền riêng tư ứng dụng</a>.</p>
+        <h3>2. Đơn vị chịu trách nhiệm</h3>
+        <p>CÔNG TY TNHH CNFI (CNFI COMPANY LIMITED, thương hiệu Học Viện Số Giảm Béo), mã số doanh nghiệp 2902296207 do Phòng Đăng ký kinh doanh, Sở Tài chính tỉnh Nghệ An cấp; trụ sở 174 Hoàng Nguyên Cát, Khối Nghi Tân 1, Phường Cửa Lò, Tỉnh Nghệ An, Việt Nam. Liên hệ về quyền riêng tư: <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>.</p>
+        <h3>3. Trang này không hỏi thông tin của bạn</h3>
+        <p>Trang không có biểu mẫu. Trang không hỏi tên, email, số điện thoại hay thông tin sức khỏe của bạn.</p>
+        <h3>4. Meta Pixel, chỉ khi bạn đồng ý</h3>
+        <p>Meta Pixel của Meta Platforms giúp chúng tôi đo hiệu quả quảng cáo CNFI Health trên Facebook và Instagram. Pixel <b>chỉ tải sau khi bạn bấm "Đồng ý"</b>. Nếu bạn từ chối hoặc chưa chọn, trang không tải Pixel và không gửi gì cho Meta.</p>
+        <p>Khi bạn đồng ý, Meta nhận:</p>
+        <ul>
+          <li>Sự kiện xem trang.</li>
+          <li>Sự kiện bấm nút tải ứng dụng trên Google Play, kèm vị trí của nút (ví dụ đầu trang, bảng giá).</li>
+          <li>Tham số chiến dịch trong đường dẫn, nếu có: utm_source, utm_medium, utm_campaign, utm_content. Trang tự bỏ mọi tham số khác khỏi đường dẫn trước khi Pixel tải.</li>
+          <li>Thông tin Meta tự thu từ trình duyệt: địa chỉ IP, loại trình duyệt và thiết bị, địa chỉ trang, và cookie _fbp của Meta (cùng _fbc nếu trình duyệt đã có từ trước; trang bỏ mã nhấp quảng cáo fbclid khỏi đường dẫn nên không tạo mới _fbc) và mục ghi trang bạn đến từ đó trong bộ nhớ trình duyệt.</li>
+        </ul>
+        <p>Pixel này bật tính năng API Chuyển đổi với Meta (Conversions API) do Meta cung cấp và vận hành. Khi bạn đã đồng ý, trình duyệt gửi cùng các sự kiện trên tới một máy chủ của tính năng này (chạy trên hạ tầng Google Cloud), rồi máy chủ chuyển tiếp cho Meta; Meta tự gỡ sự kiện trùng. CNFI không vận hành máy chủ này và không nhận thêm dữ liệu từ đó.</p>
+        <p>Nếu bạn đang đăng nhập Facebook hoặc Instagram trên cùng trình duyệt, Meta có thể liên kết các sự kiện này với tài khoản của bạn theo <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Chính sách quyền riêng tư của Meta</a>. Chúng tôi không gửi cho Meta tên, email, số điện thoại hay dữ liệu sức khỏe, và chỉ xem số liệu tổng hợp về chiến dịch.</p>
+        <h3>5. Lựa chọn của bạn</h3>
+        <ul>
+          <li>Bạn đổi lựa chọn bất cứ lúc nào bằng nút <button type="button" class="link" data-consent-open>Cài đặt cookie</button> ở cuối trang. Khi bạn rút lại đồng ý, trang dừng gửi sự kiện cho Meta từ lúc đó và xóa cookie _fbp, _fbc cùng mục ghi trang nguồn của Meta trên trình duyệt này.</li>
+          <li>Rút lại đồng ý không tự xóa dữ liệu Meta đã nhận trước đó. Dữ liệu đó do Meta lưu giữ và xử lý theo <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Chính sách quyền riêng tư của Meta</a>; bạn có thể dùng các công cụ Meta cung cấp trong tài khoản Facebook, Instagram hoặc gửi yêu cầu cho chúng tôi theo mục 9.</li>
+          <li>Lựa chọn của bạn được lưu trên chính trình duyệt này trong 180 ngày (mục cnfi_ads_consent_v1 trong bộ nhớ trình duyệt) và không gửi về máy chủ của chúng tôi. Hết 180 ngày, hoặc khi bạn xóa dữ liệu trình duyệt, trang hỏi lại.</li>
+          <li>Bạn cũng có thể chặn cookie bên thứ ba trong trình duyệt hoặc chỉnh tùy chọn quảng cáo trong tài khoản Facebook, Instagram.</li>
+        </ul>
+        <h3>6. Nền tảng lưu trữ trang</h3>
+        <p>Trang được đặt trên Cloudflare Pages và không dùng công cụ thống kê của Cloudflare (theo kiểm tra ngày 21/12/2026). Cloudflare có thể đặt cookie kỹ thuật phục vụ bảo mật và vận hành, ví dụ khi bật tính năng chống truy cập tự động hoặc khi trình duyệt phải qua bước kiểm tra bảo mật; theo Cloudflare, đây là các cookie cần thiết cho bảo mật và vận hành trang (<a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener">danh sách cookie của Cloudflare</a>). Như mọi máy chủ web, Cloudflare ghi nhận địa chỉ IP và thông tin trình duyệt để vận hành và bảo vệ trang, theo <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Chính sách quyền riêng tư của Cloudflare</a>.</p>
+        <h3>7. Nhà cung cấp kỹ thuật khác</h3>
+        <ul>
+          <li>Cloudflare (cdnjs): tải thư viện hiệu ứng của trang.</li>
+          <li>Google Fonts: tải phông chữ, theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>.</li>
+        </ul>
+        <p>Các nhà cung cấp này nhận địa chỉ IP và thông tin trình duyệt khi trang tải tài nguyên.</p>
+        <h3>8. Khi bạn bấm sang Google Play</h3>
+        <p>Nút tải ứng dụng mở trang CNFI Health trên Google Play. Nếu bạn đến trang này từ một chiến dịch, đường dẫn sang Google Play mang theo tham số chiến dịch (utm_source, utm_medium, utm_campaign, utm_content, utm_term) trong tham số referrer theo định dạng Google mô tả. Google Play có thể dùng các tham số này để thống kê tổng hợp lượt xem trang ứng dụng và lượt cài theo nguồn; ứng dụng CNFI Health hiện không đọc thông tin này. Việc này không phụ thuộc cookie quảng cáo và không gửi thông tin nào khác của bạn.</p>
+        <p>Một lượt bấm nút chỉ cho biết bạn đã mở trang Google Play, không có nghĩa bạn đã cài ứng dụng. Google xử lý dữ liệu trên Google Play theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a>.</p>
+        <h3>9. Lưu giữ, chuyển dữ liệu ra nước ngoài và quyền của bạn</h3>
+        <ul>
+          <li>Lưu giữ: CNFI không lưu dữ liệu từ trang này trên máy chủ riêng của CNFI và chỉ xem số liệu tổng hợp trong công cụ của Meta và Google Play. Lựa chọn cookie giữ 180 ngày trên trình duyệt của bạn. Meta, Google và Cloudflare tự quyết định thời hạn lưu dữ liệu họ nhận, theo chính sách của họ nêu ở trên.</li>
+          <li>Chuyển ra nước ngoài: Meta, Google và Cloudflare có thể xử lý dữ liệu trên máy chủ đặt ngoài Việt Nam. Khi bạn đồng ý cookie quảng cáo, sự kiện ở mục 4 được gửi tới hệ thống của Meta.</li>
+          <li>Quyền của bạn theo Luật Bảo vệ dữ liệu cá nhân (số 91/2025/QH15): được biết về việc xử lý dữ liệu; đồng ý, không đồng ý hoặc rút lại đồng ý; xem, chỉnh sửa; yêu cầu cung cấp, xóa, hạn chế xử lý dữ liệu; phản đối việc xử lý; khiếu nại, tố cáo, khởi kiện, yêu cầu bồi thường thiệt hại theo quy định của pháp luật.</li>
+          <li>Để thực hiện các quyền này hoặc hỏi về dữ liệu cá nhân, bạn gửi thư tới <a href="mailto:cnfi@hocviensogiambeo.vn">cnfi@hocviensogiambeo.vn</a>. Với dữ liệu do Meta, Google hoặc Cloudflare lưu giữ, chúng tôi hướng dẫn bạn cách gửi yêu cầu tới đơn vị đó.</li>
+        </ul>
+        <h3>10. Thay đổi</h3>
+        <p>Khi trang dùng thêm công cụ khác, chúng tôi cập nhật nội dung này và ngày cập nhật.</p>
+        <p class="privacy-meta">CNFI Health — CÔNG TY TNHH CNFI · MSDN 2902296207 · Cập nhật: 21/12/2026</p>
+      </div>
+    </div>
+  </div>
+
   <!-- ══ STICKY CTA (mobile) ══ -->
   <div class="sticky-cta" id="sticky-cta">
-    <a class="btn btn-ghost" href="https://app.hocviensogiambeo.vn" data-app-cta data-cta="sticky" target="_blank" rel="noopener">Dùng miễn phí</a>
-    <a class="btn btn-lime" href="#pricing">Xem bảng giá</a>
+    <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=vn.hocviensogiambeo.cnfi" data-play-cta data-cta="sticky" target="_blank" rel="noopener"><svg class="store-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9.1-9.4-9.1-9.4zm10.5 10.8L5.7 22.2c.4.1.9 0 1.4-.3l10.4-6-2.8-2.5zm4.2-3.3-2.9-1.7-3.1 3.2 3.1 3.2 2.9-1.7c.9-.5.9-1.9 0-2.5zM7.1 2.1c-.5-.3-1-.4-1.4-.3l9 8.8 2.8-2.5-10.4-6z"/></svg>Tải app miễn phí</a>
+    <a class="btn btn-ghost" href="#pricing">Xem bảng giá</a>
   </div>
 
 </div>
@@ -871,7 +1147,6 @@
 <!-- ── Libraries ── -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
 (function () {
@@ -880,7 +1155,7 @@
   if (!root) return;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ════ ATTRIBUTION — allowlist UTM/fbclid cho app; Meta chỉ nhận allowlist riêng ════ */
+  /* ════ ATTRIBUTION — allowlist UTM cho Google Play; Meta chỉ nhận allowlist riêng ════ */
   var attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
   var metaAttributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   var sourceParams = new URLSearchParams(window.location.search);
@@ -906,35 +1181,41 @@
     try { if (typeof window.gtag === 'function') window.gtag('event', name, payload); } catch (e) {}
   }
 
-  function trackMetaClickToApp(ctaPlacement) {
+  function trackMetaGooglePlayClick(ctaPlacement) {
     var payload = { cta_placement: String(ctaPlacement || 'unknown').slice(0, 100) };
     metaAttributionKeys.forEach(function (key) {
       if (attribution[key]) payload[key] = attribution[key];
     });
     try {
-      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'ClickToApp', payload);
+      if (!window.CNFIConsent || !window.CNFIConsent.adsGranted()) return;
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'GooglePlayClick', payload);
     } catch (e) {}
   }
 
-  function preserveAppAttribution(link) {
+  // Google Play chỉ nhận UTM qua tham số referrer; Play Console thống kê lượt
+  // truy cập và lượt cài theo chiến dịch. Đây là lượt bấm, không phải lượt cài.
+  function preservePlayAttribution(link) {
     var destination;
     try { destination = new URL(link.getAttribute('href'), window.location.href); } catch (e) { return; }
-    if (destination.hostname.toLowerCase() !== 'app.hocviensogiambeo.vn') return;
-    attributionKeys.forEach(function (key) {
-      if (attribution[key] && !destination.searchParams.has(key)) destination.searchParams.set(key, attribution[key]);
+    if (destination.hostname.toLowerCase() !== 'play.google.com') return;
+    var referrer = new URLSearchParams();
+    metaAttributionKeys.forEach(function (key) {
+      if (attribution[key]) referrer.set(key, attribution[key]);
     });
+    if (attribution.utm_term) referrer.set('utm_term', attribution.utm_term);
+    if (!referrer.toString()) return;
+    destination.searchParams.set('referrer', referrer.toString());
     link.setAttribute('href', destination.toString());
   }
 
-  root.querySelectorAll('a[data-app-cta]').forEach(function (link) {
-    preserveAppAttribution(link);
+  root.querySelectorAll('a[data-play-cta]').forEach(function (link) {
+    preservePlayAttribution(link);
     if (link.getAttribute('data-cnfi-tracking-bound') === '1') return;
     link.setAttribute('data-cnfi-tracking-bound', '1');
     link.addEventListener('click', function () {
       var ctaPlacement = link.getAttribute('data-cta') || 'unknown';
-      preserveAppAttribution(link);
-      trackEvent('click_to_app', { cta: ctaPlacement });
-      trackMetaClickToApp(ctaPlacement);
+      trackEvent('click_to_google_play', { cta: ctaPlacement });
+      trackMetaGooglePlayClick(ctaPlacement);
     });
   });
 
@@ -944,9 +1225,26 @@
   }
 
   /* ════ THREE.JS — hạt lơ lửng + khối wireframe ở hero ════ */
-  (function heroThree() {
+  // Three.js tải sau sự kiện load (lúc trình duyệt rảnh) để không chặn nội dung đầu trang.
+  var THREE_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  function loadHeroThree() {
+    if (window.THREE) { heroThree(); return; }
+    var sc = document.createElement('script');
+    sc.src = THREE_SRC; sc.async = true;
+    sc.onload = heroThree;
+    document.head.appendChild(sc);
+  }
+  function scheduleHeroThree() {
+    if ('requestIdleCallback' in window) { requestIdleCallback(loadHeroThree, { timeout: 1500 }); }
+    else { setTimeout(loadHeroThree, 200); }
+  }
+  if (document.readyState === 'complete') { scheduleHeroThree(); }
+  else { window.addEventListener('load', scheduleHeroThree, { once: true }); }
+
+  function heroThree() {
     var canvas = document.getElementById('cnfi-hero-canvas');
-    if (!canvas || !window.THREE) return;
+    if (!canvas || !window.THREE || canvas.__cnfiThree) return;
+    canvas.__cnfiThree = true;
     var renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
@@ -986,9 +1284,9 @@
 
     var ico = new THREE.Mesh(
       new THREE.IcosahedronGeometry(2.6, 1),
-      new THREE.MeshBasicMaterial({ color: 0x9ac93b, wireframe: true, transparent: true, opacity: 0.10 })
+      new THREE.MeshBasicMaterial({ color: 0x9ac93b, wireframe: true, transparent: true, opacity: isMobile ? 0.06 : 0.10 })
     );
-    ico.position.set(isMobile ? 0 : 4.2, isMobile ? 3.2 : 1.6, -2);
+    ico.position.set(isMobile ? 0 : 4.2, isMobile ? 3.6 : 1.6, -2);
     scene.add(ico);
 
     var mouseX = 0, mouseY = 0, curX = 0, curY = 0;
@@ -1030,7 +1328,7 @@
       renderer.render(scene, camera);
     }
     if (reduceMotion) { renderer.render(scene, camera); } else { requestAnimationFrame(tick); }
-  })();
+  }
 
   /* ════ GSAP — reveal, counter, demo ════ */
   var hasGsap = !!(window.gsap);
@@ -1044,6 +1342,7 @@
          .from('#hero-sub',   { y: 26, duration: 0.8 }, '-=0.55')
          .from('#hero-ctas',  { y: 22, duration: 0.7 }, '-=0.5')
          .from('#hero-trust', { y: 12, duration: 0.6 }, '-=0.4')
+         .from('#hero-visual', { y: 30, opacity: 0, duration: 0.9 }, '-=0.6')
          .from('#hero-stats .stat', { y: 30, duration: 0.7, stagger: 0.09 }, '-=0.35');
 
     // Reveal khi cuộn
@@ -1052,14 +1351,6 @@
         gsap.from(el, {
           y: 40, duration: 0.85, ease: 'power3.out',
           scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-        });
-      });
-      // Hàng bảng so sánh
-      gsap.utils.toArray('#cnfi-landing .cmp-row').forEach(function (row, i) {
-        if (i === 0) return;
-        gsap.from(row, {
-          x: -24, duration: 0.5, ease: 'power2.out',
-          scrollTrigger: { trigger: row, start: 'top 92%', once: true }
         });
       });
       // Điện thoại lơ lửng
@@ -1169,6 +1460,97 @@
     new IntersectionObserver(function (en) { inFinal = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(finalSection);
     new IntersectionObserver(function (en) { inFooter = en[0].isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(footer);
   }
+
+  /* ── Banner đồng ý cookie + hộp thoại quyền riêng tư website ── */
+  var consentBox = document.getElementById('cnfi-consent');
+  var privacyBox = document.getElementById('quyen-rieng-tu-website');
+  var consentApi = window.CNFIConsent;
+  var lastFocus = null;
+  function showConsent(focus) {
+    if (!consentBox) return;
+    consentBox.hidden = false;
+    root.classList.add('consent-open');
+    if (focus) { var b = consentBox.querySelector('[data-consent-choice="denied"]'); if (b) b.focus(); }
+  }
+  function hideConsent() {
+    if (!consentBox) return;
+    consentBox.hidden = true;
+    root.classList.remove('consent-open');
+  }
+  // Khi hộp thoại mở, phần nền (kể cả banner cookie) không nhận focus hay thao tác.
+  var inertSaved = [];
+  function setBackgroundInert(on) {
+    if (on) {
+      inertSaved = [];
+      Array.prototype.forEach.call(root.children, function (el) {
+        if (el === privacyBox || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+        inertSaved.push([el, el.hasAttribute('inert'), el.getAttribute('aria-hidden')]);
+        el.setAttribute('inert', '');
+        el.setAttribute('aria-hidden', 'true');
+      });
+    } else {
+      inertSaved.forEach(function (r) {
+        if (!r[1]) r[0].removeAttribute('inert');
+        if (r[2] === null) r[0].removeAttribute('aria-hidden'); else r[0].setAttribute('aria-hidden', r[2]);
+      });
+      inertSaved = [];
+    }
+  }
+  function privacyFocusables() {
+    return Array.prototype.filter.call(
+      privacyBox.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+      function (el) { return !el.hidden; });
+  }
+  function openPrivacy(e) {
+    if (e) e.preventDefault();
+    if (!privacyBox) return;
+    lastFocus = document.activeElement;
+    privacyBox.hidden = false;
+    setBackgroundInert(true);
+    var c = privacyBox.querySelector('[data-privacy-close]');
+    if (c) c.focus();
+  }
+  function closePrivacy() {
+    if (!privacyBox || privacyBox.hidden) return;
+    privacyBox.hidden = true;
+    setBackgroundInert(false);
+    if (window.location.hash === '#quyen-rieng-tu-website') {
+      try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (err) {}
+    }
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  root.querySelectorAll('[data-consent-choice]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (consentApi) consentApi.set(btn.getAttribute('data-consent-choice'));
+      hideConsent();
+    });
+  });
+  root.querySelectorAll('[data-consent-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { closePrivacy(); showConsent(true); });
+  });
+  root.querySelectorAll('[data-privacy-open]').forEach(function (el) { el.addEventListener('click', openPrivacy); });
+  root.querySelectorAll('[data-privacy-close]').forEach(function (el) { el.addEventListener('click', closePrivacy); });
+  if (privacyBox) {
+    privacyBox.addEventListener('click', function (e) { if (e.target === privacyBox) closePrivacy(); });
+  }
+  document.addEventListener('keydown', function (e) {
+    // Giữ vòng Tab/Shift+Tab trong hộp thoại khi đang mở (dự phòng cho trình duyệt chưa hỗ trợ inert).
+    if (e.key === 'Tab' && privacyBox && !privacyBox.hidden) {
+      var f = privacyFocusables();
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1], active = document.activeElement;
+      if (e.shiftKey && (active === first || !privacyBox.contains(active))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (active === last || !privacyBox.contains(active))) { e.preventDefault(); first.focus(); }
+      return;
+    }
+    if (e.key === 'Escape') { if (privacyBox && !privacyBox.hidden) closePrivacy(); else if (consentBox && !consentBox.hidden && consentApi && consentApi.choice()) hideConsent(); }
+  });
+  if (consentApi) {
+    // Lựa chọn đổi ở tab khác: ẩn banner khi đã có lựa chọn, hiện lại khi lựa chọn bị xóa.
+    consentApi.onChange(function (c) { if (c) hideConsent(); else showConsent(false); });
+  }
+  if (!consentApi || !consentApi.choice()) showConsent(false);
+  if (window.location.hash === '#quyen-rieng-tu-website') openPrivacy();
 })();
 </script>
 <!-- ▲▲▲ GHL: COPY ĐẾN HẾT ĐÂY ▲▲▲ -->
